@@ -9,7 +9,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INDEX } from './harness.mjs';
 
-const ROOT = dirname(INDEX);
+/* INDEX may be a mutated copy in a temp directory (see tools/mutation-check.mjs),
+   so only the HTML comes from there. Every sibling file — sw.js, the manifest,
+   fonts, tools/, .github/ — is read from the real project root; deriving them
+   from the copy made this file crash on load, which would let a mutation look
+   "caught" when in fact nothing was asserted. */
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(INDEX, 'utf8');
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8'));
@@ -198,4 +203,86 @@ test('the deploy workflow runs the tests before publishing', () => {
     assert.match(y, /npm test/, 'workflow never runs the suite');
     assert.match(y, /npm run test:mutation/, 'workflow never runs the mutation check');
     assert.match(y, /path:\s*_site/, 'workflow does not publish _site');
+});
+
+test('interactive header controls keep a 44px touch target', () => {
+    // WCAG 2.5.5 (AAA), which the README claims. Padding may shrink on narrow
+    // screens; min-width/min-height must not.
+    for (const sel of ['.lang-btn', '.theme-btn']) {
+        const rule = html.match(
+            new RegExp(`\\${sel}\\s*\\{([^}]*)\\}`)
+        );
+        assert.ok(rule, `no rule for ${sel}`);
+        const mw = rule[1].match(/min-width:\s*(\d+)px/);
+        const mh = rule[1].match(/min-height:\s*(\d+)px/);
+        assert.ok(mw && +mw[1] >= 44, `${sel} min-width is ${mw && mw[1]}`);
+        assert.ok(mh && +mh[1] >= 44, `${sel} min-height is ${mh && mh[1]}`);
+    }
+    // no media query may shrink them below the threshold either
+    for (const m of html.matchAll(/(?:\.lang-btn|\.theme-btn)[^{]*\{([^}]*)\}/g)) {
+        for (const prop of ['min-width', 'min-height']) {
+            const v = m[1].match(new RegExp(`${prop}:\\s*(\\d+)px`));
+            if (v) assert.ok(+v[1] >= 44, `${prop}: ${v[1]}px is below 44`);
+        }
+    }
+});
+
+test('the theme control is a single toggle, not a pair of buttons', () => {
+    assert.match(html, /id="theme-toggle"/, 'no theme toggle');
+    const themeButtons = html.match(/class="[^"]*theme-btn[^"]*"/g) || [];
+    assert.equal(themeButtons.length, 1,
+        `expected one theme control, found ${themeButtons.length}`);
+});
+
+test('the language switch is one segmented control, not separate boxes', () => {
+    const group = html.match(/\.lang-switch\s*\{([^}]*)\}/);
+    assert.ok(group, 'no .lang-switch rule');
+    assert.match(group[1], /border:\s*1px/, 'the group has no outline of its own');
+    const btn = html.match(/\.lang-btn\s*\{([^}]*)\}/);
+    assert.match(btn[1], /border:\s*0/, 'segments still draw their own full box');
+});
+
+test('bundled fonts ship with their OFL licence and attribution', () => {
+    // SIL OFL 1.1 permits redistribution only if each copy carries the
+    // copyright notice and the licence. Shipping the woff2 files alone is a
+    // licence violation, and it is invisible until someone checks.
+    const dir = join(ROOT, 'fonts');
+    const licences = readdirSync(dir).filter((f) => /^OFL-.*\.txt$/.test(f));
+    assert.ok(licences.length >= 4, `only ${licences.length} licence files`);
+    for (const f of licences) {
+        const text = readFileSync(join(dir, f), 'utf8');
+        assert.match(text, /SIL OPEN FONT LICENSE Version 1\.1/, `${f} is not an OFL text`);
+        assert.match(text, /^Copyright/, `${f} has no copyright line`);
+    }
+
+    const notice = readFileSync(join(dir, 'README.txt'), 'utf8');
+    // every family named in an @font-face must be credited
+    const families = new Set(
+        [...html.matchAll(/@font-face\s*\{[^}]*font-family:\s*'([^']+)'/g)].map((m) => m[1])
+    );
+    for (const fam of families) {
+        assert.ok(notice.includes(fam), `${fam} is bundled but not credited in fonts/README.txt`);
+    }
+});
+
+test('the licence files reach the published site', () => {
+    const build = readFileSync(join(ROOT, 'tools', 'build-site.mjs'), 'utf8');
+    const dirs = (build.match(/const DIRS = \[([^\]]*)\]/) || [, ''])[1];
+    assert.match(dirs, /'fonts'/, 'fonts/ is not published as a directory');
+    // FORBIDDEN must not strip the .txt notices out of fonts/
+    const block = build.match(/const FORBIDDEN = \[([\s\S]*?)\];/)[1];
+    const guards = [...block.matchAll(/\/((?:\\.|[^/])+)\/([gimsuy]*)/g)]
+        .map((m) => new RegExp(m[1], m[2]));
+    for (const p of ['fonts/OFL-Cinzel.txt', 'fonts/README.txt']) {
+        assert.ok(!guards.some((re) => re.test(p)), `${p} would be stripped from the build`);
+    }
+});
+
+test('the entertainment disclaimer is present and always visible', () => {
+    // it lives in the footer, so it shows on the input screen and on a reading
+    assert.match(html, /data-i18n="disclaimer"/, 'no disclaimer node');
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/);
+    assert.ok(footer, 'no footer');
+    assert.match(footer[0], /data-i18n="disclaimer"/,
+        'the disclaimer is not in the footer, so it can be scrolled past or hidden');
 });

@@ -23,10 +23,11 @@ Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocch
 ## ✧ Note tecniche
 
 - Zero dipendenze a runtime, nessun build step. `index.html` è l'app completa.
-- **Nessuna richiesta a terze parti**: i font sono self-hostati in `fonts/` (Google Fonts, licenza SIL OFL 1.1). Nessun IP dei visitatori raggiunge un CDN — rilevante per il GDPR — e la PWA rende correttamente anche a installazione offline a freddo.
+- **Nessuna richiesta a terze parti**: i font sono self-hostati in `fonts/`. Nessun IP dei visitatori raggiunge un CDN — rilevante per il GDPR — e la PWA rende correttamente anche a installazione offline a freddo. I quattro font sono sotto **SIL Open Font License 1.1**: il testo integrale di ogni licenza e le attribuzioni sono in `fonts/`, come la licenza richiede per la redistribuzione.
 - **Estrazioni deterministiche ma uniformi**: il seme è un hash FNV-1a del nome normalizzato + data (l'ordine delle parole conta, gli spazi doppi no), mescolato con un PRNG mulberry32. La stessa persona ottiene sempre gli stessi Sigilli — quindi i permalink restano validi — mentre la Carta del Giorno deriva dall'hash del giorno di calendario, così cambia davvero ogni giorno per ogni Sentiero di Vita.
 - Animazioni ottimizzate: particelle scalate sul viewport, pausa automatica a tab nascosta, rispetto di `prefers-reduced-motion`.
 - Accessibilità di livello **WCAG AAA** come standard: contrasto testo ≥7:1 su entrambi i temi, target touch ≥44px, interlinea ≥1.5, heading semantici, label collegate, navigazione da tastiera dei tarocchi, `aria-live` sul loader, `prefers-reduced-motion`, validazione degli input.
+- **Disclaimer** in tutte e tre le lingue nel footer, quindi visibile sia sulla schermata di input sia sulla lettura: opera creativa a scopo ricreativo, non consulenza medica, psicologica, legale o finanziaria.
 - Meta tag SEO / Open Graph inclusi.
 - **PWA installabile e offline**: `manifest.webmanifest` + service worker (`sw.js`) e icone. Una volta pubblicata su HTTPS, l'app può essere "aggiunta alla schermata Home" e funziona senza connessione.
 
@@ -39,7 +40,7 @@ Apri `index.html` direttamente nel browser per l'uso locale. Per le funzioni PWA
 ### File del progetto
 
 - `index.html` — l'app completa
-- `fonts/` — 18 woff2 self-hostati (~212 KB), precaricati dal service worker
+- `fonts/` — 18 woff2 self-hostati (~212 KB) più le licenze OFL e le attribuzioni (`fonts/README.txt`)
 - `manifest.webmanifest`, `sw.js`, `icon-*.png` — supporto PWA
 - `ACCESSIBILITA-AAA.md` — checklist per l'audit di accessibilità
 - `test/`, `tools/`, `package.json` — suite di test e script di build; **non vengono pubblicati**
@@ -83,7 +84,7 @@ Il sito sarà live su `https://<utente>.github.io/arcanum/`.
 
 ### Cosa viene pubblicato
 
-`tools/build-site.mjs` assembla `_site/` con una **allowlist esplicita**: solo `index.html`, i file PWA, le icone e `fonts/` — 24 file. `package.json`, `test/`, `tools/`, i `.md` e i backup non finiscono online. L'allowlist è la scelta giusta rispetto a un elenco di esclusioni: un file aggiunto in futuro dev'essere nominato per raggiungere il web, non escluso per restarne fuori.
+`tools/build-site.mjs` assembla `_site/` con una **allowlist esplicita**: solo `index.html`, i file PWA, le icone e `fonts/` (font + licenze OFL) — 29 file. `package.json`, `test/`, `tools/`, i `.md` e i backup non finiscono online. L'allowlist è la scelta giusta rispetto a un elenco di esclusioni: un file aggiunto in futuro dev'essere nominato per raggiungere il web, non escluso per restarne fuori.
 
 Per vedere in anticipo esattamente cosa verrà pubblicato:
 

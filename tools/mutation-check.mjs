@@ -129,6 +129,32 @@ const MUTATIONS = [
         apply: (s) => s.replace('href="fonts/dm-mono-400-latin.woff2" crossorigin>',
                                 'href="fonts/dm-mono-400-latin.woff2">')
     },
+    {
+        name: 'a ui key referenced by the code is missing from every dictionary',
+        apply: (s) => s
+            .replace("                themeToDark: 'Passa al tema Occulto / Scuro',\n", '')
+            .replace("                themeToDark: 'Switch to the Occult / Dark theme',\n", '')
+            .replace("                themeToDark: 'Cambiar al tema Oculto / Oscuro',\n", '')
+    },
+    {
+        name: 'a language button drops below the 44px touch target',
+        apply: (s) => s.replace('min-height: 44px; min-width: 44px;\n        }\n        .lang-switch .lang-btn:first-child',
+                                'min-height: 32px; min-width: 32px;\n        }\n        .lang-switch .lang-btn:first-child')
+    },
+    {
+        name: 'a font family is bundled without being credited',
+        apply: (s) => s.replace("font-family: 'Syne';", "font-family: 'Syne Uncredited';")
+    },
+    {
+        name: 'the entertainment disclaimer is removed from the page',
+        apply: (s) => s.replace(/\n\s*<p class="footer-disclaimer"[\s\S]*?<\/p>/, '')
+    },
+    {
+        name: 'the disclaimer is watered down to a vague phrase',
+        apply: (s) => s.replace(
+            /disclaimer: 'ARCANUM is a creative work[^']*',/,
+            "disclaimer: 'ARCANUM is just for fun.',")
+    },
 ];
 
 const dir = mkdtempSync(join(tmpdir(), 'arcanum-mutation-'));

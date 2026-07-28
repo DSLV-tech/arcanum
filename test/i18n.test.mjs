@@ -188,3 +188,38 @@ test('the privacy notes are present in every language', () => {
         assert.ok(d.ui.shareNote?.trim(), `${lang}.ui.shareNote`);
     }
 });
+
+test('every ui.* key referenced by the code exists in every dictionary', () => {
+    // Parity checks cannot catch a key missing from ALL languages at once —
+    // which is exactly how the theme toggle shipped with aria-label "undefined".
+    const html = readFileSync(INDEX, 'utf8');
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const refs = new Set(
+        [...script.matchAll(/\b(?:d|dict|lang)\.ui\.(\w+)/g)].map((m) => m[1])
+    );
+    assert.ok(refs.size > 15, `only ${refs.size} ui references found`);
+    for (const key of refs) {
+        for (const [lang, d] of Object.entries(T)) {
+            assert.equal(typeof d.ui[key], 'string',
+                `code reads ui.${key} but ${lang} does not define it`);
+        }
+    }
+});
+
+test('the disclaimer names the domains it excludes, in every language', () => {
+    // vague wording ("just for fun") does not carry the same weight as naming
+    // medical / psychological / legal / financial advice explicitly
+    const expected = {
+        it: ['ricreativo', 'medica', 'psicologica', 'legale', 'finanziaria'],
+        en: ['entertainment', 'medical', 'psychological', 'legal', 'financial'],
+        es: ['recreativos', 'médico', 'psicológico', 'legal', 'financiero']
+    };
+    for (const [lang, words] of Object.entries(expected)) {
+        const text = T[lang].ui.disclaimer;
+        assert.ok(text && text.length > 60, `${lang} disclaimer too short`);
+        for (const w of words) {
+            assert.ok(text.toLowerCase().includes(w.toLowerCase()),
+                `${lang} disclaimer does not mention "${w}"`);
+        }
+    }
+});

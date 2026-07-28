@@ -15,7 +15,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ARCANUM">
-    <meta property="og:title" content="ARCANUM — Esoteric Engine v2.0">
+    <meta property="og:title" content="ARCANUM — Esoteric Engine v2.1">
     <meta property="og:description" content="Numerologia pitagorica, tarocchi e mappatura cosmica. La tua decrittazione vibrazionale completa.">
     <meta property="og:image" content="icon-512.png">
     <meta property="og:image:width" content="512">
@@ -26,7 +26,7 @@
     <meta property="og:locale:alternate" content="es_ES">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="ARCANUM — Esoteric Engine v2.0">
+    <meta name="twitter:title" content="ARCANUM — Esoteric Engine v2.1">
     <meta name="twitter:description" content="Numerologia pitagorica, tarocchi e mappatura cosmica.">
     <meta name="twitter:image" content="icon-512.png">
 
@@ -354,24 +354,38 @@
             text-shadow: 0 0 15px rgba(255,255,255,0.2);
         }
         .brand-logo .x { color: var(--gold); animation: goldPulse 3s infinite; font-size: 22px; }
-        .header-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+        .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
         .header-tags { text-align: right; }
         .header-tag { font-size: 9px; letter-spacing: 0.3em; color: var(--red-text); text-transform: uppercase; text-shadow: var(--red-glow); display: block; }
         .header-sub { font-size: 9px; letter-spacing: 0.15em; color: var(--ivory-dim); margin-top: 4px; display: block; }
 
-        /* ======= LANGUAGE SWITCH ======= */
-        .lang-switch { display: flex; gap: 6px; }
+        /* ======= HEADER CONTROLS =======
+           Five separate boxes read as a toolbar and pushed the header onto a
+           second row on phones. The languages are now one segmented control
+           (a single outline, hairline dividers) and the theme is one toggle,
+           so the header is two quiet units on a single row. Touch targets stay
+           at 44x44 — the visual weight drops, the tappable area does not. */
+        .lang-switch { display: flex; border: 1px solid var(--line); }
         .lang-btn {
             font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
             color: var(--ivory-mid); background: transparent;
-            border: 1px solid var(--line); padding: 10px 13px; cursor: pointer;
-            transition: all 0.3s; text-transform: uppercase;
+            border: 0; border-left: 1px solid var(--line);
+            padding: 0 12px; cursor: pointer;
+            transition: color 0.3s, background 0.3s; text-transform: uppercase;
             min-height: 44px; min-width: 44px;
         }
-        .lang-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
-        .lang-btn.active { color: var(--gold-bright); border-color: var(--gold); background: rgba(212,175,55,0.06); }
-        .theme-btn { font-size: 14px; line-height: 1; padding: 7px 11px; }
-        .theme-switch { display: flex; gap: 6px; }
+        .lang-switch .lang-btn:first-child { border-left: 0; }
+        .lang-btn:hover { color: var(--gold); }
+        .lang-btn.active { color: var(--gold-bright); background: rgba(212,175,55,0.10); }
+
+        .theme-btn {
+            font-size: 15px; line-height: 1;
+            color: var(--ivory-mid); background: transparent;
+            border: 1px solid var(--line); padding: 0; cursor: pointer;
+            transition: color 0.3s, border-color 0.3s;
+            min-height: 44px; min-width: 44px;
+        }
+        .theme-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
 
         /* ======= MAIN LAYOUT ======= */
         main {
@@ -472,6 +486,12 @@
             margin-top: 8px; text-align: center; text-transform: uppercase;
         }
         .field-error.show { display: block; animation: revealFade 0.3s ease; }
+
+        .footer-disclaimer {
+            max-width: 620px; margin: 6px auto 0;
+            font-size: 11px; line-height: 1.7; letter-spacing: 0.04em;
+            color: var(--ivory-dim); text-wrap: pretty;
+        }
 
         .privacy-note {
             margin-top: 18px; text-align: center;
@@ -1066,8 +1086,12 @@
             .compat-score-wrap { flex-direction: column; gap: 16px; }
         }
         @media (max-width: 560px) {
-            header { padding: 14px 18px; }
-            .header-right { gap: 12px; }
+            /* Shrink the wordmark just enough that brand + toggle + three
+               languages stay on one row instead of wrapping. */
+            header { padding: 12px 16px; }
+            .brand-logo { font-size: 15px; letter-spacing: 0.16em; }
+            .brand-logo .x { font-size: 18px; }
+            .header-right { gap: 8px; }
             main { padding: 40px 16px 80px; }
             #input-section { padding: 32px 20px; }
             .numero-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1091,7 +1115,11 @@
         @media (max-width: 380px) {
             .tarot-wrapper, .tarot-card-frame { width: 190px; }
             .tarot-card-frame { height: 300px; }
-            .lang-btn { padding: 7px 9px; font-size: 9px; }
+            /* Tighten padding only: min-width keeps the 44px target intact. */
+            .lang-btn { padding: 0 8px; font-size: 9px; }
+            .brand-logo { font-size: 13px; letter-spacing: 0.12em; }
+            .brand-logo .x { font-size: 15px; }
+            .header-right { gap: 6px; }
         }
 
         /* ======= REDUCED MOTION ======= */
@@ -1112,7 +1140,7 @@
             /* Ensure every surface/control keeps a visible boundary */
             #input-section, .numero-card, .identity-card, .compat-result,
             .daily-card-wrap, .tarot-card, .card-face, .seq-item, .gloss-item,
-            .lang-btn, .btn-primary, .btn-share, .btn-restart, .seq-toggle,
+            .lang-btn, .theme-btn, .btn-primary, .btn-share, .btn-restart, .seq-toggle,
             .compat-toggle, .input-group input, .toast {
                 border: 1px solid CanvasText;
             }
@@ -1262,10 +1290,9 @@
     <header>
         <div class="brand-logo"><span class="x">A</span>RCANUM</div>
         <div class="header-right">
-            <div class="theme-switch" role="group" aria-label="Theme">
-                <button type="button" class="lang-btn theme-btn active" data-theme="dark" aria-pressed="true" title="Occult / Dark" aria-label="Occult / Dark theme">⛤</button>
-                <button type="button" class="lang-btn theme-btn" data-theme="manuscript" aria-pressed="false" title="Alchemical Manuscript" aria-label="Alchemical Manuscript theme">❦</button>
-            </div>
+            <!-- One toggle rather than two buttons: a binary choice does not need
+                 two controls, and on a phone the pair doubled the header height. -->
+            <button type="button" class="theme-btn" id="theme-toggle"><span aria-hidden="true">❦</span></button>
             <div class="lang-switch" role="group" aria-label="Language">
                 <button type="button" class="lang-btn" data-lang="it" aria-pressed="true" lang="it">IT</button>
                 <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
@@ -1463,7 +1490,8 @@
 
     <footer class="site-footer">
         <span class="footer-brand"><span class="x">⛤</span> DSLV.TECH</span>
-        <span class="footer-sub" data-i18n="headerSub">Secure Uplink — Esoteric Engine v2.0</span>
+        <span class="footer-sub" data-i18n="headerSub">Secure Uplink — Esoteric Engine v2.1</span>
+        <p class="footer-disclaimer" data-i18n="disclaimer">ARCANUM è un'opera creativa a scopo ricreativo. Le letture sono prodotte da un algoritmo deterministico e non costituiscono consulenza medica, psicologica, legale o finanziaria.</p>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1894,7 +1922,7 @@
         it: {
             code: 'it', locale: 'it-IT', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
-                headerSub: 'Secure Uplink — Esoteric Engine v2.0',
+                headerSub: 'Secure Uplink — Esoteric Engine v2.1',
                 panelEyebrow: '⬡ Inizializzazione Protocollo Animico ⬡',
                 desc: "Decrittazione dell'Entità Vibrazionale attraverso calcolo numerico Pitagorico, lettura degli Arcani Maggiori e mappatura cosmica della coscienza.",
                 labelName: '◈ Designazione Soggetto (Nome Completo)',
@@ -1907,6 +1935,9 @@
                 labelDob2: '◈ Punto di Origine Soggetto B',
                 btnSubmit: '⬡ Avvia Algoritmo Esoterico ⬡',
                 privacyNote: 'I calcoli avvengono interamente nel tuo browser. Nessun dato viene inviato o salvato su un server.',
+                themeToDark: 'Passa al tema Occulto / Scuro',
+                disclaimer: "ARCANUM è un'opera creativa a scopo ricreativo. Le letture sono prodotte da un algoritmo deterministico e non costituiscono consulenza medica, psicologica, legale o finanziaria.",
+                themeToManuscript: 'Passa al tema Manoscritto Alchemico',
                 shareNote: 'Il link contiene nome e data di nascita: condividilo solo con chi vuoi.',
                 loaderText: 'Elaborazione in corso...',
                 mastheadRune: '⛤ Codice Vibrazionale Decrittato ⛤',
@@ -2108,7 +2139,7 @@
         en: {
             code: 'en', locale: 'en-US', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
-                headerSub: 'Secure Uplink — Esoteric Engine v2.0',
+                headerSub: 'Secure Uplink — Esoteric Engine v2.1',
                 panelEyebrow: '⬡ Initializing Soul Protocol ⬡',
                 desc: "Decryption of the Vibrational Entity through Pythagorean numeric calculation, reading of the Major Arcana and cosmic mapping of consciousness.",
                 labelName: '◈ Subject Designation (Full Name)',
@@ -2121,6 +2152,9 @@
                 labelDob2: '◈ Point of Origin — Subject B',
                 btnSubmit: '⬡ Run Esoteric Algorithm ⬡',
                 privacyNote: 'Everything is calculated inside your browser. No data is sent to or stored on a server.',
+                themeToDark: 'Switch to the Occult / Dark theme',
+                disclaimer: 'ARCANUM is a creative work made for entertainment. Its readings are produced by a deterministic algorithm and are not medical, psychological, legal or financial advice.',
+                themeToManuscript: 'Switch to the Alchemical Manuscript theme',
                 shareNote: 'The link carries the name and date of birth: share it only with people you trust.',
                 loaderText: 'Processing...',
                 mastheadRune: '⛤ Vibrational Code Decrypted ⛤',
@@ -2322,7 +2356,7 @@
         es: {
             code: 'es', locale: 'es-ES', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
-                headerSub: 'Secure Uplink — Esoteric Engine v2.0',
+                headerSub: 'Secure Uplink — Esoteric Engine v2.1',
                 panelEyebrow: '⬡ Inicialización del Protocolo Anímico ⬡',
                 desc: "Descifrado de la Entidad Vibracional mediante cálculo numérico pitagórico, lectura de los Arcanos Mayores y cartografía cósmica de la consciencia.",
                 labelName: '◈ Designación del Sujeto (Nombre Completo)',
@@ -2335,6 +2369,9 @@
                 labelDob2: '◈ Punto de Origen — Sujeto B',
                 btnSubmit: '⬡ Iniciar Algoritmo Esotérico ⬡',
                 privacyNote: 'Todo se calcula dentro de tu navegador. Ningún dato se envía ni se guarda en un servidor.',
+                themeToDark: 'Cambiar al tema Oculto / Oscuro',
+                disclaimer: 'ARCANUM es una obra creativa con fines recreativos. Sus lecturas las produce un algoritmo determinista y no constituyen asesoramiento médico, psicológico, legal ni financiero.',
+                themeToManuscript: 'Cambiar al tema Manuscrito Alquímico',
                 shareNote: 'El enlace contiene el nombre y la fecha de nacimiento: compártelo solo con quien confíes.',
                 loaderText: 'Procesando...',
                 mastheadRune: '⛤ Código Vibracional Descifrado ⛤',
@@ -2601,6 +2638,7 @@
         if (!state.result) {
             document.getElementById('res-date-info').textContent = d.ui.dateLabelInitial;
         }
+        paintThemeToggle();   // its accessible name is translated too
     }
 
     /* ═══════════════════════════════════════════
@@ -3292,16 +3330,28 @@
         if (cs) cs.setAttribute('content', THEME_SCHEME[t] || 'dark');
         document.documentElement.style.colorScheme = THEME_SCHEME[t] || 'dark';
         try { localStorage.setItem('arcanum_theme', t); } catch (e) { /* ignore */ }
-        document.querySelectorAll('.theme-btn').forEach(btn => {
-            const on = btn.dataset.theme === t;
-            btn.classList.toggle('active', on);
-            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+        paintThemeToggle();
         document.dispatchEvent(new CustomEvent('themechange'));
     }
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.addEventListener('click', () => setTheme(btn.dataset.theme));
-    });
+    /* The toggle shows the theme it will switch TO, and says so in its
+       accessible name — an icon alone would not tell you which way it goes. */
+    function paintThemeToggle() {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        const next = currentTheme === 'dark' ? 'manuscript' : 'dark';
+        const d = T[state.lang] || T.it;
+        const label = next === 'dark' ? d.ui.themeToDark : d.ui.themeToManuscript;
+        btn.querySelector('span').textContent = next === 'dark' ? '⛤' : '❦';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+    }
+
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            setTheme(currentTheme === 'dark' ? 'manuscript' : 'dark');
+        });
+    }
 
     /* ═══════════════════════════════════════════
        INIT

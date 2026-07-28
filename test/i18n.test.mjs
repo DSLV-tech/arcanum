@@ -1,0 +1,190 @@
+/* Every language must be a complete, structurally identical translation.
+   A missing key renders as an empty node; a lost {placeholder} silently drops
+   the value it was carrying. Neither is visible without looking. */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { loadEngine, INDEX } from './harness.mjs';
+
+const E = loadEngine();
+const T = E.T;
+const REF = 'it';
+const OTHERS = Object.keys(T).filter((l) => l !== REF);
+
+const ARRAYS = ['loader', 'tarot', 'tarotPositions', 'tarotKeys', 'tarotPlain',
+    'zodiac', 'chinese', 'compatLevels', 'glossary'];
+const DICTS = ['numero', 'numeroPlain', 'cycleYear', 'cycleKw', 'elements',
+    'chakras', 'stones'];
+
+const placeholders = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+const tags = (s) => [...String(s).matchAll(/<\/?\w+>/g)].map((m) => m[0]).join('');
+
+test('the expected languages are present', () => {
+    assert.deepEqual(Object.keys(T).sort(), ['en', 'es', 'it']);
+});
+
+test('every language declares its own code and locale', () => {
+    for (const [code, d] of Object.entries(T)) {
+        assert.equal(d.code, code);
+        assert.match(d.locale, /^[a-z]{2}-[A-Z]{2}$/, `${code} locale`);
+        assert.ok(d.docTitle, `${code} docTitle`);
+    }
+});
+
+test('no language is missing a top-level section', () => {
+    for (const lang of OTHERS) {
+        const missing = Object.keys(T[REF]).filter((k) => !(k in T[lang]));
+        assert.deepEqual(missing, [], `${lang} missing: ${missing}`);
+    }
+});
+
+test('UI keys match exactly — no missing and no leftovers', () => {
+    const ref = Object.keys(T[REF].ui).sort();
+    for (const lang of OTHERS) {
+        assert.deepEqual(Object.keys(T[lang].ui).sort(), ref, `${lang}.ui`);
+    }
+});
+
+test('no UI string is empty', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        for (const [k, v] of Object.entries(d.ui)) {
+            assert.equal(typeof v, 'string', `${lang}.ui.${k}`);
+            assert.ok(v.trim().length > 0, `${lang}.ui.${k} is empty`);
+        }
+    }
+});
+
+test('templates carry the same placeholders in every language', () => {
+    for (const k of Object.keys(T[REF].ui)) {
+        const ref = placeholders(T[REF].ui[k]);
+        for (const lang of OTHERS) {
+            assert.equal(placeholders(T[lang].ui[k]), ref,
+                `${lang}.ui.${k} placeholders differ from ${REF}`);
+        }
+    }
+});
+
+test('templates carry the same inline markup in every language', () => {
+    // these strings are injected with innerHTML
+    for (const k of Object.keys(T[REF].ui)) {
+        const ref = tags(T[REF].ui[k]);
+        for (const lang of OTHERS) {
+            assert.equal(tags(T[lang].ui[k]), ref, `${lang}.ui.${k} markup differs`);
+        }
+    }
+});
+
+test('list sections have identical lengths', () => {
+    for (const key of ARRAYS) {
+        const n = T[REF][key].length;
+        for (const lang of OTHERS) {
+            assert.equal(T[lang][key].length, n, `${lang}.${key}`);
+        }
+    }
+});
+
+test('keyed sections have identical keys', () => {
+    for (const key of DICTS) {
+        const ref = Object.keys(T[REF][key]).sort().join(',');
+        for (const lang of OTHERS) {
+            assert.equal(Object.keys(T[lang][key]).sort().join(','), ref, `${lang}.${key}`);
+        }
+    }
+});
+
+test('there is one tarot entry per arcanum, fully populated', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        assert.equal(d.tarot.length, E.ARCANA_META.length, `${lang}.tarot length`);
+        assert.equal(d.tarotKeys.length, E.ARCANA_META.length, `${lang}.tarotKeys`);
+        assert.equal(d.tarotPlain.length, E.ARCANA_META.length, `${lang}.tarotPlain`);
+        d.tarot.forEach((c, i) => {
+            assert.ok(c.n && c.e && c.kw, `${lang}.tarot[${i}] incomplete`);
+        });
+        d.tarotPlain.forEach((p, i) => assert.ok(p.trim(), `${lang}.tarotPlain[${i}] empty`));
+    }
+});
+
+test('numerology entries cover every reachable number', () => {
+    const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33];
+    for (const [lang, d] of Object.entries(T)) {
+        for (const n of numbers) {
+            assert.ok(d.numero[n]?.arch, `${lang}.numero[${n}].arch`);
+            assert.ok(d.numero[n]?.desc, `${lang}.numero[${n}].desc`);
+            assert.ok(d.numeroPlain[n], `${lang}.numeroPlain[${n}]`);
+            assert.ok(E.numeroData(d, n).arch, `${lang} numeroData(${n})`);
+            assert.ok(E.numeroPlainText(d, n), `${lang} numeroPlainText(${n})`);
+        }
+        assert.ok(d.stones.def, `${lang}.stones.def`);
+    }
+});
+
+test('every chakra and element referenced by the engine is translated', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        for (const k of Object.values(E.CHAKRA_BY_SOUL)) {
+            assert.ok(d.chakras[k], `${lang}.chakras.${k}`);
+        }
+        for (const k of Object.values(E.ELEMENT_BY_LIFEPATH)) {
+            assert.ok(d.elements[k], `${lang}.elements.${k}`);
+        }
+        for (const k of E.ZODIAC_ELEMENT) {
+            assert.ok(d.elements[k], `${lang}.elements.${k}`);
+        }
+        assert.ok(d.elements.ether, `${lang}.elements.ether fallback`);
+        assert.ok(d.chakras.sacral, `${lang}.chakras.sacral fallback`);
+    }
+});
+
+test('glossary and compatibility entries are complete', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        d.glossary.forEach((g, i) => assert.ok(g.t && g.d, `${lang}.glossary[${i}]`));
+        d.compatLevels.forEach((c, i) => assert.ok(c.label && c.desc, `${lang}.compatLevels[${i}]`));
+        assert.equal(d.compatLevels.length, 4, `${lang}.compatLevels count`);
+    }
+});
+
+test('Italian avoids the preposition + article collision', () => {
+    // "parla di {k0}" with keys like "La Prova" produced "di la prova"
+    const it = T.it.ui;
+    for (const key of ['readingTarot', 'dailyDescUp', 'dailyDescRev']) {
+        assert.doesNotMatch(it[key], /\b(di|a|da|in|su|con)\s+\{/,
+            `it.ui.${key} glues a preposition onto an article-initial value`);
+    }
+});
+
+test('every data-i18n attribute in the markup resolves to a string', () => {
+    const html = readFileSync(INDEX, 'utf8');
+    const keys = [...html.matchAll(/data-i18n(?:-ph)?="(\w+)"/g)].map((m) => m[1]);
+    assert.ok(keys.length > 20, 'expected many translated nodes');
+    for (const k of new Set(keys)) {
+        for (const [lang, d] of Object.entries(T)) {
+            assert.equal(typeof d.ui[k], 'string', `${lang}.ui.${k} used in markup but missing`);
+        }
+    }
+});
+
+test('every language button in the markup has a dictionary', () => {
+    const html = readFileSync(INDEX, 'utf8');
+    const langs = [...html.matchAll(/data-lang="(\w+)"/g)].map((m) => m[1]);
+    assert.ok(langs.length >= 3, 'expected at least three language buttons');
+    for (const l of new Set(langs)) {
+        assert.ok(T[l], `button offers "${l}" but there is no dictionary`);
+    }
+});
+
+test('browser language detection resolves to a supported language', () => {
+    for (const langs of [['es-MX', 'en'], ['it'], ['en-GB'], ['de-DE'], ['pt-BR', 'es-ES']]) {
+        const eng = loadEngine();
+        eng.__sandbox.navigator.languages = langs;
+        eng.__sandbox.navigator.language = langs[0];
+        const got = eng.detectLang();
+        assert.ok(T[got], `${langs} -> ${got}`);
+    }
+});
+
+test('the privacy notes are present in every language', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        assert.ok(d.ui.privacyNote?.trim(), `${lang}.ui.privacyNote`);
+        assert.ok(d.ui.shareNote?.trim(), `${lang}.ui.shareNote`);
+    }
+});

@@ -1,0 +1,5 @@
+# Assembled by `npm run build`; GitHub Actions rebuilds it on every deploy.
+_site/
+
+node_modules/
+.DS_Store

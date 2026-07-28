@@ -1,4 +1,4 @@
-# ⛤ ARCANUM — Esoteric Engine v2.0
+# ⛤ ARCANUM — Esoteric Engine v2.1
 ### DSLV.TECH
 
 Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocchi e mappatura cosmica. Inserisci nome e data di nascita per ottenere la tua decrittazione vibrazionale completa.
@@ -8,21 +8,23 @@ Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocch
 ## ✦ Funzionalità
 
 - **Matrice Numerologica** — Life Path, Expression, Soul Urge, Personality con descrizioni approfondite e una sintesi "In chiaro" in linguaggio semplice
-- **Identità Cosmica** — Segno zodiacale occidentale, zodiaco cinese, chakra dominante, pietra portafortuna
+- **Identità Cosmica** — Segno zodiacale occidentale, zodiaco cinese, chakra dominante, pietra portafortuna. Lo zodiaco cinese segue il **Capodanno lunare** (tabella 1900–2100): chi nasce a gennaio o inizio febbraio ottiene l'animale corretto, non quello dell'anno solare
 - **Carta del Giorno** — Arcano estratto algoritmicamente in base alla data corrente
 - **Cicli Personali** — Anno, Mese e Giorno personale calcolati sulla data odierna: cambiano nel tempo, un motivo per tornare ogni giorno
 - **3 Sigilli Divinatori** — Tre carte dei Tarocchi (Passato / Presente / Futuro) con flip animato
 - **La Lettura** — sintesi interpretativa che collega i quattro numeri tra loro (direzione vs manifestazione, anima vs personalità) e intreccia i tre Arcani in un'unica narrazione Passato→Presente→Futuro (appare dopo aver girato le carte)
 - **Analisi di Compatibilità** — Score vibrazionale tra due soggetti (opzionale)
 - **Il Codice degli Arcani** — la Sequenza Sacra 0→XXI con la chiave esoterica di ogni arcano (tradizione egizio-occulta) e la **frase iniziatica** che le lega in un unico racconto del cammino dell'anima. Ogni arcano estratto e la Carta del Giorno hanno anche una sintesi "In chiaro"
-- **Multilingua IT / EN** — selettore in alto a destra, rilevamento automatico della lingua del browser e memoria della scelta
+- **Multilingua IT / EN / ES** — selettore in alto a destra, rilevamento automatico dalle preferenze di lingua del browser e memoria della scelta
 - **Doppio tema** — ⛤ *Occult / Dark* e ❦ *Manoscritto Alchemico*, commutabili a runtime e persistenti
-- **Glossario Esoterico** — sezione collassabile che spiega in linguaggio semplice i termini della lettura (Sentiero di Vita, Espressione, Arcani, Chakra…), IT/EN
-- **Condivisione** — genera un permalink che riapre la stessa lettura (nome, data, lingua ed eventuale compatibilità); usa il menu di condivisione nativo su mobile o copia il link negli appunti
+- **Glossario Esoterico** — sezione collassabile che spiega in linguaggio semplice i termini della lettura (Sentiero di Vita, Espressione, Arcani, Chakra…), in tutte e tre le lingue
+- **Condivisione** — genera un permalink che riapre la stessa lettura (nome, data, lingua ed eventuale compatibilità); usa il menu di condivisione nativo su mobile o copia il link negli appunti. I parametri viaggiano nel **fragment** (`#…`), che i browser non trasmettono mai al server: nome e data di nascita non finiscono nei log di accesso né nell'header `Referer`
 
 ## ✧ Note tecniche
 
-- Zero dipendenze, single-file. Font caricati in modo non bloccante.
+- Zero dipendenze a runtime, nessun build step. `index.html` è l'app completa.
+- **Nessuna richiesta a terze parti**: i font sono self-hostati in `fonts/` (Google Fonts, licenza SIL OFL 1.1). Nessun IP dei visitatori raggiunge un CDN — rilevante per il GDPR — e la PWA rende correttamente anche a installazione offline a freddo.
+- **Estrazioni deterministiche ma uniformi**: il seme è un hash FNV-1a del nome normalizzato + data (l'ordine delle parole conta, gli spazi doppi no), mescolato con un PRNG mulberry32. La stessa persona ottiene sempre gli stessi Sigilli — quindi i permalink restano validi — mentre la Carta del Giorno deriva dall'hash del giorno di calendario, così cambia davvero ogni giorno per ogni Sentiero di Vita.
 - Animazioni ottimizzate: particelle scalate sul viewport, pausa automatica a tab nascosta, rispetto di `prefers-reduced-motion`.
 - Accessibilità di livello **WCAG AAA** come standard: contrasto testo ≥7:1 su entrambi i temi, target touch ≥44px, interlinea ≥1.5, heading semantici, label collegate, navigazione da tastiera dei tarocchi, `aria-live` sul loader, `prefers-reduced-motion`, validazione degli input.
 - Meta tag SEO / Open Graph inclusi.
@@ -37,30 +39,67 @@ Apri `index.html` direttamente nel browser per l'uso locale. Per le funzioni PWA
 ### File del progetto
 
 - `index.html` — l'app completa
-- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` — supporto PWA
+- `fonts/` — 18 woff2 self-hostati (~212 KB), precaricati dal service worker
+- `manifest.webmanifest`, `sw.js`, `icon-*.png` — supporto PWA
 - `ACCESSIBILITA-AAA.md` — checklist per l'audit di accessibilità
+- `test/`, `tools/`, `package.json` — suite di test e script di build; **non vengono pubblicati**
+- `.github/workflows/deploy.yml` — test + deploy automatici su GitHub Pages
 
 ---
 
-## 🌐 Attivare GitHub Pages
+## 🧪 Test
 
-1. **Crea un repository** su [github.com](https://github.com) — es. `arcanum`
-2. **Carica i file** — trascina `Arcanum.html` e `README.md` nel repository
-3. **Vai su Settings** → sezione **Pages** (nel menu laterale sinistro)
-4. **Branch** → seleziona `main` e cartella `/ (root)` → clicca **Save**
-5. Dopo circa 1 minuto il sito sarà live su:
+Nessuna dipendenza da installare: la suite gira con il runner integrato di Node (≥ 18).
 
-```
-https://<tuo-username>.github.io/arcanum/
+```bash
+npm test
 ```
 
-> **Nota:** rinomina `Arcanum.html` in `index.html` prima di caricare — GitHub Pages serve automaticamente `index.html` come pagina principale.
+I test caricano il vero `<script>` di `index.html` in un contesto `vm` con un DOM stub, quindi non possono divergere dall'app: se lo script solleva un'eccezione al caricamento, la suite fallisce subito. Coprono numerologia, zodiaco occidentale e cinese, estrazioni delle carte (uniformità con chi-quadro, determinismo, collisioni), validazione, parità dei tre dizionari, permalink e integrità degli asset.
+
+```bash
+npm run test:mutation
+```
+
+Reintroduce uno per uno i bug realmente accaduti in una copia usa-e-getta di `index.html` e verifica che la suite diventi rossa. Serve a impedire che i test si atrofizzino: una suite verde su un file sano non dimostra nulla se non fallisce mai su un file rotto.
+
+---
+
+## 🌐 Pubblicazione (GitHub Pages via Actions)
+
+Il deploy è automatico: a ogni push su `main` il workflow esegue i test e, solo se passano, pubblica il sito.
+
+**Configurazione, una volta sola:**
+
+1. Vai su **Settings → Pages**
+2. Alla voce **Source** scegli **GitHub Actions** (non "Deploy from a branch")
+3. Fai push su `main`
+
+```bash
+git push origin main
+```
+
+Il sito sarà live su `https://<utente>.github.io/arcanum/`.
+
+### Cosa viene pubblicato
+
+`tools/build-site.mjs` assembla `_site/` con una **allowlist esplicita**: solo `index.html`, i file PWA, le icone e `fonts/` — 24 file. `package.json`, `test/`, `tools/`, i `.md` e i backup non finiscono online. L'allowlist è la scelta giusta rispetto a un elenco di esclusioni: un file aggiunto in futuro dev'essere nominato per raggiungere il web, non escluso per restarne fuori.
+
+Per vedere in anticipo esattamente cosa verrà pubblicato:
+
+```bash
+npm run preview
+```
+
+> **Nota:** questo li toglie dal *sito*, non dal *repository*. Se il repo è pubblico — condizione necessaria per GitHub Pages nel piano gratuito — `test/` e `tools/` restano comunque leggibili su GitHub. Per nasconderli del tutto servirebbe un repo privato (Pages richiede un piano a pagamento) oppure spostarli in un repo separato.
+
+Non c'è alcun build step per l'app: i file vengono copiati così come sono, quindi `_site/index.html` è byte per byte il file che modifichi.
 
 ---
 
 ## 🛠 Stack
 
-`HTML5` · `CSS3` · `Vanilla JS` · `Canvas API` · `Google Fonts`
+`HTML5` · `CSS3` · `Vanilla JS` · `Canvas API` · font self-hostati (SIL OFL 1.1)
 
 ---
 

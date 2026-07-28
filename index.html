@@ -14,14 +14,21 @@
     <meta name="robots" content="index, follow">
 
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ARCANUM">
     <meta property="og:title" content="ARCANUM — Esoteric Engine v2.0">
     <meta property="og:description" content="Numerologia pitagorica, tarocchi e mappatura cosmica. La tua decrittazione vibrazionale completa.">
+    <meta property="og:image" content="icon-512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Il sigillo di ARCANUM">
     <meta property="og:locale" content="it_IT">
     <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
 
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="ARCANUM — Esoteric Engine v2.0">
     <meta name="twitter:description" content="Numerologia pitagorica, tarocchi e mappatura cosmica.">
+    <meta name="twitter:image" content="icon-512.png">
 
     <!-- Emoji favicon (no extra file) -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%A4%3C/text%3E%3C/svg%3E">
@@ -33,13 +40,161 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="ARCANUM">
 
-    <!-- Fonts: preconnect + non-blocking load -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@600;700;800&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@600;700;800&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;800&display=swap"></noscript>
+    <!-- Fonts are self-hosted: no third-party request, so no visitor IP reaches
+         a font CDN, and the PWA renders correctly offline on a cold install.
+         The two faces visible above the fold are preloaded. -->
+    <link rel="preload" as="font" type="font/woff2" href="fonts/dm-mono-400-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-decorative-400-latin.woff2" crossorigin>
 
     <style>
+        /* Self-hosted from Google Fonts (SIL Open Font License 1.1).
+           Variable faces are stored once and declared with a weight range. */
+
+        @font-face {
+          font-family: 'Cinzel';
+          font-style: normal;
+          font-weight: 400 800;
+          font-display: swap;
+          src: url(fonts/cinzel-400-800-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'Cinzel';
+          font-style: normal;
+          font-weight: 400 800;
+          font-display: swap;
+          src: url(fonts/cinzel-400-800-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Cinzel Decorative';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(fonts/cinzel-decorative-400-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'Cinzel Decorative';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(fonts/cinzel-decorative-400-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Cinzel Decorative';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(fonts/cinzel-decorative-700-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'Cinzel Decorative';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(fonts/cinzel-decorative-700-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Cinzel Decorative';
+          font-style: normal;
+          font-weight: 900;
+          font-display: swap;
+          src: url(fonts/cinzel-decorative-900-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'Cinzel Decorative';
+          font-style: normal;
+          font-weight: 900;
+          font-display: swap;
+          src: url(fonts/cinzel-decorative-900-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: italic;
+          font-weight: 300;
+          font-display: swap;
+          src: url(fonts/dm-mono-300-italic-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: italic;
+          font-weight: 300;
+          font-display: swap;
+          src: url(fonts/dm-mono-300-italic-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: normal;
+          font-weight: 300;
+          font-display: swap;
+          src: url(fonts/dm-mono-300-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: normal;
+          font-weight: 300;
+          font-display: swap;
+          src: url(fonts/dm-mono-300-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(fonts/dm-mono-400-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(fonts/dm-mono-400-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+          src: url(fonts/dm-mono-500-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'DM Mono';
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+          src: url(fonts/dm-mono-500-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Syne';
+          font-style: normal;
+          font-weight: 600 800;
+          font-display: swap;
+          src: url(fonts/syne-600-800-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+          font-family: 'Syne';
+          font-style: normal;
+          font-weight: 600 800;
+          font-display: swap;
+          src: url(fonts/syne-600-800-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
         :root {
             --bg: #020202;
             --panel: rgba(8, 6, 4, 0.92);
@@ -79,6 +234,12 @@
             overflow-x: hidden;
             overflow-wrap: break-word;
             word-break: break-word;
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            margin: -1px; padding: 0; border: 0;
+            clip-path: inset(50%); overflow: hidden; white-space: nowrap;
         }
 
         :focus-visible {
@@ -258,14 +419,14 @@
             margin-bottom: 20px; animation: flicker 6s infinite;
         }
 
-        h1 {
+        #input-section h1 {
             font-family: var(--serif-deco); font-size: 34px;
             text-transform: uppercase; letter-spacing: 0.05em;
             margin-bottom: 8px; text-align: center;
             color: var(--ivory); text-shadow: 0 0 20px rgba(255,255,255,0.3);
             line-height: 1.1;
         }
-        h1 .x { color: var(--gold); text-shadow: var(--gold-glow); }
+        #input-section h1 .x { color: var(--gold); text-shadow: var(--gold-glow); }
         p.desc {
             font-size: 11px; color: var(--ivory-dim); text-align: center;
             margin-bottom: 44px; letter-spacing: 0.08em; line-height: 1.7;
@@ -311,6 +472,19 @@
             margin-top: 8px; text-align: center; text-transform: uppercase;
         }
         .field-error.show { display: block; animation: revealFade 0.3s ease; }
+
+        .privacy-note {
+            margin-top: 18px; text-align: center;
+            font-size: 11px; line-height: 1.7; letter-spacing: 0.04em;
+            color: var(--ivory-dim);
+        }
+        .results-actions + .privacy-note { margin-top: 20px; max-width: 460px; margin-inline: auto; }
+
+        .noscript-note {
+            border: 1px solid var(--red); color: var(--red-text);
+            font-size: 12px; line-height: 1.8; letter-spacing: 0.04em;
+            padding: 16px 18px; margin-bottom: 32px; text-align: center;
+        }
 
         .separator {
             display: flex; align-items: center; gap: 12px;
@@ -428,7 +602,11 @@
             position: sticky; top: 0; z-index: 20;
             display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto;
             width: 100%; padding: 10px 4px; margin-bottom: 24px;
+            /* "safe" keeps the row centred when it fits but falls back to
+               flex-start when it overflows, so the first chip stays reachable. */
             justify-content: center;
+            justify-content: safe center;
+            scroll-behavior: smooth;
             background: linear-gradient(180deg, rgba(2,2,2,0.96) 60%, rgba(2,2,2,0.4));
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--line);
@@ -445,6 +623,11 @@
         .results-nav a:hover, .results-nav a:focus-visible {
             color: var(--gold-bright); border-color: var(--gold-dim); background: rgba(212,175,55,0.06);
         }
+        .results-nav a[aria-current="true"] {
+            color: var(--gold-bright); border-color: var(--gold);
+            background: rgba(212,175,55,0.12);
+        }
+        @media (prefers-reduced-motion: reduce) { .results-nav { scroll-behavior: auto; } }
 
         /* ======= SECTION TITLES ======= */
         .section-header {
@@ -831,7 +1014,6 @@
             padding: 14px 26px; backdrop-filter: blur(20px);
             opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.4s ease;
         }
-        .toast[hidden] { display: block; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         /* ======= SITE FOOTER ======= */
@@ -877,7 +1059,7 @@
             .numero-grid { grid-template-columns: repeat(2,1fr); }
             .identity-grid { grid-template-columns: repeat(2,1fr); }
             .tarot-container { flex-direction: column; align-items: center; gap: 60px; }
-            h1 { font-size: 26px; }
+            #input-section h1 { font-size: 26px; }
             #input-section { padding: 36px 28px; }
             .masthead-name { font-size: 36px; }
             .daily-card-wrap { flex-direction: column; text-align: center; }
@@ -1085,8 +1267,9 @@
                 <button type="button" class="lang-btn theme-btn" data-theme="manuscript" aria-pressed="false" title="Alchemical Manuscript" aria-label="Alchemical Manuscript theme">❦</button>
             </div>
             <div class="lang-switch" role="group" aria-label="Language">
-                <button type="button" class="lang-btn" data-lang="it" aria-pressed="true">IT</button>
-                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                <button type="button" class="lang-btn" data-lang="it" aria-pressed="true" lang="it">IT</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button>
             </div>
         </div>
     </header>
@@ -1103,6 +1286,13 @@
             <h1><span class="x">A</span>RCANUM</h1>
             <p class="desc" data-i18n="desc">Decrittazione dell'Entità Vibrazionale attraverso calcolo numerico Pitagorico, lettura degli Arcani Maggiori e mappatura cosmica della coscienza.</p>
 
+            <noscript>
+                <p class="noscript-note">
+                    ⚠ ARCANUM esegue ogni calcolo nel browser: attiva JavaScript per ottenere la tua lettura.<br>
+                    <span lang="en">⚠ ARCANUM runs every calculation in your browser: enable JavaScript to get your reading.</span>
+                </p>
+            </noscript>
+
             <div class="loader-wrap" id="loader-wrap">
                 <div class="sigil-loader" aria-hidden="true"></div>
                 <div class="loader-text" data-i18n="loaderText">Elaborazione in corso...</div>
@@ -1113,12 +1303,12 @@
                 <div class="input-group">
                     <label for="fullName" data-i18n="labelName">◈ Designazione Soggetto (Nome Completo)</label>
                     <input type="text" id="fullName" name="fullName" required placeholder="— nome —" data-i18n-ph="phName" autocomplete="name" aria-describedby="err-name">
-                    <div class="field-error" id="err-name" data-i18n="errName">Inserisci un nome valido (min. 2 lettere).</div>
+                    <div class="field-error" id="err-name" role="alert" data-i18n="errName">Inserisci un nome valido (min. 2 lettere).</div>
                 </div>
                 <div class="input-group">
                     <label for="birthDate" data-i18n="labelDob">◈ Punto di Origine (Data di Nascita)</label>
                     <input type="date" id="birthDate" name="birthDate" required aria-describedby="err-dob">
-                    <div class="field-error" id="err-dob" data-i18n="errDob">Inserisci una data di nascita valida (non futura).</div>
+                    <div class="field-error" id="err-dob" role="alert" data-i18n="errDob">Inserisci una data di nascita valida (non futura).</div>
                 </div>
 
                 <div class="separator" data-i18n="sepCompat">⬡ compatibilità opzionale ⬡</div>
@@ -1139,6 +1329,7 @@
                 <button type="submit" class="btn-primary" id="btn-submit" data-i18n="btnSubmit">
                     ⬡ Avvia Algoritmo Esoterico ⬡
                 </button>
+                <p class="privacy-note" data-i18n="privacyNote">I calcoli avvengono interamente nel tuo browser. Nessun dato viene inviato o salvato su un server.</p>
             </form>
         </div>
 
@@ -1150,13 +1341,13 @@
             <!-- MASTHEAD -->
             <div class="player-masthead">
                 <div class="masthead-rune" data-i18n="mastheadRune">⛤ Codice Vibrazionale Decrittato ⛤</div>
-                <div class="masthead-name" id="res-name">———</div>
+                <h1 class="masthead-name" id="res-name">———</h1>
                 <div class="masthead-sub" id="res-date-info" data-i18n="dateLabelInitial">Data di Nascita: —</div>
             </div>
 
             <!-- NUMEROLOGIA -->
             <div class="section-header" id="sec-num">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secNumero">◈ Matrice Numerologica</div>
+                <h2 class="section-title" data-i18n="secNumero">◈ Matrice Numerologica</h2>
             </div>
             <div class="section-sub" id="num-section-sub" data-i18n="numeroSub">Codici vibrazionali estratti dall'analisi pitagorica</div>
 
@@ -1197,19 +1388,19 @@
 
             <!-- IDENTITÀ COSMICA -->
             <div class="section-header" id="sec-identity">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secIdentity">◈ Identità Cosmica</div>
+                <h2 class="section-title" data-i18n="secIdentity">◈ Identità Cosmica</h2>
             </div>
             <div class="identity-grid" id="identity-grid"></div>
 
             <!-- CARTA DEL GIORNO -->
             <div class="section-header" id="sec-daily">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secDaily">◈ Carta del Giorno</div>
+                <h2 class="section-title" data-i18n="secDaily">◈ Carta del Giorno</h2>
             </div>
             <div class="daily-card-wrap" id="daily-card-wrap"></div>
 
             <!-- CICLI PERSONALI -->
             <div class="section-header" id="sec-cycles">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secCycles">◈ Cicli Personali</div>
+                <h2 class="section-title" data-i18n="secCycles">◈ Cicli Personali</h2>
             </div>
             <div class="section-sub" id="cycles-sub"></div>
             <div class="cycles-grid" id="cycles-grid"></div>
@@ -1221,14 +1412,14 @@
             <!-- COMPATIBILITÀ -->
             <div id="compat-section">
                 <div class="section-header" id="sec-compat">
-                    <div class="section-title" role="heading" aria-level="2" data-i18n="secCompat">◈ Analisi Compatibilità</div>
+                    <h2 class="section-title" data-i18n="secCompat">◈ Analisi Compatibilità</h2>
                 </div>
                 <div class="compat-result" id="compat-result"></div>
             </div>
 
             <!-- TAROT -->
             <div class="section-header" id="sec-tarot" style="margin-top:70px">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secTarot">◈ I Tre Sigilli Divinatori</div>
+                <h2 class="section-title" data-i18n="secTarot">◈ I Tre Sigilli Divinatori</h2>
             </div>
             <div class="tarot-instruction" data-i18n="tarotInstruction">
                 Interagisci con i dorsi in successione per rivelare i tuoi Arcani
@@ -1237,7 +1428,7 @@
 
             <!-- LETTURA INTERPRETATIVA -->
             <div class="section-header" id="sec-reading" style="margin-top:70px">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secReading">◈ La Lettura</div>
+                <h2 class="section-title" data-i18n="secReading">◈ La Lettura</h2>
             </div>
             <div class="reading-wrap">
                 <p class="reading-num" id="reading-num"></p>
@@ -1247,7 +1438,7 @@
 
             <!-- CODICE DEGLI ARCANI (SEQUENZA SACRA) -->
             <div class="section-header" id="sec-sequence" style="margin-top:70px">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secSequence">◈ Il Codice degli Arcani Maggiori</div>
+                <h2 class="section-title" data-i18n="secSequence">◈ Il Codice degli Arcani Maggiori</h2>
             </div>
             <p class="section-sub" data-i18n="sequenceIntro" style="margin-top:0; margin-bottom:28px;">La sequenza sacra.</p>
             <button class="seq-toggle" id="seq-toggle" aria-expanded="false" aria-controls="sequence-note sequence-list" data-i18n="seqShow">⬡ Rivela la Sequenza Sacra ⬡</button>
@@ -1256,7 +1447,7 @@
 
             <!-- GLOSSARIO ESOTERICO -->
             <div class="section-header" id="sec-glossary" style="margin-top:70px">
-                <div class="section-title" role="heading" aria-level="2" data-i18n="secGlossary">◈ Glossario Esoterico</div>
+                <h2 class="section-title" data-i18n="secGlossary">◈ Glossario Esoterico</h2>
             </div>
             <p class="section-sub" data-i18n="glossaryIntro" style="margin-top:0; margin-bottom:28px;">I termini chiave della lettura, spiegati in modo semplice.</p>
             <button class="seq-toggle" id="gloss-toggle" aria-expanded="false" aria-controls="glossary-list" data-i18n="glossaryShow">⬡ Apri il Glossario ⬡</button>
@@ -1266,6 +1457,7 @@
                 <button class="btn-share" id="btn-share" data-i18n="shareBtn">⛤ Condividi il Responso ⛤</button>
                 <button class="btn-restart" id="btn-restart" data-i18n="btnRestart">[ Chiudi Connessione · Purga Dati ]</button>
             </div>
+            <p class="privacy-note" data-i18n="shareNote">Il link contiene nome e data di nascita: condividilo solo con chi vuoi.</p>
         </div>
     </main>
 
@@ -1274,7 +1466,8 @@
         <span class="footer-sub" data-i18n="headerSub">Secure Uplink — Esoteric Engine v2.0</span>
     </footer>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="sr-live" role="status" aria-live="polite"></div>
 
     <script>
     "use strict";
@@ -1306,20 +1499,43 @@
             return Math.max(28, Math.min(90, Math.round(area / 22000)));
         }
 
-        function init() {
-            W = c.width = window.innerWidth;
-            H = c.height = window.innerHeight;
-            linkDist = W < 640 ? 0 : 90;               // skip link web on small screens
-            const n = particleCount();
-            const st = curStyle();
-            pts = Array.from({ length: n }, () => ({
+        function newPoint(st) {
+            return {
                 x: Math.random() * W, y: Math.random() * H,
                 r: Math.random() * 1.2 + 0.2,
                 vx: (Math.random() - 0.5) * 0.4,
                 vy: -(Math.random() * 0.6 + 0.2),
                 color: Math.random() > 0.75 ? st.particle[0] : st.particle[1],
                 alpha: Math.random() * 0.6 + 0.2
-            }));
+            };
+        }
+
+        /* Size the backing store to device pixels so points stay crisp on HiDPI,
+           and use the canvas' own box (not innerWidth) so a scrollbar can't stretch it. */
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = c.clientWidth || window.innerWidth;
+            H = c.clientHeight || window.innerHeight;
+            c.width = Math.round(W * dpr);
+            c.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            linkDist = W < 640 ? 0 : 90;               // skip link web on small screens
+        }
+
+        /* Reflow keeps existing particles (no visual "jump"); only the count adapts. */
+        function reflow() {
+            resizeCanvas();
+            const st = curStyle();
+            const n = particleCount();
+            if (!pts) { pts = Array.from({ length: n }, () => newPoint(st)); return; }
+            while (pts.length > n) pts.pop();
+            while (pts.length < n) pts.push(newPoint(st));
+            for (const p of pts) { p.x = Math.min(p.x, W); p.y = Math.min(p.y, H); }
+        }
+
+        function recolor() {
+            const st = curStyle();
+            for (const p of pts) p.color = Math.random() > 0.75 ? st.particle[0] : st.particle[1];
         }
 
         function draw() {
@@ -1362,7 +1578,7 @@
         let rt;
         window.addEventListener('resize', () => {
             clearTimeout(rt);
-            rt = setTimeout(() => { init(); }, 200);
+            rt = setTimeout(() => { reflow(); if (reduceMotion) { draw(); stop(); } }, 200);
         });
 
         // pause when tab is hidden (saves battery/CPU)
@@ -1372,11 +1588,11 @@
 
         // recolor particles when theme changes
         document.addEventListener('themechange', () => {
-            init();
-            if (reduceMotion) draw();
+            recolor();
+            if (reduceMotion) { draw(); stop(); }
         });
 
-        init();
+        reflow();
         if (reduceMotion) { draw(); stop(); } // render a single static frame
         else start();
     })();
@@ -1388,7 +1604,9 @@
         const c = document.getElementById('sigil-canvas');
         const ctx = c.getContext('2d');
         const SIZE = 600;
-        c.width = SIZE; c.height = SIZE;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = SIZE * dpr; c.height = SIZE * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const cx = SIZE / 2, cy = SIZE / 2;
         let rot = 0, rafId = null;
 
@@ -1455,17 +1673,27 @@
        GLITCH / SCRAMBLE TEXT
        ═══════════════════════════════════════════ */
     const CHARS = "XABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%⛤✦◈⬡⌘";
+    /* One scramble per element: a new call cancels the one still running, so a
+       re-render (e.g. language switch mid-animation) can't leave two intervals
+       fighting over the same node. */
+    const scrambleTimers = new WeakMap();
+    function stopScramble(el) {
+        const iv = scrambleTimers.get(el);
+        if (iv) { clearInterval(iv); scrambleTimers.delete(el); }
+    }
     function scramble(el, final, dur = 900) {
         if (!el) return;
+        stopScramble(el);
         if (reduceMotion) { el.textContent = final; return; }
         const start = Date.now(), len = final.length;
         const iv = setInterval(() => {
             const p = Math.min((Date.now() - start) / dur, 1);
-            if (p >= 1) { clearInterval(iv); el.textContent = final; return; }
+            if (p >= 1) { stopScramble(el); el.textContent = final; return; }
             el.textContent = Array.from({ length: len }, (_, i) =>
                 i < p * len ? final[i] : CHARS[Math.floor(Math.random() * CHARS.length)]
             ).join('');
         }, 28);
+        scrambleTimers.set(el, iv);
     }
 
     /* ═══════════════════════════════════════════
@@ -1525,29 +1753,82 @@
         }
     };
 
-    /* Seeded PRNG helpers (unsigned) */
-    function nextSeed(s) { return (Math.imul(s, 1664525) + 1013904223) >>> 0; }
+    /* ═══════════════════════════════════════════
+       SEEDED DRAWS
+
+       The draw must be deterministic: a shared permalink has to reproduce the
+       exact same cards. But determinism is not randomness — the seed has to be
+       hashed, and the reduction has to use the HIGH bits.
+
+       An LCG's low bits are its worst (bit k repeats with period 2^k), so the
+       old `seed % n` produced a badly skewed shuffle. And seeding the daily draw
+       with a value linear in the date made `(date * lifePath) % 22` an
+       arithmetic progression whose cycle is 22/gcd(lifePath, 22): a Life Path 22
+       saw one single card forever, 11 and 33 alternated between two.
+       ═══════════════════════════════════════════ */
+
+    /* FNV-1a + murmur3 final avalanche. Order-sensitive, so an anagram of a name
+       no longer collides with it. */
+    function hash32(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        h ^= h >>> 16; h = Math.imul(h, 2246822507);
+        h ^= h >>> 13; h = Math.imul(h, 3266489909);
+        return (h ^ (h >>> 16)) >>> 0;
+    }
+
+    /* mulberry32 — well-mixed 32-bit PRNG returning [0,1). Taking a float and
+       multiplying uses the high bits, which is what makes the shuffle uniform. */
+    function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+            a = (a + 0x6D2B79F5) >>> 0;
+            let t = a;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    /* Stable identity of a reading: same person, same sigils, forever. */
+    function personKey(name, dob) {
+        return name.trim().toLowerCase().replace(/\s+/g, ' ') + '|' + dob;
+    }
+
+    /* The two seeds are named functions rather than inline expressions so the
+       test suite exercises the real derivation instead of reproducing it. */
+    function sigilSeed(name, dob) {
+        return hash32('sigils#' + personKey(name, dob));
+    }
+    function dailySeed(name, dob, date) {
+        const dayKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+        return hash32('daily#' + dayKey + '#' + personKey(name, dob));
+    }
+
+    const REV_CHANCE_SIGIL = 0.2, REV_CHANCE_DAILY = 0.3;
 
     function drawCards(n, seed) {
-        seed = seed >>> 0;
+        const rnd = mulberry32(seed);
         const order = Array.from({ length: ARCANA_META.length }, (_, i) => i);
-        for (let i = order.length - 1; i > 0; i--) {
-            seed = nextSeed(seed);
-            const j = seed % (i + 1);
+        for (let i = order.length - 1; i > 0; i--) {          // Fisher-Yates
+            const j = Math.floor(rnd() * (i + 1));
             [order[i], order[j]] = [order[j], order[i]];
         }
         const res = [];
         for (let i = 0; i < Math.min(n, order.length); i++) {
-            seed = nextSeed(seed);
-            res.push({ idx: order[i], rev: (seed % 10) < 2 });
+            res.push({ idx: order[i], rev: rnd() < REV_CHANCE_SIGIL });
         }
         return res;
     }
     function dailyDraw(seed) {
-        seed = seed >>> 0;
-        const idx = seed % ARCANA_META.length;
-        seed = nextSeed(seed);
-        return { idx, rev: (seed % 10) < 3 };
+        const rnd = mulberry32(seed);
+        return {
+            idx: Math.floor(rnd() * ARCANA_META.length),
+            rev: rnd() < REV_CHANCE_DAILY
+        };
     }
 
     /* ═══════════════════════════════════════════
@@ -1559,8 +1840,32 @@
         if (m === 1 && d < 20) return 0;
         return d < ZODIAC_BOUNDARIES[mi][1] ? mi : mi + 1;
     }
-    function chineseZodiacIdx(year) {
-        return ((year - 4) % 12 + 12) % 12;
+    /* Chinese New Year falls between Jan 21 and Feb 21, so the animal does NOT
+       change on Jan 1: someone born 15 Jan 1990 is a Snake (1989), not a Horse.
+       Table = day-of-year of Chinese New Year for 1900..2100, encoded as one
+       base-36 digit per year offset from Jan 21 (0 = Jan 21 ... 31 = Feb 21).
+       Computed from Meeus' new-moon/solstice algorithms and checked against 40
+       published dates; 2034 is set by hand because the leap 11th month of 2033
+       breaks the "two lunations after the solstice month" rule. */
+    const CNY_FIRST_YEAR = 1900;
+    const CNY_TABLE =
+        'ati8qe4nc1k9sg5oe2lbui7qf3nc2k9rg5oe3lati6pf4nc1k8rg6od3masi7pf4nc0j9rg6pd2lash7qf4ncuj8rg6' +
+        'pe2kath7qf3mb1j8sh5od2kati7qf4mb1k8rg5nd2lati7pe3mb1k9rg5oc2lbti7pe3mc0j8rf5od2lath6pf3mc1j' +
+        '8rg5od3k9sh6pf4mb0j';
+
+    /* Day-of-year (Jan 1 = 1) of Chinese New Year, or null outside the table. */
+    function chineseNewYearDoy(year) {
+        const i = year - CNY_FIRST_YEAR;
+        if (i < 0 || i >= CNY_TABLE.length) return null;
+        return parseInt(CNY_TABLE[i], 36) + 21;
+    }
+
+    function chineseZodiacIdx(year, month, day) {
+        // Only January and February can precede the New Year.
+        const doy = month === 1 ? day : (month === 2 ? 31 + day : Infinity);
+        const cny = chineseNewYearDoy(year);
+        const lunarYear = (cny !== null && doy < cny) ? year - 1 : year;
+        return ((lunarYear - 4) % 12 + 12) % 12;
     }
 
     /* ═══════════════════════════════════════════
@@ -1601,6 +1906,8 @@
                 labelName2: '◈ Designazione Soggetto B (Nome)',
                 labelDob2: '◈ Punto di Origine Soggetto B',
                 btnSubmit: '⬡ Avvia Algoritmo Esoterico ⬡',
+                privacyNote: 'I calcoli avvengono interamente nel tuo browser. Nessun dato viene inviato o salvato su un server.',
+                shareNote: 'Il link contiene nome e data di nascita: condividilo solo con chi vuoi.',
                 loaderText: 'Elaborazione in corso...',
                 mastheadRune: '⛤ Codice Vibrazionale Decrittato ⛤',
                 navNum: 'Numeri', navIdentity: 'Identità', navDaily: 'Oggi', navCycles: 'Cicli',
@@ -1616,8 +1923,8 @@
                 elementLabel: 'Elemento', energyLabel: 'Energia', stoneSub: 'Abbinata al numero',
                 secDaily: '◈ Carta del Giorno', dailyEyebrow: '⛤ Arcano del Giorno —',
                 dailyUpright: '[ DRITTA — Energia Diretta ]', dailyReversed: '[ ROVESCIATA — Energia Bloccata ]',
-                dailyDescUp: 'Oggi il tuo campo vibrazionale è allineato con il principio di <em>{kw}</em>. Agisci con questa consapevolezza.',
-                dailyDescRev: "L'energia di questa carta è invertita oggi: esamina le resistenze interiori legate a <em>{kw}</em>.",
+                dailyDescUp: 'Oggi il tuo campo vibrazionale è allineato con questo principio: <em>{kw}</em>. Agisci con questa consapevolezza.',
+                dailyDescRev: "L'energia di questa carta è invertita oggi: esamina le resistenze interiori legate a questo tema — <em>{kw}</em>.",
                 secCycles: '◈ Cicli Personali',
                 cyclesSub: "L'energia del momento, calcolata per oggi ({date}): l'Anno dà il tema di fondo, il Mese e il Giorno le sfumature. Cambia nel tempo.",
                 cycleYearTitle: 'Anno Personale', cycleMonthTitle: 'Mese Personale', cycleDayTitle: 'Giorno Personale',
@@ -1626,6 +1933,7 @@
                 secCompat: '◈ Analisi Compatibilità', compatSynergy: 'Sinergia',
                 secTarot: '◈ I Tre Sigilli Divinatori',
                 tarotInstruction: 'Interagisci con i dorsi in successione per rivelare i tuoi Arcani',
+                tarotReveal: 'Rivela la carta — {pos}',
                 tUpright: '[ DRITTA ]', tReversed: '[ ROVESCIATA ]',
                 secReading: '◈ La Lettura',
                 readingNum: "Il tuo Sentiero di Vita <b>{dest}</b> — {archDest} — indica la direzione della tua esistenza; l'Espressione <b>{expr}</b> — {archExpr} — è il modo in cui la porti nel mondo. {bridge} {soul}",
@@ -1633,7 +1941,7 @@
                 readingBridgeDiff: "Tra la meta e i tuoi mezzi corre una distanza da colmare: è proprio lì che avviene la crescita.",
                 readingSoulSame: "Nel profondo desideri e appari allo stesso modo: interiorità ed esteriorità combaciano.",
                 readingSoulDiff: "Nel profondo desideri {archSoul}, ma agli altri appari come {archPers}: far dialogare questi due volti è la tua alchimia.",
-                readingTarot: "Il Passato parla di {k0}; il Presente ti mette di fronte a {k1}; il Futuro promette {k2}. Tre tappe di un solo cammino: onora ciò che è stato, agisci nel presente, prepara ciò che viene.",
+                readingTarot: "Il Passato porta {k0}; il Presente ti mette di fronte a un tema — {k1}; il Futuro promette {k2}. Tre tappe di un solo cammino: onora ciò che è stato, agisci nel presente, prepara ciò che viene.",
                 readingRev: " (in forma ancora da sciogliere)",
                 readingTarotHint: "Gira le tre carte per completare la lettura.",
                 keyLabel: 'Chiave', secSequence: '◈ Il Codice degli Arcani Maggiori',
@@ -1649,7 +1957,7 @@
                 shareCopied: '✦ Link copiato negli appunti ✦',
                 shareError: 'Impossibile copiare il link',
                 btnRestart: '[ Chiudi Connessione · Purga Dati ]',
-                dateInfo: 'Nato/a il {d}/{m}/{y} · Anno {yr} · Ciclo {cy}',
+                dateInfo: 'Nato/a il {d}/{m}/{y} · Sentiero di Vita {cy} · Anno Personale {py}',
                 dateLabelInitial: 'Data di Nascita: —',
                 errName: 'Inserisci un nome valido (min. 2 lettere).',
                 errDob: 'Inserisci una data di nascita valida (non futura).'
@@ -1792,7 +2100,8 @@
                 {t:"Dritta / Rovesciata",d:"Orientamento della carta: dritta = energia diretta, rovesciata = energia bloccata o interiore."},
                 {t:"Chakra",d:"Centri energetici del corpo nella tradizione orientale; qui associato al tuo numero dell'anima."},
                 {t:"Sinergia",d:"Numero che sintetizza l'incontro tra due percorsi nell'analisi di compatibilità."},
-                {t:"Cicli personali",d:"Anno, Mese e Giorno personale: numeri che descrivono l'energia del periodo attuale e cambiano con il calendario."}
+                {t:"Cicli personali",d:"Anno, Mese e Giorno personale: numeri che descrivono l'energia del periodo attuale e cambiano con il calendario."},
+                {t:"Zodiaco Cinese",d:"L'animale dell'anno lunare: cambia al Capodanno cinese (fra il 21 gennaio e il 21 febbraio), non il 1° gennaio."}
             ]
         },
 
@@ -1811,6 +2120,8 @@
                 labelName2: '◈ Subject B Designation (Name)',
                 labelDob2: '◈ Point of Origin — Subject B',
                 btnSubmit: '⬡ Run Esoteric Algorithm ⬡',
+                privacyNote: 'Everything is calculated inside your browser. No data is sent to or stored on a server.',
+                shareNote: 'The link carries the name and date of birth: share it only with people you trust.',
                 loaderText: 'Processing...',
                 mastheadRune: '⛤ Vibrational Code Decrypted ⛤',
                 navNum: 'Numbers', navIdentity: 'Identity', navDaily: 'Today', navCycles: 'Cycles',
@@ -1826,8 +2137,8 @@
                 elementLabel: 'Element', energyLabel: 'Energy', stoneSub: 'Paired with number',
                 secDaily: '◈ Card of the Day', dailyEyebrow: '⛤ Arcanum of the Day —',
                 dailyUpright: '[ UPRIGHT — Direct Energy ]', dailyReversed: '[ REVERSED — Blocked Energy ]',
-                dailyDescUp: 'Today your vibrational field is aligned with the principle of <em>{kw}</em>. Act with this awareness.',
-                dailyDescRev: "This card's energy is reversed today: examine the inner resistances tied to <em>{kw}</em>.",
+                dailyDescUp: 'Today your vibrational field is aligned with this principle: <em>{kw}</em>. Act with this awareness.',
+                dailyDescRev: "This card's energy is reversed today: examine the inner resistances tied to this theme — <em>{kw}</em>.",
                 secCycles: '◈ Personal Cycles',
                 cyclesSub: "The energy of the moment, calculated for today ({date}): the Year gives the underlying theme, the Month and Day the nuances. It changes over time.",
                 cycleYearTitle: 'Personal Year', cycleMonthTitle: 'Personal Month', cycleDayTitle: 'Personal Day',
@@ -1836,6 +2147,7 @@
                 secCompat: '◈ Compatibility Analysis', compatSynergy: 'Synergy',
                 secTarot: '◈ The Three Divinatory Sigils',
                 tarotInstruction: 'Interact with the card backs in turn to reveal your Arcana',
+                tarotReveal: 'Reveal the card — {pos}',
                 tUpright: '[ UPRIGHT ]', tReversed: '[ REVERSED ]',
                 secReading: '◈ The Reading',
                 readingNum: "Your Life Path <b>{dest}</b> — {archDest} — sets the direction of your life; your Expression <b>{expr}</b> — {archExpr} — is how you carry it into the world. {bridge} {soul}",
@@ -1843,7 +2155,7 @@
                 readingBridgeDiff: "Between your goal and your means lies a gap to bridge — and that is exactly where growth happens.",
                 readingSoulSame: "Deep down you desire and appear the same way: inner and outer selves match.",
                 readingSoulDiff: "Deep down you long for {archSoul}, yet to others you appear as {archPers}: making these two faces speak to each other is your alchemy.",
-                readingTarot: "The Past speaks of {k0}; the Present sets before you {k1}; the Future promises {k2}. Three stages of one path: honor what was, act in the present, prepare what comes.",
+                readingTarot: "The Past carries {k0}; the Present sets a theme before you — {k1}; the Future promises {k2}. Three stages of one path: honor what was, act in the present, prepare what comes.",
                 readingRev: " (still in a form to be unblocked)",
                 readingTarotHint: "Flip the three cards to complete the reading.",
                 keyLabel: 'Key', secSequence: '◈ The Code of the Major Arcana',
@@ -1859,7 +2171,7 @@
                 shareCopied: '✦ Link copied to clipboard ✦',
                 shareError: "Couldn't copy the link",
                 btnRestart: '[ Close Connection · Purge Data ]',
-                dateInfo: 'Born {d}/{m}/{y} · Year {yr} · Cycle {cy}',
+                dateInfo: 'Born {d}/{m}/{y} · Life Path {cy} · Personal Year {py}',
                 dateLabelInitial: 'Date of Birth: —',
                 errName: 'Enter a valid name (min. 2 letters).',
                 errDob: 'Enter a valid date of birth (not in the future).'
@@ -2002,7 +2314,222 @@
                 {t:"Upright / Reversed",d:"The card's orientation: upright = direct energy, reversed = blocked or inner energy."},
                 {t:"Chakra",d:"Energy centers of the body in Eastern tradition; here tied to your soul number."},
                 {t:"Synergy",d:"A number that summarizes how two paths meet in the compatibility analysis."},
-                {t:"Personal cycles",d:"Personal Year, Month and Day: numbers that describe the energy of the current period and change with the calendar."}
+                {t:"Personal cycles",d:"Personal Year, Month and Day: numbers that describe the energy of the current period and change with the calendar."},
+                {t:"Chinese Zodiac",d:"The animal of the lunar year: it changes at Chinese New Year (between 21 January and 21 February), not on 1 January."}
+            ]
+        },
+
+        es: {
+            code: 'es', locale: 'es-ES', docTitle: 'ARCANUM // DSLV.TECH',
+            ui: {
+                headerSub: 'Secure Uplink — Esoteric Engine v2.0',
+                panelEyebrow: '⬡ Inicialización del Protocolo Anímico ⬡',
+                desc: "Descifrado de la Entidad Vibracional mediante cálculo numérico pitagórico, lectura de los Arcanos Mayores y cartografía cósmica de la consciencia.",
+                labelName: '◈ Designación del Sujeto (Nombre Completo)',
+                phName: '— nombre —',
+                labelDob: '◈ Punto de Origen (Fecha de Nacimiento)',
+                sepCompat: '⬡ compatibilidad opcional ⬡',
+                compatAdd: '+ Añadir Segundo Sujeto para el Análisis de Compatibilidad',
+                compatRemove: '− Quitar Segundo Sujeto',
+                labelName2: '◈ Designación del Sujeto B (Nombre)',
+                labelDob2: '◈ Punto de Origen — Sujeto B',
+                btnSubmit: '⬡ Iniciar Algoritmo Esotérico ⬡',
+                privacyNote: 'Todo se calcula dentro de tu navegador. Ningún dato se envía ni se guarda en un servidor.',
+                shareNote: 'El enlace contiene el nombre y la fecha de nacimiento: compártelo solo con quien confíes.',
+                loaderText: 'Procesando...',
+                mastheadRune: '⛤ Código Vibracional Descifrado ⛤',
+                navNum: 'Números', navIdentity: 'Identidad', navDaily: 'Hoy', navCycles: 'Ciclos',
+                navCompat: 'Afinidad', navTarot: 'Tarot', navReading: 'Lectura', navSequence: 'Código', navGlossary: 'Glosario',
+                secNumero: '◈ Matriz Numerológica',
+                numeroSub: 'Códigos vibracionales extraídos del análisis pitagórico',
+                numLifePath: 'Sendero de Vida', numExpression: 'Expresión',
+                numSoulUrge: 'Impulso del Alma', numPersonality: 'Personalidad',
+                plainLabel: 'En claro',
+                secIdentity: '◈ Identidad Cósmica',
+                idZodiac: 'Signo Zodiacal', idChinese: 'Zodiaco Chino',
+                idChakra: 'Chakra Dominante', idStone: 'Piedra de la Suerte',
+                elementLabel: 'Elemento', energyLabel: 'Energía', stoneSub: 'Asociada al número',
+                secDaily: '◈ Carta del Día', dailyEyebrow: '⛤ Arcano del Día —',
+                dailyUpright: '[ DERECHA — Energía Directa ]', dailyReversed: '[ INVERTIDA — Energía Bloqueada ]',
+                dailyDescUp: 'Hoy tu campo vibracional está alineado con este principio: <em>{kw}</em>. Actúa con esa consciencia.',
+                dailyDescRev: "La energía de esta carta está invertida hoy: examina las resistencias interiores ligadas a este tema — <em>{kw}</em>.",
+                secCycles: '◈ Ciclos Personales',
+                cyclesSub: "La energía del momento, calculada para hoy ({date}): el Año marca el tema de fondo, el Mes y el Día los matices. Cambia con el tiempo.",
+                cycleYearTitle: 'Año Personal', cycleMonthTitle: 'Mes Personal', cycleDayTitle: 'Día Personal',
+                cyclesHelpSummary: '¿Cómo se calcula?',
+                cyclesHelp: "Año Personal = día + mes de nacimiento + año actual, reducido a una sola cifra. Mes Personal = Año personal + mes actual. Día Personal = Mes personal + día actual.",
+                secCompat: '◈ Análisis de Compatibilidad', compatSynergy: 'Sinergia',
+                secTarot: '◈ Los Tres Sellos Adivinatorios',
+                tarotInstruction: 'Interactúa con los dorsos por turno para revelar tus Arcanos',
+                tarotReveal: 'Revelar la carta — {pos}',
+                tUpright: '[ DERECHA ]', tReversed: '[ INVERTIDA ]',
+                secReading: '◈ La Lectura',
+                readingNum: "Tu Sendero de Vida <b>{dest}</b> — {archDest} — marca la dirección de tu existencia; la Expresión <b>{expr}</b> — {archExpr} — es el modo en que la llevas al mundo. {bridge} {soul}",
+                readingBridgeSame: "Las dos fuerzas coinciden: hay una rara unidad entre lo que eres y lo que muestras.",
+                readingBridgeDiff: "Entre tu meta y tus medios hay una distancia que salvar: justo ahí ocurre el crecimiento.",
+                readingSoulSame: "En el fondo deseas y apareces del mismo modo: interior y exterior coinciden.",
+                readingSoulDiff: "En el fondo anhelas {archSoul}, pero ante los demás apareces como {archPers}: hacer dialogar esos dos rostros es tu alquimia.",
+                readingTarot: "El Pasado trae {k0}; el Presente te pone ante un tema — {k1}; el Futuro promete {k2}. Tres etapas de un solo camino: honra lo que fue, actúa en el presente, prepara lo que viene.",
+                readingRev: " (aún en una forma por desbloquear)",
+                readingTarotHint: "Gira las tres cartas para completar la lectura.",
+                keyLabel: 'Clave', secSequence: '◈ El Código de los Arcanos Mayores',
+                sequenceIntro: "Leídos en orden del I al XXI, los Arcanos componen una única frase iniciática sobre el camino del alma. La primera palabra es la Voluntad.",
+                seqShow: '⬡ Revelar la Secuencia Sagrada ⬡', seqHide: '⬡ Ocultar la Secuencia ⬡',
+                initiatic: "Leídos en orden, los Arcanos componen un solo relato: el camino del alma. La Voluntad del Mago, iluminada por la Ciencia de la Sacerdotisa, engendra la Acción de la Emperatriz, que se cumple en la Realización del Emperador, guiada por la Inspiración del Hierofante. Puesto a Prueba por los Enamorados, el iniciado obtiene el Triunfo del Carro gracias al Equilibrio de la Justicia y a la Prudencia del Ermitaño. La Rueda gira: solo la Fuerza interior y el Sacrificio del Colgado conducen a la Transformación de la Muerte. Con la Templanza se doma la Fatalidad del Diablo; se derrumba la Torre de las ilusiones, hasta que la Esperanza de la Estrella disipa los engaños de la Luna. Surge entonces el Sol de la felicidad, llega el Despertar del Juicio y el alma recibe la Recompensa del Mundo: el círculo que se cierra. El Loco es el alma misma que atraviesa cada arcano.",
+                secGlossary: '◈ Glosario Esotérico',
+                glossaryIntro: 'Los términos clave de la lectura, explicados de forma sencilla.',
+                glossaryShow: '⬡ Abrir el Glosario ⬡', glossaryHide: '⬡ Cerrar el Glosario ⬡',
+                shareBtn: '⛤ Compartir la Lectura ⛤',
+                shareTitle: 'Mi lectura de ARCANUM',
+                shareText: 'Mi descifrado vibracional — {name}',
+                shareCopied: '✦ Enlace copiado al portapapeles ✦',
+                shareError: 'No se pudo copiar el enlace',
+                btnRestart: '[ Cerrar Conexión · Purgar Datos ]',
+                dateInfo: 'Nacido/a el {d}/{m}/{y} · Sendero de Vida {cy} · Año Personal {py}',
+                dateLabelInitial: 'Fecha de Nacimiento: —',
+                errName: 'Introduce un nombre válido (mín. 2 letras).',
+                errDob: 'Introduce una fecha de nacimiento válida (no futura).'
+            },
+            loader: [
+                'Inicializando secuencia anímica...',
+                'Calculando frecuencia numerológica...',
+                'Descifrando códigos vibracionales...',
+                'Alineando los Arcanos Mayores...',
+                'Cartografiando el chakra dominante...',
+                'Extrayendo sellos adivinatorios...',
+                'Protocolo esotérico completado.'
+            ],
+            numero: {
+                1:{arch:"El Pionero",desc:"Voluntad absoluta e instinto primordial. Eres una chispa creadora nacida para liderar, romper cadenas e inaugurar nuevos ciclos. Tu karma es la independencia total."},
+                2:{arch:"El Mediador",desc:"Maestro de la diplomacia oculta. Percibes las tensiones invisibles entre las personas y las neutralizas con precisión quirúrgica. Tu fuerza se esconde en la empatía, no en el dominio."},
+                3:{arch:"El Comunicador",desc:"Explosión de energía creativa y carisma magnético. Tu pensamiento es un laberinto luminoso. Arte, palabra, caos creativo: el mundo te pertenece cada vez que tomas la palabra."},
+                4:{arch:"El Constructor",desc:"Arquitecto del orden cósmico. Donde otros ven caos, tú proyectas estructura. Tu mente es una máquina que convierte la entropía en cimientos. Estable. Indestructible."},
+                5:{arch:"El Visionario",desc:"La libertad es tu oxígeno. Dinámico, adaptable, imprevisible. Tu consciencia no tolera fronteras de sistema. Eres el agente del cambio perpetuo."},
+                6:{arch:"El Guardián",desc:"Compasión total y armonía profunda. Eres el polo magnético alrededor del cual orbitan los demás. Proteges, sanas y equilibras los opuestos con una gracia que otros apenas perciben."},
+                7:{arch:"El Filósofo",desc:"Analítico y místico a la vez. Buscas verdades cósmicas ocultas bajo la superficie de todo. La soledad es tu laboratorio. La duda es tu método sagrado."},
+                8:{arch:"El Manifestador",desc:"Dominio absoluto sobre el plano material. Posees un vínculo directo con las fuerzas del poder y la ejecución. La riqueza y la autoridad no son metas: son tu frecuencia natural."},
+                9:{arch:"El Humanitario",desc:"Consciencia expandida más allá de los límites del yo. Completas los grandes ciclos kármicos. Tu compasión no tiene objeto: es universal, incondicional, a menudo incomprendida."},
+                11:{arch:"[ MAESTRO ] El Iluminado",desc:"Número maestro. Intuición paranormal y sensibilidad extrema al campo invisible. Eres un puente entre la dimensión ordinaria y la sobrenatural. Portar esta luz tiene su precio."},
+                22:{arch:"[ MAESTRO ] El Maestro de Obra",desc:"El número de manifestación más poderoso. Tienes la visión del visionario y la solidez del constructor. Eres capaz de convertir ideas cósmicas en arquitectura real."},
+                33:{arch:"[ MAESTRO ] El Sanador Universal",desc:"La frecuencia más alta. Toda tu energía está dedicada a elevar la vibración del colectivo. Compasión sin límites, sacrificio consciente, amor absoluto."}
+            },
+            numeroPlain: {
+                1:"Eres un líder independiente: te gusta empezar cosas e ir por tu propio camino.",
+                2:"Eres sensible y diplomático: sabes mediar y colaborar con los demás.",
+                3:"Eres creativo y comunicativo: te expresas bien y amas el arte y la palabra.",
+                4:"Eres práctico y organizado: construyes con método y buscas la estabilidad.",
+                5:"Amas la libertad y el cambio: curioso, versátil e inquieto ante la rutina.",
+                6:"Eres cuidadoso y responsable: cuidas de los demás y buscas la armonía.",
+                7:"Eres reflexivo y analítico: buscas respuestas profundas y valoras la soledad.",
+                8:"Eres ambicioso y concreto: apuntas a resultados, autoridad y éxito material.",
+                9:"Eres generoso e idealista: piensas en grande y te importa el bien común.",
+                11:"Número maestro: muy intuitivo y sensible, con una fuerte inspiración.",
+                22:"Número maestro: unes grandes visiones a la capacidad de hacerlas realidad.",
+                33:"Número maestro: entregas tu energía a los demás con enorme compasión."
+            },
+            cycleYear: {
+                1:"Año de nuevos comienzos: siembra, iniciativa e independencia.",
+                2:"Año de paciencia y relaciones: colabora y cultiva los vínculos.",
+                3:"Año creativo y social: expresión, alegría, comunicación.",
+                4:"Año de trabajo y cimientos: orden, esfuerzo, construcción.",
+                5:"Año de cambio y libertad: movimiento, oportunidades, imprevistos.",
+                6:"Año de responsabilidad y afectos: hogar, cuidado, equilibrio.",
+                7:"Año de introspección: estudio, espiritualidad, reflexión.",
+                8:"Año de poder y resultados: carrera, dinero, reconocimiento.",
+                9:"Año de cierre y balance: suelta y completa los ciclos."
+            },
+            cycleKw: {
+                1:"Inicio · tiempo de empezar",2:"Espera · paciencia y vínculos",3:"Expresión · creatividad",
+                4:"Trabajo · orden y esfuerzo",5:"Cambio · movimiento",6:"Cuidado · hogar y afectos",
+                7:"Reflexión · introspección",8:"Poder · acción concreta",9:"Cierre · un ciclo se completa"
+            },
+            tarot: [
+                {n:"El Loco",e:"Nuevos comienzos · Inocencia",kw:"Salto al vacío"},
+                {n:"El Mago",e:"Voluntad · Manifestación",kw:"Todo es posible"},
+                {n:"La Sacerdotisa",e:"Intuición · Misterio profundo",kw:"Escucha el silencio"},
+                {n:"La Emperatriz",e:"Creación · Abundancia",kw:"Fertilidad cósmica"},
+                {n:"El Emperador",e:"Estructura · Autoridad",kw:"Orden absoluto"},
+                {n:"El Hierofante",e:"Tradición · Saber sagrado",kw:"El código antiguo"},
+                {n:"Los Enamorados",e:"Elección · Dualidad · Unión",kw:"La elección definitiva"},
+                {n:"El Carro",e:"Victoria mediante el control",kw:"Dominio de la fuerza"},
+                {n:"La Fuerza",e:"Poder interior · Autocontrol",kw:"La fuerza interior"},
+                {n:"El Ermitaño",e:"Aislamiento · Sabiduría antigua",kw:"La luz solitaria"},
+                {n:"La Rueda de la Fortuna",e:"Destino · Ciclos · Hado",kw:"La rueda gira"},
+                {n:"La Justicia",e:"Karma · Verdad fría",kw:"El veredicto cósmico"},
+                {n:"El Colgado",e:"Sacrificio · Suspensión",kw:"Detenerse para ver"},
+                {n:"La Muerte",e:"Transformación completa",kw:"La metamorfosis"},
+                {n:"La Templanza",e:"Alquimia · Síntesis",kw:"El flujo perfecto"},
+                {n:"El Diablo",e:"Dependencia · Sombra interior",kw:"Las cadenas invisibles"},
+                {n:"La Torre",e:"Desastre · Caen los falsos ídolos",kw:"La destrucción necesaria"},
+                {n:"La Estrella",e:"Esperanza · Conexión cósmica",kw:"La guía celeste"},
+                {n:"La Luna",e:"Ilusión · Subconsciente",kw:"La sombra que habla"},
+                {n:"El Sol",e:"Esplendor · Energía vital",kw:"La luz pura"},
+                {n:"El Juicio",e:"Despertar · Llamada final",kw:"El despertar"},
+                {n:"El Mundo",e:"Culminación · Totalidad",kw:"El círculo se cierra"}
+            ],
+            tarotPositions: ["Pasado · Origen","Presente · Desafío","Futuro · Eco"],
+            tarotKeys: [
+                "La Expiación · el caminante loco","La Voluntad","La Ciencia oculta","La Acción generadora",
+                "La Realización · el dominio","La Inspiración · la ley sagrada","La Prueba · la elección del amor","El Triunfo",
+                "La Fuerza moral","La Prudencia · la sabiduría","El Destino · las vicisitudes","El Equilibrio · la justicia",
+                "El Sacrificio","La Transformación · la regeneración","La Templanza · la iniciativa","La Fatalidad · la pasión",
+                "La Ruina · la caída","La Esperanza","Las Decepciones · los engaños","La Felicidad · la luz",
+                "La Renovación · el despertar","La Recompensa · el cumplimiento"
+            ],
+            tarotPlain: [
+                "Un nuevo comienzo, espontaneidad, un salto hacia lo desconocido.",
+                "Tienes las herramientas para actuar: voluntad y capacidad de realizar.",
+                "Escucha la intuición y lo que aún no se ve.",
+                "Creatividad, abundancia, cuidado y crecimiento.",
+                "Estructura, orden y autoridad: pon cimientos sólidos.",
+                "Tradición, guía, valores compartidos y aprendizaje.",
+                "Una elección importante, a menudo ligada a relaciones o valores.",
+                "La determinación y el autocontrol llevan a la victoria.",
+                "Fuerza interior, valor amable, dominio de uno mismo.",
+                "Reflexión y búsqueda interior: un tiempo útil de soledad.",
+                "Ciclos y cambios: la suerte gira, conviene adaptarse.",
+                "Equidad, verdad y consecuencias de tus actos.",
+                "Detente y cambia de perspectiva: una pausa necesaria.",
+                "Un final que abre a una renovación profunda.",
+                "Equilibrio, paciencia y justa medida.",
+                "Apegos, tentaciones o dependencias que reconocer.",
+                "Un derrumbe repentino que libera de lo que era falso.",
+                "Esperanza, sanación y confianza en el futuro.",
+                "Ilusiones e incertidumbre: no todo es lo que parece.",
+                "Alegría, claridad, éxito y energía vital.",
+                "Despertar, balance y una nueva llamada.",
+                "Culminación y realización: un ciclo que se cierra bien."
+            ],
+            zodiac: ["Capricornio","Acuario","Piscis","Aries","Tauro","Géminis","Cáncer","Leo","Virgo","Libra","Escorpio","Sagitario","Capricornio"],
+            elements: { fire:"🔥 Fuego", water:"🌊 Agua", earth:"🌍 Tierra", air:"💨 Aire", ether:"⚡ Éter" },
+            chinese: [
+                {n:"Rata",trait:"Inteligente, adaptable"},{n:"Buey",trait:"Trabajador, fiable"},
+                {n:"Tigre",trait:"Valiente, competitivo"},{n:"Conejo",trait:"Tranquilo, elegante"},
+                {n:"Dragón",trait:"Enérgico, carismático"},{n:"Serpiente",trait:"Sabia, enigmática"},
+                {n:"Caballo",trait:"Enérgico, independiente"},{n:"Cabra",trait:"Amable, creativa"},
+                {n:"Mono",trait:"Ingenioso, versátil"},{n:"Gallo",trait:"Observador, puntual"},
+                {n:"Perro",trait:"Leal, honesto"},{n:"Cerdo",trait:"Compasivo, generoso"}
+            ],
+            chakras: { solar:"Plexo Solar", heart:"Corazón", throat:"Garganta", root:"Raíz", thirdEye:"Tercer Ojo", crown:"Corona", sacral:"Sacro" },
+            stones: { 1:"Rubí",2:"Piedra de Luna",3:"Topacio",4:"Ónice Negro",5:"Aguamarina",6:"Esmeralda",7:"Amatista",8:"Ojo de Tigre",9:"Granate Rojo",11:"Piedra de Luna",22:"Diamante",33:"Lapislázuli",def:"Cuarzo" },
+            compatLevels: [
+                {label:"Resonancia Cósmica Total",desc:"Vuestras frecuencias vibracionales se funden de un modo raro y poderoso. Una alineación que trasciende el azar."},
+                {label:"Alta Sinergia Kármica",desc:"Vuestros caminos se integran profundamente. Existen tensiones que alimentan el crecimiento mutuo."},
+                {label:"Equilibrio Dinámico",desc:"Una conexión compleja con gran potencial. Requiere consciencia y trabajo interior compartido."},
+                {label:"Desafío Evolutivo",desc:"La polaridad entre vuestras energías genera fricción. Pero la fricción produce luz. La relación es un catalizador."}
+            ],
+            glossary: [
+                {t:"Sendero de Vida",d:"El número obtenido de la fecha de nacimiento: indica el tema central de tu vida."},
+                {t:"Expresión",d:"Número calculado con todas las letras del nombre: cómo te manifiestas en el mundo."},
+                {t:"Impulso del Alma",d:"Número de las vocales del nombre: lo que deseas en lo profundo."},
+                {t:"Personalidad",d:"Número de las consonantes: la imagen que los demás perciben de ti."},
+                {t:"Números Maestros (11, 22, 33)",d:"Números que no se reducen a una cifra, considerados de potencial elevado."},
+                {t:"Arcanos Mayores",d:"Las 22 cartas principales del tarot: cada una es un arquetipo del camino del alma."},
+                {t:"Derecha / Invertida",d:"Orientación de la carta: derecha = energía directa, invertida = energía bloqueada o interior."},
+                {t:"Chakra",d:"Centros energéticos del cuerpo en la tradición oriental; aquí asociado a tu número del alma."},
+                {t:"Sinergia",d:"Número que sintetiza el encuentro entre dos caminos en el análisis de compatibilidad."},
+                {t:"Ciclos personales",d:"Año, Mes y Día personal: números que describen la energía del periodo actual y cambian con el calendario."},
+                {t:"Zodiaco Chino",d:"El animal del año lunar: cambia en el Año Nuevo chino (entre el 21 de enero y el 21 de febrero), no el 1 de enero."}
             ]
         }
     };
@@ -2036,8 +2563,15 @@
     function detectLang() {
         const s = savedLang();
         if (s && T[s]) return s;
-        const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-        return nav.startsWith('it') ? 'it' : 'en';
+        // Walk the full preference list, not just navigator.language.
+        const prefs = (navigator.languages && navigator.languages.length)
+            ? navigator.languages
+            : [navigator.language || navigator.userLanguage || 'en'];
+        for (const p of prefs) {
+            const code = String(p).toLowerCase().split('-')[0];
+            if (T[code]) return code;
+        }
+        return 'en';
     }
 
     /* ═══════════════════════════════════════════
@@ -2072,9 +2606,15 @@
     /* ═══════════════════════════════════════════
        RESULT RENDERING (index-based, language-driven)
        ═══════════════════════════════════════════ */
+    /* Bumped on every render. Deferred writes from an older render compare against
+       it and bail out, so switching language mid-animation can't paint stale text. */
+    let renderGen = 0;
+
     function renderResults(d, animate) {
         const r = state.result;
         if (!r) return;
+        const gen = ++renderGen;
+        const stale = () => gen !== renderGen;
 
         // Masthead
         const nameEl = document.getElementById('res-name');
@@ -2092,7 +2632,7 @@
         }
         document.getElementById('res-date-info').textContent = fill(d.ui.dateInfo, {
             d: String(r.day).padStart(2,'0'), m: String(r.month).padStart(2,'0'),
-            y: r.year, yr: r.year, cy: r.dest
+            y: r.year, cy: r.dest, py: r.cycles.year
         });
 
         // Numbers
@@ -2102,6 +2642,7 @@
         ];
         nums.forEach(({ id, val }, i) => {
             const apply = () => {
+                if (stale()) return;
                 const el = document.getElementById(`val-${id}`);
                 el.classList.toggle('master', NE.masters.has(val));
                 if (animate) scramble(el, String(val), 900 + i*150);
@@ -2178,9 +2719,11 @@
                 <div class="compat-desc">${lvl.desc}</div>`;
             if (animate) {
                 setTimeout(() => {
+                    if (stale()) return;
                     document.getElementById('compat-bar').style.width = r.compat.score + '%';
                     let v = 0;
                     const iv = setInterval(() => {
+                        if (stale()) { clearInterval(iv); return; }
                         v += 2; if (v >= r.compat.score) { v = r.compat.score; clearInterval(iv); }
                         const el = document.getElementById('compat-pct-val');
                         if (el) el.textContent = v + '%';
@@ -2215,6 +2758,55 @@
             a.textContent = label;
             nav.appendChild(a);
         });
+        startScrollSpy();
+    }
+
+    /* ═══════════════════════════════════════════
+       SCROLL SPY — marks the section you are reading and keeps
+       its chip visible inside the horizontally scrolling nav.
+       ═══════════════════════════════════════════ */
+    let spyAttached = false, spyTick = null, spyCurrent = null;
+    function updateScrollSpy() {
+        spyTick = null;
+        const nav = document.getElementById('results-nav');
+        if (!nav || !nav.children.length) return;
+        const links = [...nav.children];
+        const probe = nav.getBoundingClientRect().height + 24;
+
+        let activeId = links[0].getAttribute('href').slice(1);
+        for (const a of links) {
+            const sec = document.getElementById(a.getAttribute('href').slice(1));
+            if (sec && sec.getBoundingClientRect().top <= probe) activeId = sec.id;
+        }
+        // at the very bottom the last section wins even if it never reaches the top
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+            activeId = links[links.length - 1].getAttribute('href').slice(1);
+        }
+        if (activeId === spyCurrent) return;
+        spyCurrent = activeId;
+
+        for (const a of links) {
+            const on = a.getAttribute('href') === '#' + activeId;
+            if (on) {
+                a.setAttribute('aria-current', 'true');
+                // keep the active chip in view without scrolling the page itself
+                const l = a.offsetLeft, r = l + a.offsetWidth;
+                if (l < nav.scrollLeft) nav.scrollLeft = l - 12;
+                else if (r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = r - nav.clientWidth + 12;
+            } else {
+                a.removeAttribute('aria-current');
+            }
+        }
+    }
+    function startScrollSpy() {
+        spyCurrent = null;
+        if (!spyAttached) {
+            spyAttached = true;
+            const onScroll = () => { if (spyTick == null) spyTick = requestAnimationFrame(updateScrollSpy); };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll, { passive: true });
+        }
+        updateScrollSpy();
     }
 
     function buildCycles(d) {
@@ -2305,9 +2897,23 @@
 
             const card = document.createElement('div');
             card.className = 'tarot-card' + (revealed ? ' flipped' + (c.rev ? ' reversed' : '') : '');
-            card.setAttribute('role', 'button');
-            card.setAttribute('tabindex', '0');
-            card.setAttribute('aria-label', d.tarotPositions[i]);
+
+            const drawnLabel = `${d.tarotPositions[i]}: ${t.n} ${c.rev ? d.ui.tReversed : d.ui.tUpright}. ${d.tarotPlain[c.idx]}`;
+            /* Face-down the card is an actionable button; once turned it is only
+               content, so the button semantics and tab stop are dropped and the
+               label becomes what was actually drawn. */
+            const labelCard = (isRevealed) => {
+                if (isRevealed) {
+                    card.removeAttribute('role');
+                    card.removeAttribute('tabindex');
+                    card.setAttribute('aria-label', drawnLabel);
+                } else {
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('aria-label', fill(d.ui.tarotReveal, { pos: d.tarotPositions[i] }));
+                }
+            };
+            labelCard(revealed);
 
             const nameTxt = revealed ? t.n : '████████';
             const energyTxt = revealed ? `"${t.e}"` : '██████████████';
@@ -2344,6 +2950,8 @@
                 if (c.rev) card.classList.add('reversed');
                 wrap.classList.add('revealed');
                 r.revealed[i] = true;
+                labelCard(true);
+                announce(drawnLabel);
                 updateReadingVisibility();
                 setTimeout(() => {
                     scramble(card.querySelector('.scr-name'), t.n, 700);
@@ -2367,6 +2975,11 @@
             wrap.appendChild(plain);
             board.appendChild(wrap);
         });
+    }
+
+    function announce(msg) {
+        const el = document.getElementById('sr-live');
+        if (el) el.textContent = msg;
     }
 
     function escapeHtml(s) {
@@ -2455,6 +3068,9 @@
     function showError(inputId, errId, show) {
         const input = document.getElementById(inputId);
         const err = document.getElementById(errId);
+        // role="alert" fires on content change, not on becoming visible — rewrite
+        // the text so a repeated failed submit is announced every time.
+        err.textContent = show ? T[state.lang].ui[err.dataset.i18n] : '';
         err.classList.toggle('show', show);
         input.setAttribute('aria-invalid', show ? 'true' : 'false');
     }
@@ -2516,11 +3132,10 @@
             const [year, month, day] = dob.split('-').map(Number);
 
             const today = new Date();
-            const dailySeed = (today.getFullYear() * 10000 + today.getMonth() * 100 + today.getDate()) * (dest || 1);
-            const daily = dailyDraw(dailySeed);
-
-            const nameSeed = (name.split('').reduce((a, c) => a + c.charCodeAt(0), 0) * (dest || 1)) >>> 0;
-            const cards = drawCards(3, nameSeed);
+            // Hashing the calendar day decorrelates consecutive days, so the card
+            // genuinely changes instead of stepping through the deck in order.
+            const daily = dailyDraw(dailySeed(name, dob, today));
+            const cards = drawCards(3, sigilSeed(name, dob));
 
             // Personal cycles for today (change over time → reason to return)
             const py = reduceToDigit(month + day + today.getFullYear());
@@ -2530,7 +3145,7 @@
             const result = {
                 name, dob, day, month, year, dest, expr, soul, pers,
                 zodiacIdx: westernZodiacIdx(dob),
-                chineseIdx: chineseZodiacIdx(year),
+                chineseIdx: chineseZodiacIdx(year, month, day),
                 daily, cards, revealed: [false, false, false],
                 cycles: { year: py, month: pm, day: pd },
                 compat: null, nameA: name.split(' ')[0], nameB: '',
@@ -2561,13 +3176,26 @@
         });
     });
 
+    /* location.origin is the string "null" on file://, which would produce a broken
+       URL. Stripping the query off the current href works on every scheme. */
+    function baseURL() { return location.href.split(/[?#]/)[0]; }
+
     document.getElementById('btn-restart').addEventListener('click', () => {
-        location.href = location.origin + location.pathname; // clean URL, fresh form
+        location.href = baseURL(); // clean URL, fresh form
     });
 
-    /* Auto-run a shared reading from URL params (?n=&d=&lang=&n2=&d2=) */
+    /* Reading parameters travel in the fragment (#n=&d=&lang=&n2=&d2=), not the
+       query string. A fragment is never sent to the server, so sharing a reading
+       cannot put someone's name and date of birth into access logs, proxy logs
+       or a Referer header. Query strings are still read so any link produced by
+       an earlier build keeps working. */
+    function readParams() {
+        const frag = location.hash.replace(/^#/, '');
+        return new URLSearchParams(frag || location.search);
+    }
+
     function autoloadFromURL() {
-        const p = new URLSearchParams(location.search);
+        const p = readParams();
         const n = p.get('n'), d = p.get('d');
         if (!n || !d || !validName(n) || !validDate(d)) return;
         document.getElementById('fullName').value = n;
@@ -2602,7 +3230,7 @@
         p.set('d', r.dob);
         p.set('lang', state.lang);
         if (r.compat) { p.set('n2', r.name2); p.set('d2', r.dob2); }
-        return location.origin + location.pathname + '?' + p.toString();
+        return baseURL() + '#' + p.toString();
     }
 
     async function copyToClipboard(text) {
@@ -2651,12 +3279,18 @@
         return 'dark';
     }
     const THEME_BG = { dark: '#020202', manuscript: '#e4d6b4' };
+    const THEME_SCHEME = { dark: 'dark', manuscript: 'light' };
     function setTheme(t) {
         if (!THEME_STYLE[t]) return;
         currentTheme = t;
         document.documentElement.setAttribute('data-theme', t);
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute('content', THEME_BG[t] || THEME_BG.dark);
+        // Keeps native controls (date picker, scrollbars, form widgets) in step
+        // with the parchment theme instead of staying dark.
+        const cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute('content', THEME_SCHEME[t] || 'dark');
+        document.documentElement.style.colorScheme = THEME_SCHEME[t] || 'dark';
         try { localStorage.setItem('arcanum_theme', t); } catch (e) { /* ignore */ }
         document.querySelectorAll('.theme-btn').forEach(btn => {
             const on = btn.dataset.theme === t;
@@ -2674,7 +3308,7 @@
        ═══════════════════════════════════════════ */
     setTheme(detectTheme());
     (function initLang() {
-        const p = new URLSearchParams(location.search).get('lang');
+        const p = readParams().get('lang');
         setLang(p && T[p] ? p : detectLang());
     })();
     autoloadFromURL();

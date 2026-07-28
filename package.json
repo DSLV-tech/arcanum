@@ -1,0 +1,16 @@
+{
+  "name": "arcanum",
+  "version": "2.1.0",
+  "private": true,
+  "description": "ARCANUM — Esoteric Engine. Single-file, zero-runtime-dependency web app.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:mutation": "node tools/mutation-check.mjs",
+    "build": "node tools/build-site.mjs",
+    "preview": "node tools/build-site.mjs && cd _site && python3 -m http.server 8080"
+  },
+  "comments": {
+    "why": "The app itself ships as index.html with no dependencies and no build step. This file exists only so the test suite has a standard entry point; nothing here is required to serve the site."
+  }
+}

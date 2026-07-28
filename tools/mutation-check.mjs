@@ -1,0 +1,169 @@
+/* Are the tests actually load-bearing?
+
+   Re-introduces each bug that really shipped, into a throwaway copy of
+   index.html, and asserts the suite goes red. A suite that stays green here
+   proves nothing about the suite that stays green on the real file.
+
+   Run: npm run test:mutation */
+
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REAL = join(HERE, '..', 'index.html');
+const TEST_GLOB = join(HERE, '..', 'test', '*.test.mjs');
+const original = readFileSync(REAL, 'utf8');
+
+/* Each mutation reverts one historical bug. */
+const MUTATIONS = [
+    {
+        name: 'shuffle reduced with LCG low bits (biased draw)',
+        apply: (s) => s.replace(
+            'const j = Math.floor(rnd() * (i + 1));',
+            'const j = (Math.imul(seed, 1664525) + 1013904223 + i) % (i + 1);'
+        )
+    },
+    {
+        // The historical bug needed BOTH halves: a seed linear in the date and a
+        // modulo reduction. Hashing the seed alone already fixes it, so the
+        // mutation has to restore the modulo to be a real defect.
+        name: 'daily draw reduced with a raw modulo (deck collapses per life path)',
+        apply: (s) => s
+            .replace(
+                "return hash32('daily#' + dayKey + '#' + personKey(name, dob));",
+                'return ((date.getFullYear()*10000 + date.getMonth()*100 + date.getDate()) * (name.length || 1)) >>> 0;'
+            )
+            .replace(
+                'idx: Math.floor(rnd() * ARCANA_META.length),',
+                'idx: (seed >>> 0) % ARCANA_META.length,'
+            )
+    },
+    {
+        name: 'name seed as a character sum (anagrams collide)',
+        apply: (s) => s.replace(
+            "return hash32('sigils#' + personKey(name, dob));",
+            'return name.split("").reduce((a,c)=>a+c.charCodeAt(0),0) >>> 0;'
+        )
+    },
+    {
+        name: 'Chinese zodiac ignores the lunar new year',
+        apply: (s) => s.replace(
+            'const lunarYear = (cny !== null && doy < cny) ? year - 1 : year;',
+            'const lunarYear = year;'
+        )
+    },
+    {
+        name: 'one wrong Chinese New Year entry in the table',
+        apply: (s) => s.replace("'ati8qe4nc1k9sg5", "'bti8qe4nc1k9sg5")
+    },
+    {
+        name: 'master numbers reduced away',
+        apply: (s) => s.replace(
+            'if (this.masters.has(n) || n < 10) return n;',
+            'if (n < 10) return n;'
+        )
+    },
+    {
+        name: 'zodiac boundary off by one day',
+        apply: (s) => s.replace('[[1,20],[2,19],', '[[1,20],[2,20],')
+    },
+    {
+        name: 'Y counted as a vowel',
+        apply: (s) => s.replace(
+            "vowels: new Set(['a','e','i','o','u']),",
+            "vowels: new Set(['a','e','i','o','u','y']),"
+        )
+    },
+    {
+        name: 'future dates accepted',
+        apply: (s) => s.replace('return dt <= today && dt.getFullYear() >= 1000;',
+            'return dt.getFullYear() >= 1000;')
+    },
+    {
+        name: 'escapeHtml stops escaping angle brackets',
+        apply: (s) => s.replace("'<':'&lt;','>':'&gt;',", "'<':'<','>':'>',")
+    },
+    {
+        name: 'a UI string dropped from the Spanish dictionary',
+        apply: (s) => s.replace("                tarotReveal: 'Revelar la carta — {pos}',\n", '')
+    },
+    {
+        name: 'a placeholder lost from an English template',
+        apply: (s) => s.replace(
+            'dateInfo: \'Born {d}/{m}/{y} · Life Path {cy} · Personal Year {py}\',',
+            'dateInfo: \'Born {d}/{m}/{y} · Life Path {cy} · Personal Year\','
+        )
+    },
+    {
+        name: 'share link falls back to a query string (leaks name and DOB to logs)',
+        apply: (s) => s.replace("return baseURL() + '#' + p.toString();",
+                                "return baseURL() + '?' + p.toString();")
+    },
+    {
+        name: 'baseURL uses location.origin (breaks on file://)',
+        apply: (s) => s.replace("function baseURL() { return location.href.split(/[?#]/)[0]; }",
+                                "function baseURL() { return location.origin + location.pathname; }")
+    },
+    {
+        name: 'a self-hosted font reference points back at the CDN',
+        apply: (s) => s.replace('src: url(fonts/dm-mono-400-latin.woff2)',
+                                'src: url(https://fonts.gstatic.com/s/dmmono/v14/x.woff2)')
+    },
+    {
+        name: 'a font is declared but never shipped',
+        apply: (s) => s.replace('url(fonts/syne-600-800-latin.woff2)',
+                                'url(fonts/syne-999-latin.woff2)')
+    },
+    {
+        name: 'the results view loses its h1',
+        apply: (s) => s.replace('<h1 class="masthead-name" id="res-name">',
+                                '<div class="masthead-name" id="res-name">')
+                       .replace('</h1>\n                <div class="masthead-sub"',
+                                '</div>\n                <div class="masthead-sub"')
+    },
+    {
+        name: 'a font preload loses crossorigin (font fetched twice)',
+        apply: (s) => s.replace('href="fonts/dm-mono-400-latin.woff2" crossorigin>',
+                                'href="fonts/dm-mono-400-latin.woff2">')
+    },
+];
+
+const dir = mkdtempSync(join(tmpdir(), 'arcanum-mutation-'));
+let survivors = 0;
+
+console.log(`Checking ${MUTATIONS.length} mutations against the suite\n`);
+
+for (const mut of MUTATIONS) {
+    const mutated = mut.apply(original);
+    if (mutated === original) {
+        console.log(`  ??  ${mut.name}\n      MUTATION DID NOT APPLY — pattern no longer present`);
+        survivors++;
+        continue;
+    }
+    const path = join(dir, 'index.html');
+    writeFileSync(path, mutated);
+
+    let caught = false;
+    try {
+        execFileSync(process.execPath, ['--test', TEST_GLOB], {
+            env: { ...process.env, ARCANUM_INDEX: path },
+            stdio: 'pipe'
+        });
+    } catch {
+        caught = true;   // suite failed, which is what we want
+    }
+    console.log(`  ${caught ? '✔ caught ' : '✘ SURVIVED'}  ${mut.name}`);
+    if (!caught) survivors++;
+}
+
+rmSync(dir, { recursive: true, force: true });
+
+console.log();
+if (survivors) {
+    console.error(`${survivors} mutation(s) survived — the suite has blind spots.`);
+    process.exit(1);
+}
+console.log('All mutations caught.');

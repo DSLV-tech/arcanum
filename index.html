@@ -232,8 +232,13 @@
             min-height: 100vh;
             min-height: 100dvh;
             overflow-x: hidden;
+            /* overflow-wrap breaks a word only when it cannot fit on a line by
+               itself — the safety net for a very long name. The legacy
+               `word-break: break-word` that used to sit here behaves like
+               `overflow-wrap: anywhere`: it makes min-content one character
+               wide, so inside flex and grid items words split far too eagerly
+               (it was cutting the Roman numeral XVIII in half). */
             overflow-wrap: break-word;
-            word-break: break-word;
         }
 
         .sr-only {
@@ -487,6 +492,57 @@
         }
         .field-error.show { display: block; animation: revealFade 0.3s ease; }
 
+        /* ======= LINE BREAKING =======
+           Two different problems, two different values.
+
+           `balance` evens out the lines of short blocks — headings, labels,
+           buttons — so a title never drops one lone word onto its own line.
+           Browsers cap it at a few lines, which is exactly the intended scope.
+
+           `pretty` is for running text: it leaves the line count alone and
+           only prevents the last line from being a single-word widow.
+
+           Both are ignored by browsers that do not support them, so the
+           previous behaviour remains the fallback. */
+        .masthead-name, .masthead-rune, .masthead-sub, .panel-eyebrow,
+        .section-title, .section-sub, .num-label, .num-archetype,
+        .id-title, .id-sub, .cyc-title, .cyc-sub,
+        .dc-eyebrow, .dc-name, .dc-key, .dc-state,
+        .compat-label, .c-name, .c-key, .c-energy, .c-keyword, .c-state,
+        .seq-name, .seq-key, .gloss-term, .tarot-instruction,
+        .tarot-label, .tarot-pos-label, .field-error, .loader-log,
+        .btn-primary, .btn-share, .btn-restart, .input-group label,
+        .compat-toggle, .seq-toggle, .cycles-help summary {
+            text-wrap: balance;
+        }
+
+        .desc, .num-expl, .num-plain, .dc-desc, .dc-plain, .tarot-plain,
+        .reading-num, .reading-tarot, .reading-tarot-hint, .seq-initiatic,
+        .gloss-def, .compat-desc, .privacy-note, .cycles-help-body,
+        .noscript-note {
+            text-wrap: pretty;
+        }
+
+        /* The numerology cards sit two-up on a phone, leaving roughly 19
+           characters per line. At that measure an Italian or Spanish word like
+           "comunicazione" fills more than half the line, so without hyphenation
+           the text ends up badly ragged and `pretty` alone cannot rescue the
+           last line. Hyphenation follows <html lang>, which the language
+           switcher already keeps up to date. */
+        .num-expl, .num-plain, .id-sub, .cyc-sub, .dc-plain, .tarot-plain,
+        .c-energy, .gloss-def,
+        /* Single long words in a narrow card — "Comunicatore", "Capricornio" —
+           would otherwise be cut with no hyphen at all by the overflow-wrap
+           fallback. A hyphenated break is always better than a silent one. */
+        .num-archetype, .id-value, .cyc-title, .c-name, .dc-name, .seq-name {
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            /* Only split words of 7+ characters, never leaving a fragment
+               shorter than three letters. Without this the narrow column
+               hyphenates almost every line and leaves stubs like "e-nergia". */
+            hyphenate-limit-chars: 7 3 3;
+        }
+
         .footer-disclaimer {
             max-width: 620px; margin: 6px auto 0;
             font-size: 11px; line-height: 1.7; letter-spacing: 0.04em;
@@ -610,7 +666,7 @@
             font-family: var(--serif-deco); font-size: 52px; color: var(--gold);
             text-shadow: var(--gold-glow); line-height: 1; margin-bottom: 16px;
             animation: glitchShift 8s infinite;
-            word-break: break-word;
+            overflow-wrap: break-word;
         }
         .masthead-sub {
             font-size: 10px; letter-spacing: 0.35em; color: var(--ivory-dim);
@@ -953,7 +1009,7 @@
         }
         .seq-initiatic[hidden] { display: none; }
         .seq-item {
-            display: grid; grid-template-columns: 46px 1fr; align-items: baseline;
+            display: grid; grid-template-columns: minmax(46px, max-content) 1fr; align-items: baseline;
             gap: 14px; padding: 12px 18px;
             background: linear-gradient(90deg, rgba(212,175,55,0.05), transparent);
             border-left: 2px solid var(--gold-dim);
@@ -961,11 +1017,14 @@
         }
         .seq-item:hover { border-left-color: var(--gold); background: linear-gradient(90deg, rgba(212,175,55,0.1), transparent); }
         .seq-roman { font-family: var(--serif-deco); font-size: 15px; color: var(--gold); text-align: right; }
+        /* Roman numerals are atomic: XVIII must never be split across lines.
+           The grid column above grows to fit the longest one. */
+        .seq-roman, .c-roman, .dcm-roman { white-space: nowrap; overflow-wrap: normal; }
         .seq-body { display: flex; flex-direction: column; gap: 2px; }
         .seq-name { font-family: var(--syne); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory-mid); }
         .seq-key { font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--gold-bright); letter-spacing: 0.03em; }
         @media (max-width: 500px) {
-            .seq-item { grid-template-columns: 38px 1fr; gap: 10px; padding: 10px 12px; }
+            .seq-item { grid-template-columns: minmax(38px, max-content) 1fr; gap: 10px; padding: 10px 12px; }
             .seq-key { font-size: 12px; }
         }
 
@@ -1094,7 +1153,13 @@
             .header-right { gap: 8px; }
             main { padding: 40px 16px 80px; }
             #input-section { padding: 32px 20px; }
-            .numero-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            /* One column, not two. Measured across phone widths, a two-up grid
+               tops out at ~34 characters per line even at 560px, and drops to
+               20 at 375px — far below the 45-75 that reads comfortably. The
+               numerology cards carry real prose, so they get the full width;
+               the identity cards hold two or three words each and stay two-up. */
+            .numero-grid { grid-template-columns: 1fr; gap: 12px; }
+            .numero-card { padding: 26px 22px 22px; }
             .identity-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
             .num-value { font-size: 46px; }
             .masthead-name { font-size: 30px; }

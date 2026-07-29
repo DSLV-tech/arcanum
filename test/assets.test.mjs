@@ -286,3 +286,80 @@ test('the entertainment disclaimer is present and always visible', () => {
     assert.match(footer[0], /data-i18n="disclaimer"/,
         'the disclaimer is not in the footer, so it can be scrolled past or hidden');
 });
+
+test('no legacy word-break that splits words mid-token', () => {
+    // `word-break: break-word` behaves like `overflow-wrap: anywhere`: it makes
+    // min-content one character wide, so inside flex/grid items words break far
+    // too eagerly. It was cutting the Roman numeral XVIII in half.
+    // strip comments first: the explanation of why it was removed names it
+    const css = html.replace(/\/\*[\s\S]*?\*\//g, '');
+    const decls = [...css.matchAll(/word-break:\s*([\w-]+)/g)].map((m) => m[1]);
+    assert.ok(!decls.includes('break-word'),
+        'word-break: break-word is back; use overflow-wrap: break-word instead');
+    // the safety net for a very long name must stay
+    assert.match(html, /overflow-wrap:\s*break-word/, 'no overflow-wrap fallback');
+});
+
+test('Roman numerals can never wrap', () => {
+    const rule = html.match(/\.seq-roman[^{]*\{([^}]*)\}/g) || [];
+    const joined = rule.join(' ');
+    assert.match(joined, /white-space:\s*nowrap/,
+        'seq-roman may split XVIII across two lines');
+    // and the column has to be able to grow to fit the longest numeral
+    const item = html.match(/\.seq-item\s*\{([^}]*)\}/);
+    assert.match(item[1], /grid-template-columns:\s*minmax\(/,
+        'a fixed numeral column cannot fit XVIII');
+});
+
+test('headings balance their lines and body text avoids widows', () => {
+    const balance = html.match(/text-wrap:\s*balance/g) || [];
+    const pretty = html.match(/text-wrap:\s*pretty/g) || [];
+    assert.ok(balance.length >= 1, 'no text-wrap: balance rule');
+    assert.ok(pretty.length >= 1, 'no text-wrap: pretty rule');
+
+    // the blocks most prone to a lone last word must be covered
+    const balanceBlock = html.match(/([^}]*)\{\s*text-wrap:\s*balance/);
+    for (const sel of ['.masthead-name', '.num-label', '.section-title', '.btn-primary']) {
+        assert.ok(balanceBlock[1].includes(sel), `${sel} is not line-balanced`);
+    }
+    const prettyBlock = html.match(/([^}]*)\{\s*text-wrap:\s*pretty/);
+    for (const sel of ['.num-expl', '.gloss-def', '.reading-num']) {
+        assert.ok(prettyBlock[1].includes(sel), `${sel} is not widow-protected`);
+    }
+});
+
+test('the numerology cards drop to one column on phones', () => {
+    // Two-up, the measure tops out around 34 characters per line at 560px and
+    // falls to 20 at 375px — far under the 45-75 that reads comfortably. The
+    // identity cards hold two or three words each and stay two-up on purpose.
+    const blocks = [];
+    const re = /@media \(max-width: 560px\)\s*\{/g;
+    let m;
+    while ((m = re.exec(html))) {                 // brace-match each block
+        let i = m.index + m[0].length, depth = 1;
+        while (i < html.length && depth > 0) {
+            if (html[i] === '{') depth++;
+            else if (html[i] === '}') depth--;
+            i++;
+        }
+        blocks.push(html.slice(m.index, i));
+    }
+    assert.ok(blocks.length, 'no 560px breakpoint');
+    const mobile = blocks.join('\n');
+    assert.match(mobile, /\.numero-grid \{ grid-template-columns: 1fr;/,
+        'the numerology grid is still two columns on a phone');
+    assert.match(mobile, /\.identity-grid \{ grid-template-columns: 1fr 1fr/,
+        'the identity grid should stay two-up');
+});
+
+test('narrow text hyphenates rather than being cut without a hyphen', () => {
+    const rule = html.match(/hyphens:\s*auto;([\s\S]{0,300}?)\}/);
+    assert.ok(rule, 'no hyphens: auto rule');
+    assert.match(rule[1], /hyphenate-limit-chars:\s*\d+ \d+ \d+/,
+        'unbounded hyphenation leaves two-letter stubs');
+    // the selectors carrying prose in a narrow column must opt in
+    const block = html.match(/([^}]*)\{\s*\n\s*hyphens: auto/);
+    for (const sel of ['.num-expl', '.num-plain', '.num-archetype']) {
+        assert.ok(block[1].includes(sel), `${sel} can be cut without a hyphen`);
+    }
+});

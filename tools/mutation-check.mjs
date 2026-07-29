@@ -155,6 +155,29 @@ const MUTATIONS = [
             /disclaimer: 'ARCANUM is a creative work[^']*',/,
             "disclaimer: 'ARCANUM is just for fun.',")
     },
+    {
+        name: 'legacy word-break returns and splits words mid-token',
+        apply: (s) => s.replace('            overflow-wrap: break-word;\n        }',
+                                '            overflow-wrap: break-word;\n            word-break: break-word;\n        }')
+    },
+    {
+        name: 'the Roman numeral column goes back to a fixed width',
+        apply: (s) => s.replace('grid-template-columns: minmax(46px, max-content) 1fr',
+                                'grid-template-columns: 46px 1fr')
+    },
+    {
+        name: 'headings lose line balancing',
+        apply: (s) => s.replace('            text-wrap: balance;\n        }', '        }')
+    },
+    {
+        name: 'the numerology cards go back to two columns on phones',
+        apply: (s) => s.replace('.numero-grid { grid-template-columns: 1fr; gap: 12px; }',
+                                '.numero-grid { grid-template-columns: 1fr 1fr; gap: 10px; }')
+    },
+    {
+        name: 'hyphenation loses its minimum-fragment limit',
+        apply: (s) => s.replace('            hyphenate-limit-chars: 7 3 3;\n', '')
+    },
 ];
 
 const dir = mkdtempSync(join(tmpdir(), 'arcanum-mutation-'));

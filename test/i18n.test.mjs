@@ -12,10 +12,10 @@ const T = E.T;
 const REF = 'it';
 const OTHERS = Object.keys(T).filter((l) => l !== REF);
 
-const ARRAYS = ['loader', 'tarot', 'tarotPositions', 'tarotKeys', 'tarotPlain',
+const ARRAYS = ['loader', 'tarot', 'tarotKeys', 'tarotPlain',
     'zodiac', 'chinese', 'compatLevels', 'glossary'];
 const DICTS = ['numero', 'numeroPlain', 'cycleYear', 'cycleKw', 'elements',
-    'chakras', 'stones'];
+    'chakras', 'stones', 'spreads', 'suits'];
 
 const placeholders = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
 const tags = (s) => [...String(s).matchAll(/<\/?\w+>/g)].map((m) => m[0]).join('');
@@ -102,6 +102,78 @@ test('there is one tarot entry per arcanum, fully populated', () => {
             assert.ok(c.n && c.e && c.kw, `${lang}.tarot[${i}] incomplete`);
         });
         d.tarotPlain.forEach((p, i) => assert.ok(p.trim(), `${lang}.tarotPlain[${i}] empty`));
+    }
+});
+
+test('the Minor Arcana are complete: four suits of fourteen', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        assert.equal(d.tarot.length, 78, `${lang} deck size`);
+        // names must be unique, or two different cards read as the same card
+        const names = d.tarot.map((c) => c.n);
+        assert.equal(new Set(names).size, 78, `${lang} has duplicate card names`);
+        for (const suit of E.SUITS) {
+            const start = 22 + E.SUITS.indexOf(suit) * 14;
+            for (let i = 0; i < 14; i++) {
+                const idx = start + i;
+                assert.equal(E.ARCANA_META[idx].suit, suit, `meta[${idx}].suit`);
+                assert.equal(E.ARCANA_META[idx].rank, i + 1, `meta[${idx}].rank`);
+                assert.ok(d.tarot[idx].n.trim(), `${lang}.tarot[${idx}].n`);
+                assert.ok(d.tarotKeys[idx].trim(), `${lang}.tarotKeys[${idx}]`);
+                assert.ok(d.tarotPlain[idx].trim(), `${lang}.tarotPlain[${idx}]`);
+            }
+        }
+    }
+});
+
+test('every spread declares as many positions as it draws cards', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        for (const [id, spec] of Object.entries(E.SPREADS)) {
+            const s = d.spreads[id];
+            assert.ok(s, `${lang}.spreads.${id} missing`);
+            assert.ok(s.name?.trim() && s.hint?.trim(), `${lang}.spreads.${id} unnamed`);
+            assert.equal(s.positions.length, spec.count,
+                `${lang}.spreads.${id}: ${s.positions.length} labels for ${spec.count} cards`);
+            s.positions.forEach((p, i) =>
+                assert.ok(p.trim(), `${lang}.spreads.${id}.positions[${i}] empty`));
+        }
+    }
+});
+
+test('every suit the engine can draw is named and described', () => {
+    for (const [lang, d] of Object.entries(T)) {
+        for (const suit of E.SUITS) {
+            const s = d.suits[suit];
+            assert.ok(s?.n?.trim(), `${lang}.suits.${suit}.n`);
+            assert.ok(s?.el?.trim(), `${lang}.suits.${suit}.el`);
+            assert.ok(s?.d?.trim(), `${lang}.suits.${suit}.d`);
+        }
+    }
+});
+
+test('the reading templates carry one placeholder per drawn card', () => {
+    const expected = {
+        ppf: ['readingTarot', 3], suits: ['readingSuits', 4],
+        celtic: ['readingCeltic', 10], yesno: ['readingYesNo', 1]
+    };
+    for (const [id, [key, n]] of Object.entries(expected)) {
+        assert.equal(E.SPREADS[id].count, n, `${id} draws ${E.SPREADS[id].count}, not ${n}`);
+        for (const [lang, d] of Object.entries(T)) {
+            for (let i = 0; i < n; i++) {
+                assert.ok(d.ui[key].includes(`{k${i}}`),
+                    `${lang}.ui.${key} never places {k${i}}`);
+            }
+            assert.ok(!d.ui[key].includes(`{k${n}}`),
+                `${lang}.ui.${key} places more cards than ${id} draws`);
+        }
+    }
+});
+
+test('Italian never glues a preposition onto an article-initial card key', () => {
+    // the keys read "L'Alleanza", "La Prova" — "parla di {k1}" would print
+    // "parla di l'alleanza". Every template must put a verb before the value.
+    for (const key of ['readingSuits', 'readingCeltic', 'readingYesNo']) {
+        assert.doesNotMatch(T.it.ui[key], /\b(di|a|da|in|su|con|del|della)\s+\{k/,
+            `it.ui.${key}`);
     }
 });
 

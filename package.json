@@ -1,6 +1,6 @@
 {
   "name": "arcanum",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "ARCANUM — Esoteric Engine. Single-file, zero-runtime-dependency web app.",
   "type": "module",

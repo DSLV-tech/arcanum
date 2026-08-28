@@ -37,16 +37,67 @@ const MUTATIONS = [
                 'return ((date.getFullYear()*10000 + date.getMonth()*100 + date.getDate()) * (name.length || 1)) >>> 0;'
             )
             .replace(
-                'idx: Math.floor(rnd() * ARCANA_META.length),',
-                'idx: (seed >>> 0) % ARCANA_META.length,'
+                'idx: Math.floor(rnd() * deckCount(deck)),',
+                'idx: (seed >>> 0) % deckCount(deck),'
             )
     },
     {
         name: 'name seed as a character sum (anagrams collide)',
         apply: (s) => s.replace(
-            "return hash32('sigils#' + personKey(name, dob));",
-            'return name.split("").reduce((a,c)=>a+c.charCodeAt(0),0) >>> 0;'
+            "            : 'sigils#' + key);",
+            "            : (name.split('').reduce((a,c)=>a+c.charCodeAt(0),0) >>> 0));"
         )
+    },
+    {
+        // Shipping the Minor Arcana without versioning the deck would have
+        // silently rewritten every reading anyone had ever shared.
+        name: 'the legacy 22-card deck is ignored (old permalinks deal new cards)',
+        apply: (s) => s.replace(
+            'function deckCount(deck) { return DECK_SIZE[deck] || DECK_SIZE[DECK_DEFAULT]; }',
+            'function deckCount(deck) { return DECK_SIZE[DECK_DEFAULT]; }'
+        )
+    },
+    {
+        name: 'the three-card seed is qualified by its spread (old readings change)',
+        apply: (s) => s.replace(
+            "        return hash32(spread && spread !== SPREAD_DEFAULT\n            ? 'sigils#' + spread + '#' + key\n            : 'sigils#' + key);",
+            "        return hash32('sigils#' + (spread || SPREAD_DEFAULT) + '#' + key);"
+        )
+    },
+    {
+        name: 'every spread draws from the same seed (four identical readings)',
+        apply: (s) => s.replace(
+            "            ? 'sigils#' + spread + '#' + key",
+            "            ? 'sigils#' + key"
+        )
+    },
+    {
+        name: 'a reversal stops flipping the Yes/No verdict',
+        apply: (s) => s.replace('const score = card.rev ? -pol : pol;',
+                                'const score = pol;')
+    },
+    {
+        name: 'a spread declares fewer positions than it draws',
+        apply: (s) => s.replace(
+            '                    positions: ["Azione · Bastoni","Emozioni · Coppe","Mente · Spade","Materia · Denari"] },',
+            '                    positions: ["Azione · Bastoni","Emozioni · Coppe","Mente · Spade"] },'
+        )
+    },
+    {
+        name: 'an Italian reading template glues a preposition onto a card key',
+        apply: (s) => s.replace('nelle Coppe il sentimento chiede {k1}',
+                                'nelle Coppe il sentimento parla di {k1}')
+    },
+    {
+        name: 'a Minor Arcanum loses its plain-language line',
+        apply: (s) => s.replace(
+            '                "Un\'idea nuova che chiede di partire: energia allo stato puro.",',
+            '                "",'
+        )
+    },
+    {
+        name: 'two Minor Arcana end up with the same name',
+        apply: (s) => s.replace('{n:"Due di Bastoni"', '{n:"Asso di Bastoni"')
     },
     {
         name: 'Chinese zodiac ignores the lunar new year',

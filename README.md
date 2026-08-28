@@ -1,4 +1,4 @@
-# ⛤ ARCANUM — Esoteric Engine v2.1
+# ⛤ ARCANUM — Esoteric Engine v2.2
 ### DSLV.TECH
 
 Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocchi e mappatura cosmica. Inserisci nome e data di nascita per ottenere la tua decrittazione vibrazionale completa.
@@ -11,10 +11,12 @@ Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocch
 - **Identità Cosmica** — Segno zodiacale occidentale, zodiaco cinese, chakra dominante, pietra portafortuna. Lo zodiaco cinese segue il **Capodanno lunare** (tabella 1900–2100): chi nasce a gennaio o inizio febbraio ottiene l'animale corretto, non quello dell'anno solare
 - **Carta del Giorno** — Arcano estratto algoritmicamente in base alla data corrente
 - **Cicli Personali** — Anno, Mese e Giorno personale calcolati sulla data odierna: cambiano nel tempo, un motivo per tornare ogni giorno
-- **3 Sigilli Divinatori** — Tre carte dei Tarocchi (Passato / Presente / Futuro) con flip animato
-- **La Lettura** — sintesi interpretativa che collega i quattro numeri tra loro (direzione vs manifestazione, anima vs personalità) e intreccia i tre Arcani in un'unica narrazione Passato→Presente→Futuro (appare dopo aver girato le carte)
+- **Mazzo completo, 78 arcani** — i 22 Arcani Maggiori e i 56 Minori (Bastoni, Coppe, Spade, Denari: Asso→Dieci più Fante, Cavaliere, Regina, Re), ciascuno con nome, essenza, parola chiave, chiave esoterica e sintesi "In chiaro" nelle tre lingue. I significati dei Minori seguono la tradizione **Rider-Waite-Smith**
+- **Quattro stese** — selettore sopra il tavolo: **I Tre Sigilli** (Passato / Presente / Futuro), **I Quattro Semi** (azione, emozioni, mente, materia), **Croce Celtica** (dieci posizioni, disposte come la croce e il bastone della tradizione) e **Sì o No** (una carta, con verdetto). Ogni stesa ha la sua estrazione, stabile per la stessa persona, e la sua lettura narrativa
+- **Sì / No con verdetto motivato** — la risposta nasce dalla polarità della carta, ribaltata dal rovesciamento: il Sole dritto risponde sì, rovesciato no; le carte ambivalenti restano "dipende". La polarità vive in `ARCANA_META`, non nei testi, così il responso non cambia con la lingua
+- **La Lettura** — sintesi interpretativa che collega i quattro numeri tra loro (direzione vs manifestazione, anima vs personalità) e intreccia le carte estratte in un'unica narrazione, con un testo dedicato per ogni stesa (appare dopo aver girato tutte le carte)
 - **Analisi di Compatibilità** — Score vibrazionale tra due soggetti (opzionale)
-- **Il Codice degli Arcani** — la Sequenza Sacra 0→XXI con la chiave esoterica di ogni arcano (tradizione egizio-occulta) e la **frase iniziatica** che le lega in un unico racconto del cammino dell'anima. Ogni arcano estratto e la Carta del Giorno hanno anche una sintesi "In chiaro"
+- **Il Codice degli Arcani** — la Sequenza Sacra 0→XXI con la chiave esoterica di ogni arcano (tradizione egizio-occulta) e la **frase iniziatica** che le lega in un unico racconto del cammino dell'anima, seguita dai quattro semi dei Minori, ciascuno introdotto dal suo elemento e dal suo ambito. Ogni arcano estratto e la Carta del Giorno hanno anche una sintesi "In chiaro"
 - **Multilingua IT / EN / ES** — selettore in alto a destra, rilevamento automatico dalle preferenze di lingua del browser e memoria della scelta
 - **Doppio tema** — ⛤ *Occult / Dark* e ❦ *Manoscritto Alchemico*, commutabili a runtime e persistenti
 - **Glossario Esoterico** — sezione collassabile che spiega in linguaggio semplice i termini della lettura (Sentiero di Vita, Espressione, Arcani, Chakra…), in tutte e tre le lingue
@@ -24,7 +26,8 @@ Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocch
 
 - Zero dipendenze a runtime, nessun build step. `index.html` è l'app completa.
 - **Nessuna richiesta a terze parti**: i font sono self-hostati in `fonts/`. Nessun IP dei visitatori raggiunge un CDN — rilevante per il GDPR — e la PWA rende correttamente anche a installazione offline a freddo. I quattro font sono sotto **SIL Open Font License 1.1**: il testo integrale di ogni licenza e le attribuzioni sono in `fonts/`, come la licenza richiede per la redistribuzione.
-- **Estrazioni deterministiche ma uniformi**: il seme è un hash FNV-1a del nome normalizzato + data (l'ordine delle parole conta, gli spazi doppi no), mescolato con un PRNG mulberry32. La stessa persona ottiene sempre gli stessi Sigilli — quindi i permalink restano validi — mentre la Carta del Giorno deriva dall'hash del giorno di calendario, così cambia davvero ogni giorno per ogni Sentiero di Vita.
+- **Estrazioni deterministiche ma uniformi**: il seme è un hash FNV-1a del nome normalizzato + data (l'ordine delle parole conta, gli spazi doppi no), mescolato con un PRNG mulberry32. La stessa persona ottiene sempre gli stessi Sigilli — quindi i permalink restano validi — mentre la Carta del Giorno deriva dall'hash del giorno di calendario, così cambia davvero ogni giorno per ogni Sentiero di Vita. Ogni stesa oltre alla prima qualifica il seme col proprio nome, così le quattro stese danno quattro letture indipendenti e ognuna resta stabile nel tempo.
+- **I permalink di ieri restano quelli di ieri**: passando da 22 a 78 carte il mescolamento cambia, quindi un link condiviso prima degli Arcani Minori mostrerebbe carte diverse a chi lo apre oggi. I link nuovi portano `v=2` (mazzo completo) e, se serve, `s=<stesa>`; un link senza `v` viene riprodotto sul mazzo originale di 22 carte, con una nota che lo dichiara. La dimensione del mazzo è quindi un dato della lettura, non una costante del codice — e un test conserva le carte esatte di tre letture storiche come valori d'oro.
 - **Tipografia responsive misurata**: sotto i 560px le carte numerologiche passano a **una colonna**. A due colonne la misura non superava i 34 caratteri per riga nemmeno a 560px, e scendeva a 20 a 375px, ben sotto i 45-75 che si leggono comodamente; a colonna singola sale a 45-47. Le carte identità restano a due colonne perché contengono due o tre parole ciascuna.
 - **Spezzatura del testo curata**: `text-wrap: balance` su titoli, etichette e pulsanti (nessuna parola isolata sull'ultima riga), `text-wrap: pretty` sui paragrafi, sillabazione automatica come rete di sicurezza nelle colonne strette con `hyphenate-limit-chars: 7 3 3`. Nessuna parola viene mai troncata senza trattino, verificato a 320px e 375px in tutte e tre le lingue.
 - Animazioni ottimizzate: particelle scalate sul viewport, pausa automatica a tab nascosta, rispetto di `prefers-reduced-motion`.
@@ -58,7 +61,7 @@ Nessuna dipendenza da installare: la suite gira con il runner integrato di Node 
 npm test
 ```
 
-I test caricano il vero `<script>` di `index.html` in un contesto `vm` con un DOM stub, quindi non possono divergere dall'app: se lo script solleva un'eccezione al caricamento, la suite fallisce subito. Coprono numerologia, zodiaco occidentale e cinese, estrazioni delle carte (uniformità con chi-quadro, determinismo, collisioni), validazione, parità dei tre dizionari, permalink e integrità degli asset.
+I test caricano il vero `<script>` di `index.html` in un contesto `vm` con un DOM stub, quindi non possono divergere dall'app: se lo script solleva un'eccezione al caricamento, la suite fallisce subito. Coprono numerologia, zodiaco occidentale e cinese, estrazioni delle carte (uniformità con chi-quadro su tutte e 78, determinismo, collisioni, fedeltà del mazzo storico), il verdetto Sì/No e il suo ribaltamento, la corrispondenza fra carte estratte e posizioni dichiarate da ogni stesa, validazione, parità dei tre dizionari, permalink e integrità degli asset.
 
 ```bash
 npm run test:mutation

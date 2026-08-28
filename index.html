@@ -6,8 +6,8 @@
     <title>ARCANUM // DSLV.TECH</title>
 
     <!-- ═══════════ SEO / SOCIAL ═══════════ -->
-    <meta name="description" content="ARCANUM — calcolatore esoterico interattivo: numerologia pitagorica, tarocchi e mappatura cosmica. Inserisci nome e data di nascita per la tua decrittazione vibrazionale. Multilingua IT/EN.">
-    <meta name="keywords" content="numerologia, tarocchi, esoterismo, life path, arcani maggiori, zodiaco, chakra, compatibilità, numerology, tarot">
+    <meta name="description" content="ARCANUM — calcolatore esoterico interattivo: numerologia pitagorica, tarocchi con i 78 arcani (Maggiori e Minori) e mappatura cosmica. Quattro stese, dai Tre Sigilli alla Croce Celtica. Multilingua IT/EN/ES.">
+    <meta name="keywords" content="numerologia, tarocchi, esoterismo, life path, arcani maggiori, arcani minori, croce celtica, zodiaco, chakra, compatibilità, numerology, tarot">
     <meta name="author" content="DSLV.TECH">
     <meta name="theme-color" content="#020202">
     <meta name="color-scheme" content="dark">
@@ -15,7 +15,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ARCANUM">
-    <meta property="og:title" content="ARCANUM — Esoteric Engine v2.1">
+    <meta property="og:title" content="ARCANUM — Esoteric Engine v2.2">
     <meta property="og:description" content="Numerologia pitagorica, tarocchi e mappatura cosmica. La tua decrittazione vibrazionale completa.">
     <meta property="og:image" content="icon-512.png">
     <meta property="og:image:width" content="512">
@@ -26,7 +26,7 @@
     <meta property="og:locale:alternate" content="es_ES">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="ARCANUM — Esoteric Engine v2.1">
+    <meta name="twitter:title" content="ARCANUM — Esoteric Engine v2.2">
     <meta name="twitter:description" content="Numerologia pitagorica, tarocchi e mappatura cosmica.">
     <meta name="twitter:image" content="icon-512.png">
 
@@ -961,6 +961,112 @@
         }
         .tarot-wrapper.revealed .tarot-plain { opacity: 1; transform: translateY(0); }
 
+        /* ======= SELETTORE DI STESA =======
+           Un solo controllo segmentato, come il selettore di lingua: la stesa
+           attiva è premuta, non semplicemente colorata, così chi naviga da
+           tastiera o con uno screen reader sa quale sta leggendo. */
+        .spread-picker {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 0; margin: 0 auto 18px; width: fit-content; max-width: 100%;
+            border: 1px solid rgba(212,175,55,0.28);
+            background: rgba(8,6,4,0.75);
+        }
+        .spread-btn {
+            font-family: var(--serif); font-size: 11px; letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ivory-dim); background: transparent;
+            border: 0; border-right: 1px solid rgba(212,175,55,0.18);
+            padding: 12px 18px; min-height: 44px; cursor: pointer;
+            transition: color 0.25s ease, background 0.25s ease;
+        }
+        .spread-btn:last-child { border-right: 0; }
+        .spread-btn:hover { color: var(--gold-bright); background: rgba(212,175,55,0.06); }
+        .spread-btn[aria-pressed="true"] {
+            color: var(--gold-bright); background: rgba(212,175,55,0.12);
+            box-shadow: inset 0 -2px 0 var(--gold);
+        }
+        .spread-hint {
+            text-align: center; font-size: 12px; line-height: 1.6;
+            color: var(--ivory-mid); font-style: italic;
+            max-width: 560px; margin: 0 auto 26px;
+        }
+        /* Sotto i 560px i quattro nomi non stanno su una riga: invece di lasciarli
+           andare a capo dentro un controllo pensato per una riga sola, diventano
+           una griglia 2×2 con i bordi che tornano al posto giusto. */
+        @media (max-width: 560px) {
+            .spread-picker { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+            .spread-btn { border-right: 1px solid rgba(212,175,55,0.18); }
+            .spread-btn:nth-child(even) { border-right: 0; }
+            .spread-btn:nth-child(-n+2) { border-bottom: 1px solid rgba(212,175,55,0.18); }
+        }
+        .deck-note {
+            text-align: center; font-size: 11px; line-height: 1.6;
+            color: var(--ivory-dim); max-width: 620px; margin: 34px auto 0;
+        }
+
+        /* Il verdetto della stesa Sì/No: una parola sola, leggibile a colpo
+           d'occhio, con il colore che segue il responso e non solo il testo. */
+        .yesno-verdict {
+            text-align: center; margin: 0 auto 26px; max-width: 520px;
+        }
+        .yesno-badge {
+            display: inline-block; font-family: var(--serif);
+            font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase;
+            padding: 12px 28px; border: 1px solid rgba(212,175,55,0.4);
+            background: rgba(15,12,0,0.8); color: var(--gold-bright);
+        }
+        .yesno-badge.no { color: var(--red-text); border-color: rgba(196,30,58,0.45); background: rgba(10,0,0,0.8); }
+        .yesno-badge.maybe { color: var(--ivory-mid); border-color: rgba(212,175,55,0.22); }
+        .yesno-verdict .yn-line { font-size: 12px; color: var(--ivory-mid); font-style: italic; margin-top: 14px; line-height: 1.6; }
+        .yesno-verdict[hidden] { display: none; }
+
+        /* ======= STESE A PIÙ CARTE =======
+           Ogni stesa ha la sua misura: tre carte grandi, quattro medie, dieci
+           piccole. La carta resta sopra i 44px di bersaglio anche da 130px. */
+        .tarot-container.spread-md { gap: 26px; }
+        .spread-md .tarot-wrapper { width: 172px; }
+        .spread-md .tarot-card-frame { width: 172px; height: 274px; }
+        .spread-md .c-symbol { font-size: 30px; margin-bottom: 10px; }
+        .spread-md .c-name { font-size: 14px; }
+        .spread-md .tarot-plain { max-width: 172px; }
+
+        .tarot-container.spread-sm { gap: 20px 16px; }
+        .spread-sm .tarot-wrapper { width: 136px; }
+        .spread-sm .tarot-card-frame { width: 136px; height: 216px; }
+        .spread-sm .card-body { padding: 12px 9px; }
+        .spread-sm .c-symbol { font-size: 24px; margin-bottom: 7px; }
+        .spread-sm .c-name { font-size: 11px; margin-bottom: 5px; }
+        .spread-sm .c-energy { font-size: 8px; line-height: 1.5; margin-bottom: 8px; }
+        .spread-sm .c-keyword { font-size: 7px; letter-spacing: 0.18em; }
+        .spread-sm .c-key { font-size: 8px; margin-bottom: 6px; }
+        .spread-sm .card-top-bar, .spread-sm .card-bottom-bar { padding: 7px; }
+        .spread-sm .tarot-label { margin-top: 12px; font-size: 9px; letter-spacing: 0.12em; }
+        .spread-sm .tarot-plain { max-width: 136px; font-size: 10px; margin-top: 7px; }
+
+        /* La Croce Celtica nella sua forma tradizionale: la croce a sinistra
+           (corona in alto, passato e futuro ai lati, radice in basso) e il
+           bastone di quattro carte a destra, che si legge dal basso verso
+           l'alto. Croce e bastone sono due contenitori distinti: in un'unica
+           griglia l'altezza di una carta del bastone dilaterebbe una riga
+           della croce e la figura non si leggerebbe più.
+           Il bastone è in ordine di posizione nel DOM (7→10) e rovesciato dal
+           CSS, così la lettura da tastiera segue comunque le posizioni. */
+        .celtic-cross, .celtic-staff { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        @media (min-width: 1040px) {
+            .tarot-container.spread-celtic { flex-wrap: nowrap; align-items: flex-start; gap: 30px; }
+            .celtic-cross {
+                display: grid; grid-template-columns: repeat(4, max-content);
+                align-items: start; gap: 18px 16px;
+            }
+            .celtic-staff { flex-direction: column-reverse; gap: 18px; }
+            .celtic-cross .tarot-wrapper:nth-child(1) { grid-column: 2; grid-row: 2; }
+            .celtic-cross .tarot-wrapper:nth-child(2) { grid-column: 3; grid-row: 2; }
+            .celtic-cross .tarot-wrapper:nth-child(3) { grid-column: 2; grid-row: 3; }
+            .celtic-cross .tarot-wrapper:nth-child(4) { grid-column: 1; grid-row: 2; }
+            .celtic-cross .tarot-wrapper:nth-child(5) { grid-column: 2; grid-row: 1; }
+            .celtic-cross .tarot-wrapper:nth-child(6) { grid-column: 4; grid-row: 2; }
+        }
+
         /* ======= CARTA DEL GIORNO ======= */
         .daily-card-wrap {
             width: 100%;
@@ -1023,6 +1129,20 @@
         .seq-body { display: flex; flex-direction: column; gap: 2px; }
         .seq-name { font-family: var(--syne); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory-mid); }
         .seq-key { font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--gold-bright); letter-spacing: 0.03em; }
+        /* Il codice ora contiene 78 arcani: senza intestazioni sarebbe un elenco
+           indifferenziato. Ogni gruppo è un <h3> reale, quindi si può saltare da
+           un seme all'altro anche con uno screen reader. */
+        .seq-group {
+            margin: 34px auto 12px; width: 100%; max-width: 720px;
+            display: flex; flex-direction: column; gap: 4px;
+            border-bottom: 1px solid rgba(212,175,55,0.18); padding-bottom: 10px;
+        }
+        .seq-group:first-child { margin-top: 8px; }
+        .seq-group-title {
+            font-family: var(--serif-deco); font-size: 15px; letter-spacing: 0.12em;
+            color: var(--gold-bright); text-transform: uppercase;
+        }
+        .seq-group-sub { font-size: 12px; line-height: 1.6; color: var(--ivory-mid); font-style: italic; }
         @media (max-width: 500px) {
             .seq-item { grid-template-columns: minmax(38px, max-content) 1fr; gap: 10px; padding: 10px 12px; }
             .seq-key { font-size: 12px; }
@@ -1513,10 +1633,14 @@
             <div class="section-header" id="sec-tarot" style="margin-top:70px">
                 <h2 class="section-title" data-i18n="secTarot">◈ I Tre Sigilli Divinatori</h2>
             </div>
+            <div class="spread-picker" role="group" id="spread-picker"></div>
+            <p class="spread-hint" id="spread-hint"></p>
             <div class="tarot-instruction" data-i18n="tarotInstruction">
                 Interagisci con i dorsi in successione per rivelare i tuoi Arcani
             </div>
+            <div class="yesno-verdict" id="yesno-verdict" hidden></div>
             <div class="tarot-container" id="tarot-board"></div>
+            <p class="deck-note" id="deck-note"></p>
 
             <!-- LETTURA INTERPRETATIVA -->
             <div class="section-header" id="sec-reading" style="margin-top:70px">
@@ -1525,7 +1649,7 @@
             <div class="reading-wrap">
                 <p class="reading-num" id="reading-num"></p>
                 <p class="reading-tarot" id="reading-tarot" hidden></p>
-                <p class="reading-tarot-hint" id="reading-tarot-hint" data-i18n="readingTarotHint">Gira le tre carte per completare la lettura.</p>
+                <p class="reading-tarot-hint" id="reading-tarot-hint" data-i18n="readingTarotHint">Gira tutte le carte della stesa per completare la lettura.</p>
             </div>
 
             <!-- CODICE DEGLI ARCANI (SEQUENZA SACRA) -->
@@ -1555,7 +1679,7 @@
 
     <footer class="site-footer">
         <span class="footer-brand"><span class="x">⛤</span> DSLV.TECH</span>
-        <span class="footer-sub" data-i18n="headerSub">Secure Uplink — Esoteric Engine v2.1</span>
+        <span class="footer-sub" data-i18n="headerSub">Secure Uplink — Esoteric Engine v2.2</span>
         <p class="footer-disclaimer" data-i18n="disclaimer">ARCANUM è un'opera creativa a scopo ricreativo. Le letture sono prodotte da un algoritmo deterministico e non costituiscono consulenza medica, psicologica, legale o finanziaria.</p>
     </footer>
 
@@ -1792,16 +1916,71 @@
     /* ═══════════════════════════════════════════
        LANGUAGE-NEUTRAL DATA (symbols / algorithms)
        ═══════════════════════════════════════════ */
-    const ARCANA_META = [
-        { id: "0",     sym: "🃏" }, { id: "I",    sym: "⚗️" }, { id: "II",   sym: "🌙" },
-        { id: "III",   sym: "🌿" }, { id: "IV",   sym: "♜"  }, { id: "V",    sym: "⛪" },
-        { id: "VI",    sym: "⚖️" }, { id: "VII",  sym: "🐎" }, { id: "VIII", sym: "🦁" },
-        { id: "IX",    sym: "🕯️" }, { id: "X",    sym: "☸️" }, { id: "XI",   sym: "⚖️" },
-        { id: "XII",   sym: "🔄" }, { id: "XIII", sym: "🌑" }, { id: "XIV",  sym: "🌊" },
-        { id: "XV",    sym: "⛓️" }, { id: "XVI",  sym: "⚡"  }, { id: "XVII", sym: "✨" },
-        { id: "XVIII", sym: "🌕" }, { id: "XIX",  sym: "☀️" }, { id: "XX",   sym: "📯" },
-        { id: "XXI",   sym: "🌍" }
+    /* `pol` is the card's answer-polarity, used only by the Yes/No spread:
+       +1 favourable, 0 conditional, -1 unfavourable. A reversal flips the sign,
+       so a reversed Sun answers "no" and a reversed Tower answers "yes". It is
+       language-neutral on purpose — the verdict must not depend on the wording. */
+    const MAJOR_META = [
+        { id: "0",     sym: "🃏", pol:  0 }, { id: "I",    sym: "⚗️", pol:  1 },
+        { id: "II",    sym: "🌙", pol:  0 }, { id: "III",  sym: "🌿", pol:  1 },
+        { id: "IV",    sym: "♜",  pol:  1 }, { id: "V",    sym: "⛪", pol:  1 },
+        { id: "VI",    sym: "⚖️", pol:  1 }, { id: "VII",  sym: "🐎", pol:  1 },
+        { id: "VIII",  sym: "🦁", pol:  1 }, { id: "IX",   sym: "🕯️", pol:  0 },
+        { id: "X",     sym: "☸️", pol:  1 }, { id: "XI",   sym: "⚖️", pol:  0 },
+        { id: "XII",   sym: "🔄", pol: -1 }, { id: "XIII", sym: "🌑", pol: -1 },
+        { id: "XIV",   sym: "🌊", pol:  1 }, { id: "XV",   sym: "⛓️", pol: -1 },
+        { id: "XVI",   sym: "⚡",  pol: -1 }, { id: "XVII", sym: "✨", pol:  1 },
+        { id: "XVIII", sym: "🌕", pol: -1 }, { id: "XIX",  sym: "☀️", pol:  1 },
+        { id: "XX",    sym: "📯", pol:  1 }, { id: "XXI",  sym: "🌍", pol:  1 }
     ];
+
+    /* The four suits, in the order the deck is laid out: Wands, Cups, Swords,
+       Pentacles — fire, water, air, earth. The glyphs are the playing-card
+       correspondences (a suit sign reads the same in every language), and the
+       court ranks borrow chess pieces for the same reason. */
+    const SUITS = ['wands', 'cups', 'swords', 'pentacles'];
+    const SUIT_GLYPH = { wands: '♣', cups: '♥', swords: '♠', pentacles: '♦' };
+    const SUIT_SYM   = { wands: '🪄', cups: '🏆', swords: '⚔️', pentacles: '🪙' };
+    const SUIT_ELEMENT = { wands: 'fire', cups: 'water', swords: 'air', pentacles: 'earth' };
+    const RANK_ID = ['A','2','3','4','5','6','7','8','9','10','♟','♞','♛','♚'];
+    const MINOR_POL = {
+        wands:     [ 1, 0, 1, 1,-1, 1, 0, 1, 0,-1, 1, 0, 1, 1],
+        cups:      [ 1, 1, 1,-1,-1, 1,-1, 0, 1, 1, 1, 1, 1, 1],
+        swords:    [ 1, 0,-1, 0,-1, 1,-1,-1,-1,-1, 0, 0, 0, 1],
+        pentacles: [ 1, 0, 1,-1,-1, 1, 0, 1, 1, 1, 1, 0, 1, 1]
+    };
+
+    /* 22 Major Arcana followed by the 56 Minor: index 22 opens the Wands, 36 the
+       Cups, 50 the Swords, 64 the Pentacles. Every text array in every language
+       is indexed by this same position, so a card is one number everywhere. */
+    const ARCANA_META = MAJOR_META.concat(
+        SUITS.flatMap(suit => RANK_ID.map((rank, i) => ({
+            id: rank + SUIT_GLYPH[suit],
+            sym: SUIT_SYM[suit],
+            pol: MINOR_POL[suit][i],
+            suit,
+            rank: i + 1
+        })))
+    );
+
+    /* Readings made before the Minor Arcana shipped drew from 22 cards. A
+       permalink from that era carries no deck version, and reproducing it means
+       shuffling the old deck — so the deck size is data, not a constant. */
+    const MAJOR_COUNT = MAJOR_META.length;                 // 22
+    const DECK_SIZE = { major: MAJOR_COUNT, full: ARCANA_META.length };  // 22 / 78
+    const DECK_DEFAULT = 'full';
+    function deckCount(deck) { return DECK_SIZE[deck] || DECK_SIZE[DECK_DEFAULT]; }
+
+    /* The spreads. `count` is how many cards are drawn; the position labels and
+       the interpretive sentence live in the dictionaries, keyed by the same id. */
+    const SPREADS = {
+        ppf:    { count: 3,  size: 'lg' },
+        suits:  { count: 4,  size: 'md' },
+        celtic: { count: 10, size: 'sm' },
+        yesno:  { count: 1,  size: 'lg' }
+    };
+    const SPREAD_DEFAULT = 'ppf';
+    const SPREAD_IDS = Object.keys(SPREADS);
 
     const ZODIAC_SYM = ['♑','♒','♓','♈','♉','♊','♋','♌','♍','♎','♏','♐','♑'];
     const ZODIAC_ELEMENT = ['earth','air','water','fire','earth','air','water','fire','earth','air','water','fire','earth'];
@@ -1893,8 +2072,15 @@
 
     /* The two seeds are named functions rather than inline expressions so the
        test suite exercises the real derivation instead of reproducing it. */
-    function sigilSeed(name, dob) {
-        return hash32('sigils#' + personKey(name, dob));
+    /* The three-card spread keeps its original, unqualified seed: prefixing it
+       with the spread name would have changed every reading ever shared. The
+       other spreads are new, so they take the qualified form and each one draws
+       its own independent cards for the same person. */
+    function sigilSeed(name, dob, spread) {
+        const key = personKey(name, dob);
+        return hash32(spread && spread !== SPREAD_DEFAULT
+            ? 'sigils#' + spread + '#' + key
+            : 'sigils#' + key);
     }
     function dailySeed(name, dob, date) {
         const dayKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
@@ -1903,9 +2089,10 @@
 
     const REV_CHANCE_SIGIL = 0.2, REV_CHANCE_DAILY = 0.3;
 
-    function drawCards(n, seed) {
+    function drawCards(n, seed, deck) {
+        const size = deckCount(deck);
         const rnd = mulberry32(seed);
-        const order = Array.from({ length: ARCANA_META.length }, (_, i) => i);
+        const order = Array.from({ length: size }, (_, i) => i);
         for (let i = order.length - 1; i > 0; i--) {          // Fisher-Yates
             const j = Math.floor(rnd() * (i + 1));
             [order[i], order[j]] = [order[j], order[i]];
@@ -1916,12 +2103,21 @@
         }
         return res;
     }
-    function dailyDraw(seed) {
+    function dailyDraw(seed, deck) {
         const rnd = mulberry32(seed);
         return {
-            idx: Math.floor(rnd() * ARCANA_META.length),
+            idx: Math.floor(rnd() * deckCount(deck)),
             rev: rnd() < REV_CHANCE_DAILY
         };
+    }
+
+    /* Yes / No is decided by the card's own polarity, flipped by a reversal.
+       A conditional card (pol 0) stays conditional either way — the honest
+       answer to some questions is "it depends". */
+    function yesNoVerdict(card) {
+        const pol = (ARCANA_META[card.idx] || {}).pol || 0;
+        const score = card.rev ? -pol : pol;
+        return score > 0 ? 'yes' : (score < 0 ? 'no' : 'maybe');
     }
 
     /* ═══════════════════════════════════════════
@@ -1987,9 +2183,9 @@
         it: {
             code: 'it', locale: 'it-IT', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
-                headerSub: 'Secure Uplink — Esoteric Engine v2.1',
+                headerSub: 'Secure Uplink — Esoteric Engine v2.2',
                 panelEyebrow: '⬡ Inizializzazione Protocollo Animico ⬡',
-                desc: "Decrittazione dell'Entità Vibrazionale attraverso calcolo numerico Pitagorico, lettura degli Arcani Maggiori e mappatura cosmica della coscienza.",
+                desc: "Decrittazione dell'Entità Vibrazionale attraverso calcolo numerico Pitagorico, lettura dei 78 Arcani — Maggiori e Minori — e mappatura cosmica della coscienza.",
                 labelName: '◈ Designazione Soggetto (Nome Completo)',
                 phName: '— nome —',
                 labelDob: '◈ Punto di Origine (Data di Nascita)',
@@ -2027,9 +2223,23 @@
                 cyclesHelpSummary: 'Come si calcola?',
                 cyclesHelp: "Anno Personale = giorno + mese di nascita + anno attuale, ridotto a una sola cifra. Mese Personale = Anno personale + mese attuale. Giorno Personale = Mese personale + giorno attuale.",
                 secCompat: '◈ Analisi Compatibilità', compatSynergy: 'Sinergia',
-                secTarot: '◈ I Tre Sigilli Divinatori',
+                secTarot: '◈ I Sigilli Divinatori',
                 tarotInstruction: 'Interagisci con i dorsi in successione per rivelare i tuoi Arcani',
                 tarotReveal: 'Rivela la carta — {pos}',
+                spreadLegend: 'Scegli la stesa',
+                spreadChange: 'Cambia stesa: {name}',
+                deckLegacyNote: 'Lettura aperta da un link creato prima degli Arcani Minori: per fedeltà usa il mazzo originale di 22 carte.',
+                deckFullNote: 'Mazzo completo — 78 arcani: 22 Maggiori e 56 Minori.',
+                readingSuits: "Nei Bastoni l'azione porta {k0}; nelle Coppe il sentimento chiede {k1}; nelle Spade la mente incontra {k2}; nei Denari la materia offre {k3}. Quattro ambiti di una sola vita: guarda quale ti sta chiedendo attenzione per primo.",
+                readingCeltic: "Al centro della questione sta {k0}; ciò che la attraversa porta {k1}. Come fondamento, più in basso, agisce {k2}, mentre alle spalle si allontana {k3}. In alto brilla {k4}, ciò a cui aspiri, e davanti si avvicina {k5}. Tu stesso ti presenti come {k6}, l'ambiente intorno mostra {k7}, e tra speranze e timori si muove {k8}. L'esito verso cui tutto converge porta {k9}: non una sentenza, ma la direzione attuale delle cose.",
+                readingYesNo: "{verdict} La carta che risponde porta {k0}. Una sola carta non decide al posto tuo: descrive il vento che spira sulla domanda.",
+                yesLabel: 'SÌ', noLabel: 'NO', maybeLabel: 'DIPENDE',
+                yesNoYes: 'La risposta pende verso il sì.',
+                yesNoNo: 'La risposta pende verso il no.',
+                yesNoMaybe: 'La risposta resta condizionata: dipende da come ti muovi.',
+                seqMajorTitle: 'Arcani Maggiori · la Sequenza Sacra',
+                seqMinorTitle: 'Arcani Minori · i Quattro Semi',
+                suitElementLabel: 'Elemento',
                 tUpright: '[ DRITTA ]', tReversed: '[ ROVESCIATA ]',
                 secReading: '◈ La Lettura',
                 readingNum: "Il tuo Sentiero di Vita <b>{dest}</b> — {archDest} — indica la direzione della tua esistenza; l'Espressione <b>{expr}</b> — {archExpr} — è il modo in cui la porti nel mondo. {bridge} {soul}",
@@ -2039,9 +2249,9 @@
                 readingSoulDiff: "Nel profondo desideri {archSoul}, ma agli altri appari come {archPers}: far dialogare questi due volti è la tua alchimia.",
                 readingTarot: "Il Passato porta {k0}; il Presente ti mette di fronte a un tema — {k1}; il Futuro promette {k2}. Tre tappe di un solo cammino: onora ciò che è stato, agisci nel presente, prepara ciò che viene.",
                 readingRev: " (in forma ancora da sciogliere)",
-                readingTarotHint: "Gira le tre carte per completare la lettura.",
-                keyLabel: 'Chiave', secSequence: '◈ Il Codice degli Arcani Maggiori',
-                sequenceIntro: "Letti in ordine da I a XXI, gli Arcani compongono un'unica frase iniziatica sul cammino dell'anima. La prima parola è la Volontà.",
+                readingTarotHint: "Gira tutte le carte della stesa per completare la lettura.",
+                keyLabel: 'Chiave', secSequence: '◈ Il Codice degli Arcani',
+                sequenceIntro: "I ventidue Maggiori, letti in ordine da I a XXI, compongono un'unica frase iniziatica sul cammino dell'anima; i cinquantasei Minori raccontano invece i giorni, un seme alla volta.",
                 seqShow: '⬡ Rivela la Sequenza Sacra ⬡', seqHide: '⬡ Cela la Sequenza ⬡',
                 initiatic: "Letti in ordine, gli Arcani compongono un unico racconto: il cammino dell'anima. La Volontà del Mago, illuminata dalla Scienza della Papessa, genera l'Azione dell'Imperatrice, che si compie nella Realizzazione dell'Imperatore, guidata dall'Ispirazione del Papa. Messo alla Prova dagli Amanti, l'iniziato ottiene il Trionfo del Carro grazie all'Equilibrio della Giustizia e alla Prudenza dell'Eremita. La Ruota gira: solo la Forza interiore e il Sacrificio dell'Appeso conducono alla Trasformazione della Morte. Con la Temperanza si doma il Fato del Diavolo; crolla la Torre delle illusioni, finché la Speranza della Stella dissipa gli inganni della Luna. Sorge allora il Sole della felicità, giunge il Risveglio del Giudizio e l'anima riceve la Ricompensa del Mondo: il cerchio che si chiude. Il Matto è l'anima stessa che attraversa ogni arcano.",
                 secGlossary: '◈ Glossario Esoterico',
@@ -2062,7 +2272,7 @@
                 'Inizializzazione sequenza animica...',
                 'Calcolo frequenza numerologica...',
                 'Decrittazione codici vibrazionali...',
-                'Allineamento arcani maggiori...',
+                'Allineamento del mazzo — 78 arcani...',
                 'Mappatura chakra dominante...',
                 'Estrazione sigilli divinatori...',
                 'Protocollo esoterico completato.'
@@ -2133,16 +2343,107 @@
                 {n:"La Luna",e:"Illusione · Subconscio",kw:"L'ombra che parla"},
                 {n:"Il Sole",e:"Splendore · Energia vitale",kw:"La luce pura"},
                 {n:"Il Giudizio",e:"Risveglio · Chiamata finale",kw:"Il risveglio"},
-                {n:"Il Mondo",e:"Completamento · Totalità",kw:"Il cerchio si chiude"}
+                {n:"Il Mondo",e:"Completamento · Totalità",kw:"Il cerchio si chiude"},
+                // ─── BASTONI ───
+                {n:"Asso di Bastoni",e:"Scintilla · Impulso creativo",kw:"Il fuoco si accende"},
+                {n:"Due di Bastoni",e:"Progetto · Sguardo lungo",kw:"Il mondo in mano"},
+                {n:"Tre di Bastoni",e:"Espansione · Attesa attiva",kw:"Le navi all'orizzonte"},
+                {n:"Quattro di Bastoni",e:"Celebrazione · Fondamenta liete",kw:"La soglia fiorita"},
+                {n:"Cinque di Bastoni",e:"Competizione · Attrito fertile",kw:"La mischia"},
+                {n:"Sei di Bastoni",e:"Vittoria · Riconoscimento",kw:"Il ritorno del vincitore"},
+                {n:"Sette di Bastoni",e:"Difesa · Posizione conquistata",kw:"Il terreno alto"},
+                {n:"Otto di Bastoni",e:"Velocità · Messaggi in volo",kw:"Le frecce nell'aria"},
+                {n:"Nove di Bastoni",e:"Vigilanza · Ultima resistenza",kw:"La guardia ferita"},
+                {n:"Dieci di Bastoni",e:"Fardello · Peso assunto",kw:"Il carico eccessivo"},
+                {n:"Fante di Bastoni",e:"Entusiasmo · Notizia ardente",kw:"Il messaggero di fuoco"},
+                {n:"Cavaliere di Bastoni",e:"Slancio · Azione impetuosa",kw:"La carica"},
+                {n:"Regina di Bastoni",e:"Carisma · Calore sicuro",kw:"La fiamma serena"},
+                {n:"Re di Bastoni",e:"Guida · Visione che accende",kw:"Il fuoco governato"},
+                // ─── COPPE ───
+                {n:"Asso di Coppe",e:"Apertura · Sorgente del cuore",kw:"La coppa che trabocca"},
+                {n:"Due di Coppe",e:"Unione · Patto tra pari",kw:"Lo sguardo condiviso"},
+                {n:"Tre di Coppe",e:"Festa · Gioia condivisa",kw:"Il brindisi"},
+                {n:"Quattro di Coppe",e:"Sazietà · Occasione ignorata",kw:"Lo sguardo altrove"},
+                {n:"Cinque di Coppe",e:"Perdita · Lutto e rimpianto",kw:"Le coppe rovesciate"},
+                {n:"Sei di Coppe",e:"Memoria · Dolcezza antica",kw:"Il giardino dell'infanzia"},
+                {n:"Sette di Coppe",e:"Illusione · Troppe scelte",kw:"Le coppe di nebbia"},
+                {n:"Otto di Coppe",e:"Partenza · Abbandono consapevole",kw:"Le spalle voltate"},
+                {n:"Nove di Coppe",e:"Appagamento · Desiderio esaudito",kw:"La coppa del desiderio"},
+                {n:"Dieci di Coppe",e:"Armonia · Felicità condivisa",kw:"L'arcobaleno sulla casa"},
+                {n:"Fante di Coppe",e:"Sensibilità · Messaggio del cuore",kw:"Il pesce nella coppa"},
+                {n:"Cavaliere di Coppe",e:"Corteggiamento · Ideale romantico",kw:"L'offerta gentile"},
+                {n:"Regina di Coppe",e:"Empatia · Profondità che accoglie",kw:"Lo specchio d'acqua"},
+                {n:"Re di Coppe",e:"Maturità · Emozione governata",kw:"Il mare calmo"},
+                // ─── SPADE ───
+                {n:"Asso di Spade",e:"Chiarezza · Verità che taglia",kw:"La lama della mente"},
+                {n:"Due di Spade",e:"Stallo · Scelta rimandata",kw:"Gli occhi bendati"},
+                {n:"Tre di Spade",e:"Ferita · Dolore lucido",kw:"Il cuore trafitto"},
+                {n:"Quattro di Spade",e:"Riposo · Tregua necessaria",kw:"Il sonno del cavaliere"},
+                {n:"Cinque di Spade",e:"Vittoria amara · Conflitto sterile",kw:"Il campo vuoto"},
+                {n:"Sei di Spade",e:"Passaggio · Traversata verso la calma",kw:"La barca che parte"},
+                {n:"Sette di Spade",e:"Astuzia · Strategia solitaria",kw:"La fuga silenziosa"},
+                {n:"Otto di Spade",e:"Limite · Prigione mentale",kw:"I lacci allentati"},
+                {n:"Nove di Spade",e:"Angoscia · Notte della mente",kw:"L'insonnia"},
+                {n:"Dieci di Spade",e:"Fine · Resa definitiva",kw:"L'alba dopo la fine"},
+                {n:"Fante di Spade",e:"Vigilanza · Curiosità acuta",kw:"La sentinella"},
+                {n:"Cavaliere di Spade",e:"Impeto · Verità lanciata",kw:"La carica del vento"},
+                {n:"Regina di Spade",e:"Lucidità · Confine netto",kw:"Il giudizio limpido"},
+                {n:"Re di Spade",e:"Autorità mentale · Legge e metodo",kw:"La parola che decide"},
+                // ─── DENARI ───
+                {n:"Asso di Denari",e:"Opportunità · Seme concreto",kw:"La moneta offerta"},
+                {n:"Due di Denari",e:"Destrezza · Equilibrio mobile",kw:"La danza dei pesi"},
+                {n:"Tre di Denari",e:"Maestria · Opera collettiva",kw:"Il cantiere"},
+                {n:"Quattro di Denari",e:"Conservazione · Presa stretta",kw:"Le mani chiuse"},
+                {n:"Cinque di Denari",e:"Mancanza · Freddo fuori dalla porta",kw:"La finestra illuminata"},
+                {n:"Sei di Denari",e:"Dono · Scambio giusto",kw:"La bilancia del dare"},
+                {n:"Sette di Denari",e:"Pazienza · Raccolto atteso",kw:"L'attesa del frutto"},
+                {n:"Otto di Denari",e:"Applicazione · Mestiere ripetuto",kw:"Il colpo di scalpello"},
+                {n:"Nove di Denari",e:"Autonomia · Agio conquistato",kw:"Il giardino recintato"},
+                {n:"Dieci di Denari",e:"Eredità · Ricchezza duratura",kw:"La casa delle generazioni"},
+                {n:"Fante di Denari",e:"Studio · Promessa concreta",kw:"L'apprendista"},
+                {n:"Cavaliere di Denari",e:"Costanza · Passo lento e sicuro",kw:"Il passo dell'aratro"},
+                {n:"Regina di Denari",e:"Concretezza · Cura che nutre",kw:"La mano che nutre"},
+                {n:"Re di Denari",e:"Solidità · Successo costruito",kw:"Il trono di pietra"}
             ],
-            tarotPositions: ["Passato · Origine","Presente · Sfida","Futuro · Eco"],
+            spreads: {
+                ppf: { name: 'I Tre Sigilli', hint: 'Passato, presente e futuro: la lettura classica in tre tempi.',
+                    positions: ["Passato · Origine","Presente · Sfida","Futuro · Eco"] },
+                suits: { name: 'I Quattro Semi', hint: 'Una carta per ambito: azione, emozioni, mente, materia.',
+                    positions: ["Azione · Bastoni","Emozioni · Coppe","Mente · Spade","Materia · Denari"] },
+                celtic: { name: 'Croce Celtica', hint: 'Dieci carte: la stesa più approfondita, per una domanda che merita tempo.',
+                    positions: ["Il Cuore · la situazione","L'Ostacolo · ciò che attraversa","Le Radici · il fondamento","Il Passato · ciò che si allontana","La Corona · ciò a cui aspiri","Il Futuro · ciò che si avvicina","Te stesso · come ti poni","L'Ambiente · gli altri","Speranze e timori","L'Esito · dove conduce"] },
+                yesno: { name: 'Sì o No', hint: 'Una sola carta per una domanda diretta.',
+                    positions: ["Il Responso"] }
+            },
+            suits: {
+                wands:     { n: 'Bastoni', el: 'Fuoco', d: "Azione, volontà, imprese: ciò che accende e mette in moto." },
+                cups:      { n: 'Coppe',   el: 'Acqua', d: "Emozioni, legami, immaginazione: ciò che si sente." },
+                swords:    { n: 'Spade',   el: 'Aria',  d: "Pensiero, parola, conflitto: ciò che si comprende e si dice." },
+                pentacles: { n: 'Denari',  el: 'Terra', d: "Corpo, lavoro, denaro: ciò che si costruisce e si tocca." }
+            },
             tarotKeys: [
                 "L'Espiazione · il folle cammino","La Volontà","La Scienza occulta","L'Azione generatrice",
                 "La Realizzazione · il dominio","L'Ispirazione · la legge sacra","La Prova · la scelta d'amore","Il Trionfo",
                 "La Forza morale","La Prudenza · la saggezza","Il Destino · le vicende","L'Equilibrio · la giustizia",
                 "Il Sacrificio","La Trasformazione · la rigenerazione","La Temperanza · l'iniziativa","Il Fato · la passione",
                 "La Rovina · la caduta","La Speranza","Le Delusioni · gli inganni","La Felicità · la luce",
-                "Il Rinnovamento · il risveglio","La Ricompensa · il compimento"
+                "Il Rinnovamento · il risveglio","La Ricompensa · il compimento",
+                // Bastoni
+                "Il Seme del Fuoco","La Visione","L'Espansione","La Dimora","La Contesa",
+                "Il Trionfo pubblico","La Resistenza","L'Impulso rapido","La Sentinella ferita","Il Peso",
+                "Il Discepolo del Fuoco","Il Cavaliere del Fuoco","La Signora del Fuoco","Il Signore del Fuoco",
+                // Coppe
+                "Il Seme dell'Acqua","L'Alleanza","La Comunione","La Noia","Il Rimpianto",
+                "La Nostalgia","Il Miraggio","Il Distacco","Il Contento","La Beatitudine",
+                "Il Discepolo dell'Acqua","Il Cavaliere dell'Acqua","La Signora dell'Acqua","Il Signore dell'Acqua",
+                // Spade
+                "Il Seme dell'Aria","L'Indecisione","La Trafittura","La Tregua","La Discordia",
+                "Il Transito","L'Inganno","La Costrizione","Il Tormento","La Fine",
+                "Il Discepolo dell'Aria","Il Cavaliere dell'Aria","La Signora dell'Aria","Il Signore dell'Aria",
+                // Denari
+                "Il Seme della Terra","L'Equilibrio mobile","L'Opera","L'Avarizia","La Privazione",
+                "La Generosità","La Maturazione","La Disciplina","L'Indipendenza","Il Patrimonio",
+                "Il Discepolo della Terra","Il Cavaliere della Terra","La Signora della Terra","Il Signore della Terra"
             ],
             tarotPlain: [
                 "Nuovo inizio, spontaneità, un salto verso l'ignoto.",
@@ -2166,7 +2467,67 @@
                 "Illusioni e incertezze: non tutto è come appare.",
                 "Gioia, chiarezza, successo ed energia vitale.",
                 "Risveglio, bilancio e una nuova chiamata.",
-                "Compimento e realizzazione: un ciclo che si chiude bene."
+                "Compimento e realizzazione: un ciclo che si chiude bene.",
+                // Bastoni
+                "Un'idea nuova che chiede di partire: energia allo stato puro.",
+                "Hai un progetto in mano: decidi dove portarlo prima di muoverti.",
+                "I primi risultati arrivano: guarda oltre il confine di ciò che conosci.",
+                "Un traguardo stabile da festeggiare: casa, gruppo, appartenenza.",
+                "Frizioni e rivalità: il confronto serve, purché non diventi logorio.",
+                "Un successo riconosciuto dagli altri: goditelo senza montarti la testa.",
+                "Difendi ciò che hai ottenuto: sei in vantaggio, ma devi tenere la posizione.",
+                "Le cose accelerano: notizie, spostamenti, decisioni rapide.",
+                "Sei stanco ma quasi arrivato: non abbassare la guardia adesso.",
+                "Ti sei caricato troppo: scegli cosa portare davvero e cosa lasciare.",
+                "Curiosità e voglia di iniziare: una proposta o una notizia che accende.",
+                "Ti muovi d'impeto: il coraggio non manca, la fretta può costare.",
+                "Sicurezza di sé e magnetismo: accendi gli altri restando te stesso.",
+                "Guidi con visione ed esempio: l'autorità nasce dall'entusiasmo, non dall'imposizione.",
+                // Coppe
+                "Un sentimento nuovo si apre: lascialo entrare senza difese.",
+                "Un incontro alla pari: amore, amicizia o accordo che si riconosce.",
+                "Celebrazione e amicizia: la gioia raddoppia se la dividi.",
+                "Apatia e insoddisfazione: c'è un'offerta che non stai vedendo.",
+                "Un dispiacere reale: ma due coppe sono ancora in piedi dietro di te.",
+                "Ricordi, radici, persone del passato che tornano a farti bene.",
+                "Fantasie e opzioni confuse: scegline una reale e lascia cadere le altre.",
+                "Lasci qualcosa che non ti nutre più per cercare un senso più profondo.",
+                "Soddisfazione personale: ciò che desideravi si realizza.",
+                "Pienezza affettiva: famiglia, casa, legami che reggono.",
+                "Una notizia dolce o un'intuizione del cuore: accoglila senza sospetto.",
+                "Arriva una proposta sentita: bella, purché resti concreta.",
+                "Ascolto e intuizione: senti ciò che gli altri non dicono.",
+                "Governi le emozioni senza reprimerle: presenza calma e affidabile.",
+                // Spade
+                "Un'idea nitida taglia la confusione: di' le cose come stanno.",
+                "Rifiuti di guardare: prima o poi la benda va tolta.",
+                "Una verità fa male: il dolore è vero, ma pulisce.",
+                "Fermati e recupera: la pausa non è una resa.",
+                "Puoi avere ragione e perdere lo stesso: valuta il prezzo.",
+                "Ti allontani da acque agitate: un cambiamento che porta sollievo.",
+                "Furbizia o mezze verità: agisci alla luce del sole o pagherai il conto.",
+                "Ti senti bloccato: la gabbia è più nella testa che nei fatti.",
+                "Ansia e pensieri notturni: quasi sempre peggiori della realtà.",
+                "Qualcosa è finito davvero: da qui si può solo risalire.",
+                "Osserva e informati: una notizia chiede attenzione, non reazione.",
+                "Corri veloce verso l'obiettivo: rischi di travolgere chi ti sta accanto.",
+                "Onestà e distacco: sai dire di no e distinguere il vero dal comodo.",
+                "Decidi con logica ed etica: la ragione al servizio della giustizia.",
+                // Denari
+                "Un'occasione concreta: lavoro, denaro o salute che si muovono.",
+                "Stai gestendo due cose insieme: si può fare, ma resta flessibile.",
+                "Il lavoro ben fatto viene riconosciuto: collabora con chi sa.",
+                "Trattieni troppo: la sicurezza sta diventando rigidità.",
+                "Momento di difficoltà o esclusione: l'aiuto c'è, va chiesto.",
+                "Dare e ricevere trovano misura: chiedi o offri senza vergogna.",
+                "Hai seminato: ora servono pazienza e una verifica onesta dei risultati.",
+                "Impegno costante e apprendimento: la qualità nasce dalla ripetizione.",
+                "Benessere raggiunto da solo: goditelo, te lo sei costruito.",
+                "Stabilità che dura: famiglia, patrimonio, radici sicure.",
+                "Voglia di imparare: un'offerta di studio o di lavoro da coltivare.",
+                "Avanzi lentamente ma non ti fermi: l'affidabilità è la tua forza.",
+                "Praticità e generosità: sai far crescere le persone e le cose.",
+                "Autorità concreta: hai costruito e sai amministrare."
             ],
             zodiac: ["Capricorno","Acquario","Pesci","Ariete","Toro","Gemelli","Cancro","Leone","Vergine","Bilancia","Scorpione","Sagittario","Capricorno"],
             elements: { fire:"🔥 Fuoco", water:"🌊 Acqua", earth:"🌍 Terra", air:"💨 Aria", ether:"⚡ Etere" },
@@ -2197,16 +2558,21 @@
                 {t:"Chakra",d:"Centri energetici del corpo nella tradizione orientale; qui associato al tuo numero dell'anima."},
                 {t:"Sinergia",d:"Numero che sintetizza l'incontro tra due percorsi nell'analisi di compatibilità."},
                 {t:"Cicli personali",d:"Anno, Mese e Giorno personale: numeri che descrivono l'energia del periodo attuale e cambiano con il calendario."},
-                {t:"Zodiaco Cinese",d:"L'animale dell'anno lunare: cambia al Capodanno cinese (fra il 21 gennaio e il 21 febbraio), non il 1° gennaio."}
+                {t:"Zodiaco Cinese",d:"L'animale dell'anno lunare: cambia al Capodanno cinese (fra il 21 gennaio e il 21 febbraio), non il 1° gennaio."},
+                {t:"Arcani Minori",d:"Le 56 carte restanti, divise in quattro semi: raccontano la vita di ogni giorno più che il destino."},
+                {t:"Semi",d:"Bastoni (fuoco, azione), Coppe (acqua, emozioni), Spade (aria, pensiero), Denari (terra, materia)."},
+                {t:"Carte di Corte",d:"Fante, Cavaliere, Regina e Re: un atteggiamento da assumere, o una persona coinvolta."},
+                {t:"Stesa",d:"Lo schema con cui le carte vengono disposte: ogni posizione dà un significato alla carta che vi cade."},
+                {t:"Croce Celtica",d:"La stesa in dieci posizioni: situazione, ostacolo, radici, passato, aspirazione, futuro, sé, ambiente, speranze, esito."}
             ]
         },
 
         en: {
             code: 'en', locale: 'en-US', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
-                headerSub: 'Secure Uplink — Esoteric Engine v2.1',
+                headerSub: 'Secure Uplink — Esoteric Engine v2.2',
                 panelEyebrow: '⬡ Initializing Soul Protocol ⬡',
-                desc: "Decryption of the Vibrational Entity through Pythagorean numeric calculation, reading of the Major Arcana and cosmic mapping of consciousness.",
+                desc: "Decryption of the Vibrational Entity through Pythagorean numeric calculation, a reading of all 78 Arcana — Major and Minor — and cosmic mapping of consciousness.",
                 labelName: '◈ Subject Designation (Full Name)',
                 phName: '— name —',
                 labelDob: '◈ Point of Origin (Date of Birth)',
@@ -2244,9 +2610,23 @@
                 cyclesHelpSummary: 'How is it calculated?',
                 cyclesHelp: "Personal Year = birth day + birth month + current year, reduced to a single digit. Personal Month = Personal Year + current month. Personal Day = Personal Month + current day.",
                 secCompat: '◈ Compatibility Analysis', compatSynergy: 'Synergy',
-                secTarot: '◈ The Three Divinatory Sigils',
+                secTarot: '◈ The Divinatory Sigils',
                 tarotInstruction: 'Interact with the card backs in turn to reveal your Arcana',
                 tarotReveal: 'Reveal the card — {pos}',
+                spreadLegend: 'Choose the spread',
+                spreadChange: 'Switch spread: {name}',
+                deckLegacyNote: 'This reading came from a link made before the Minor Arcana: it keeps faith with the original 22-card deck.',
+                deckFullNote: 'Full deck — 78 arcana: 22 Major and 56 Minor.',
+                readingSuits: "In Wands, action brings {k0}; in Cups, feeling asks for {k1}; in Swords, the mind meets {k2}; in Pentacles, matter offers {k3}. Four domains of one life: notice which is asking for you first.",
+                readingCeltic: "At the heart of the matter stands {k0}, crossed by {k1}. Beneath it, as its foundation, works {k2}, while behind you recedes {k3}. Above shines {k4}, what you are aiming at, and ahead approaches {k5}. You yourself stand as {k6}, the setting around you answers with {k7}, and between hope and fear moves {k8}. The outcome everything converges on carries {k9}: not a sentence, but the present direction of things.",
+                readingYesNo: "{verdict} The answering card carries {k0}. One card does not decide for you: it describes the wind blowing on the question.",
+                yesLabel: 'YES', noLabel: 'NO', maybeLabel: 'IT DEPENDS',
+                yesNoYes: 'The answer leans towards yes.',
+                yesNoNo: 'The answer leans towards no.',
+                yesNoMaybe: 'The answer stays conditional: it depends on how you move.',
+                seqMajorTitle: 'Major Arcana · the Sacred Sequence',
+                seqMinorTitle: 'Minor Arcana · the Four Suits',
+                suitElementLabel: 'Element',
                 tUpright: '[ UPRIGHT ]', tReversed: '[ REVERSED ]',
                 secReading: '◈ The Reading',
                 readingNum: "Your Life Path <b>{dest}</b> — {archDest} — sets the direction of your life; your Expression <b>{expr}</b> — {archExpr} — is how you carry it into the world. {bridge} {soul}",
@@ -2256,9 +2636,9 @@
                 readingSoulDiff: "Deep down you long for {archSoul}, yet to others you appear as {archPers}: making these two faces speak to each other is your alchemy.",
                 readingTarot: "The Past carries {k0}; the Present sets a theme before you — {k1}; the Future promises {k2}. Three stages of one path: honor what was, act in the present, prepare what comes.",
                 readingRev: " (still in a form to be unblocked)",
-                readingTarotHint: "Flip the three cards to complete the reading.",
-                keyLabel: 'Key', secSequence: '◈ The Code of the Major Arcana',
-                sequenceIntro: "Read in order from I to XXI, the Arcana form a single initiatic sentence on the soul's journey. The first word is Will.",
+                readingTarotHint: "Turn every card of the spread to complete the reading.",
+                keyLabel: 'Key', secSequence: '◈ The Code of the Arcana',
+                sequenceIntro: "The twenty-two Major Arcana, read in order from I to XXI, form a single initiatic sentence on the soul's journey; the fifty-six Minor tell the days instead, one suit at a time.",
                 seqShow: '⬡ Reveal the Sacred Sequence ⬡', seqHide: '⬡ Conceal the Sequence ⬡',
                 initiatic: "Read in order, the Arcana form a single story: the journey of the soul. The Will of the Magician, lit by the Science of the High Priestess, becomes the Action of the Empress, fulfilled in the Realization of the Emperor and guided by the Inspiration of the Hierophant. Tested by the Lovers, the initiate wins the Triumph of the Chariot through the Equilibrium of Justice and the Prudence of the Hermit. The Wheel turns: only inner Strength and the Sacrifice of the Hanged Man lead to the Transformation of Death. With Temperance the Fate of the Devil is tamed; the Tower of illusions falls, until the Hope of the Star dispels the deceits of the Moon. Then rises the Sun of happiness, comes the Awakening of Judgement, and the soul receives the Reward of the World: the circle that closes. The Fool is the soul itself, walking through every arcanum.",
                 secGlossary: '◈ Esoteric Glossary',
@@ -2279,7 +2659,7 @@
                 'Initializing soul sequence...',
                 'Computing numerological frequency...',
                 'Decrypting vibrational codes...',
-                'Aligning the Major Arcana...',
+                'Aligning the deck — 78 arcana...',
                 'Mapping dominant chakra...',
                 'Extracting divinatory sigils...',
                 'Esoteric protocol complete.'
@@ -2350,16 +2730,107 @@
                 {n:"The Moon",e:"Illusion · Subconscious",kw:"The shadow that speaks"},
                 {n:"The Sun",e:"Brilliance · Life energy",kw:"The pure light"},
                 {n:"Judgement",e:"Awakening · Final call",kw:"The awakening"},
-                {n:"The World",e:"Completion · Wholeness",kw:"The circle closes"}
+                {n:"The World",e:"Completion · Wholeness",kw:"The circle closes"},
+                // ─── WANDS ───
+                {n:"Ace of Wands",e:"Spark · Creative impulse",kw:"The fire is lit"},
+                {n:"Two of Wands",e:"Plan · The long view",kw:"The world in hand"},
+                {n:"Three of Wands",e:"Expansion · Active waiting",kw:"The ships on the horizon"},
+                {n:"Four of Wands",e:"Celebration · Glad foundations",kw:"The flowering threshold"},
+                {n:"Five of Wands",e:"Competition · Fertile friction",kw:"The scuffle"},
+                {n:"Six of Wands",e:"Victory · Recognition",kw:"The victor's return"},
+                {n:"Seven of Wands",e:"Defense · Ground already won",kw:"The high ground"},
+                {n:"Eight of Wands",e:"Speed · Messages in flight",kw:"The arrows in the air"},
+                {n:"Nine of Wands",e:"Vigilance · The last stand",kw:"The wounded guard"},
+                {n:"Ten of Wands",e:"Burden · Weight taken on",kw:"The load too heavy"},
+                {n:"Page of Wands",e:"Enthusiasm · Burning news",kw:"The messenger of fire"},
+                {n:"Knight of Wands",e:"Drive · Headlong action",kw:"The charge"},
+                {n:"Queen of Wands",e:"Charisma · Steady warmth",kw:"The serene flame"},
+                {n:"King of Wands",e:"Leadership · Vision that kindles",kw:"The fire governed"},
+                // ─── CUPS ───
+                {n:"Ace of Cups",e:"Opening · Wellspring of the heart",kw:"The overflowing cup"},
+                {n:"Two of Cups",e:"Union · A pact between equals",kw:"The shared gaze"},
+                {n:"Three of Cups",e:"Merriment · Joy in company",kw:"The toast"},
+                {n:"Four of Cups",e:"Satiety · The offer unseen",kw:"The gaze turned away"},
+                {n:"Five of Cups",e:"Loss · Grief and regret",kw:"The spilled cups"},
+                {n:"Six of Cups",e:"Memory · An old sweetness",kw:"The garden of childhood"},
+                {n:"Seven of Cups",e:"Illusion · Too many choices",kw:"The cups of mist"},
+                {n:"Eight of Cups",e:"Departure · A knowing farewell",kw:"The back turned"},
+                {n:"Nine of Cups",e:"Fulfillment · The wish granted",kw:"The cup of wishes"},
+                {n:"Ten of Cups",e:"Harmony · Happiness shared",kw:"The rainbow over the house"},
+                {n:"Page of Cups",e:"Sensitivity · A message from the heart",kw:"The fish in the cup"},
+                {n:"Knight of Cups",e:"Courtship · The romantic ideal",kw:"The gentle offering"},
+                {n:"Queen of Cups",e:"Empathy · Depth that welcomes",kw:"The mirror of water"},
+                {n:"King of Cups",e:"Maturity · Feeling well governed",kw:"The calm sea"},
+                // ─── SWORDS ───
+                {n:"Ace of Swords",e:"Clarity · Truth that cuts",kw:"The blade of the mind"},
+                {n:"Two of Swords",e:"Stalemate · The choice deferred",kw:"The blindfolded eyes"},
+                {n:"Three of Swords",e:"Wound · Clear-eyed pain",kw:"The pierced heart"},
+                {n:"Four of Swords",e:"Rest · A necessary truce",kw:"The knight asleep"},
+                {n:"Five of Swords",e:"Bitter victory · Barren conflict",kw:"The empty field"},
+                {n:"Six of Swords",e:"Passage · Crossing toward calm",kw:"The boat pulling away"},
+                {n:"Seven of Swords",e:"Cunning · A solitary strategy",kw:"The silent escape"},
+                {n:"Eight of Swords",e:"Limit · A prison of the mind",kw:"The loosened bonds"},
+                {n:"Nine of Swords",e:"Anguish · Night of the mind",kw:"The sleepless hours"},
+                {n:"Ten of Swords",e:"Ending · Final surrender",kw:"The dawn after the end"},
+                {n:"Page of Swords",e:"Watchfulness · Sharp curiosity",kw:"The sentinel"},
+                {n:"Knight of Swords",e:"Impetus · Truth let fly",kw:"The charge of the wind"},
+                {n:"Queen of Swords",e:"Lucidity · A clean boundary",kw:"The limpid judgment"},
+                {n:"King of Swords",e:"Mental authority · Law and method",kw:"The word that decides"},
+                // ─── PENTACLES ───
+                {n:"Ace of Pentacles",e:"Opportunity · A solid seed",kw:"The coin offered"},
+                {n:"Two of Pentacles",e:"Dexterity · Balance in motion",kw:"The dance of weights"},
+                {n:"Three of Pentacles",e:"Mastery · Work made together",kw:"The building site"},
+                {n:"Four of Pentacles",e:"Keeping · A tight grip",kw:"The closed hands"},
+                {n:"Five of Pentacles",e:"Lack · Cold outside the door",kw:"The lighted window"},
+                {n:"Six of Pentacles",e:"Giving · A fair exchange",kw:"The scales of giving"},
+                {n:"Seven of Pentacles",e:"Patience · The harvest awaited",kw:"The wait for the fruit"},
+                {n:"Eight of Pentacles",e:"Application · The craft repeated",kw:"The stroke of the chisel"},
+                {n:"Nine of Pentacles",e:"Autonomy · Ease earned",kw:"The walled garden"},
+                {n:"Ten of Pentacles",e:"Legacy · Lasting wealth",kw:"The house of generations"},
+                {n:"Page of Pentacles",e:"Study · A concrete promise",kw:"The apprentice"},
+                {n:"Knight of Pentacles",e:"Constancy · Slow, sure steps",kw:"The pace of the plow"},
+                {n:"Queen of Pentacles",e:"Groundedness · Care that nourishes",kw:"The hand that feeds"},
+                {n:"King of Pentacles",e:"Solidity · Success built",kw:"The throne of stone"}
             ],
-            tarotPositions: ["Past · Origin","Present · Challenge","Future · Echo"],
+            spreads: {
+                ppf: { name: 'The Three Sigils', hint: 'Past, present and future: the classic three-step reading.',
+                    positions: ["Past · Origin","Present · Challenge","Future · Echo"] },
+                suits: { name: 'The Four Suits', hint: 'One card per domain: action, feeling, mind, matter.',
+                    positions: ["Action · Wands","Feeling · Cups","Mind · Swords","Matter · Pentacles"] },
+                celtic: { name: 'Celtic Cross', hint: 'Ten cards: the deepest spread, for a question that deserves time.',
+                    positions: ["The Heart · the situation","The Crossing · what cuts across it","The Root · the foundation","The Past · what is receding","The Crown · what you aim at","The Future · what is approaching","Yourself · how you stand","The Setting · other people","Hopes and fears","The Outcome · where it leads"] },
+                yesno: { name: 'Yes or No', hint: 'A single card for a direct question.',
+                    positions: ["The Verdict"] }
+            },
+            suits: {
+                wands:     { n: 'Wands',     el: 'Fire',  d: "Action, will, undertakings: what catches light and sets things moving." },
+                cups:      { n: 'Cups',      el: 'Water', d: "Emotion, bonds, imagination: what is felt." },
+                swords:    { n: 'Swords',    el: 'Air',   d: "Thought, speech, conflict: what is understood and said." },
+                pentacles: { n: 'Pentacles', el: 'Earth', d: "Body, work, money: what is built and can be touched." }
+            },
             tarotKeys: [
                 "The Atonement · the wanderer","The Will of Man","Occult Science","Generative Action",
                 "Realization · dominion","Inspiration · sacred law","The Trial · the choice of love","Triumph",
                 "Moral Strength","Prudence · wisdom","Destiny · vicissitude","Equilibrium · justice",
                 "Sacrifice","Transformation · regeneration","Temperance · initiative","Fate · passion",
                 "Ruin · the fall","Hope","Delusion · hidden foes","Happiness · light",
-                "Renewal · awakening","Reward · fulfillment"
+                "Renewal · awakening","Reward · fulfillment",
+                // Wands
+                "The Seed of Fire","The Vision","The Expansion","The Dwelling","The Strife",
+                "The public Triumph","The Resistance","The swift Impulse","The wounded Sentinel","The Burden",
+                "The Disciple of Fire","The Knight of Fire","The Lady of Fire","The Lord of Fire",
+                // Cups
+                "The Seed of Water","The Alliance","The Communion","The Tedium","The Regret",
+                "The Nostalgia","The Mirage","The Detachment","The Contentment","The Bliss",
+                "The Disciple of Water","The Knight of Water","The Lady of Water","The Lord of Water",
+                // Swords
+                "The Seed of Air","The Indecision","The Piercing","The Truce","The Discord",
+                "The Transit","The Deceit","The Constraint","The Torment","The End",
+                "The Disciple of Air","The Knight of Air","The Lady of Air","The Lord of Air",
+                // Pentacles
+                "The Seed of Earth","The moving Balance","The Work","The Avarice","The Privation",
+                "The Generosity","The Ripening","The Discipline","The Independence","The Patrimony",
+                "The Disciple of Earth","The Knight of Earth","The Lady of Earth","The Lord of Earth"
             ],
             tarotPlain: [
                 "A fresh start, spontaneity, a leap into the unknown.",
@@ -2383,7 +2854,67 @@
                 "Illusions and uncertainty: not everything is as it seems.",
                 "Joy, clarity, success and vital energy.",
                 "Awakening, reckoning and a new calling.",
-                "Completion and fulfillment: a cycle closing well."
+                "Completion and fulfillment: a cycle closing well.",
+                // Wands
+                "A new idea asking to begin: energy in its purest form.",
+                "You have a plan in hand: decide where it's going before you move.",
+                "The first results are arriving: look past the edge of what you know.",
+                "A solid milestone worth celebrating: home, group, belonging.",
+                "Friction and rivalry: the clash is useful, as long as it doesn't wear you down.",
+                "A success others can see: enjoy it without letting it go to your head.",
+                "Defend what you've won: you're ahead, but you have to hold the position.",
+                "Things speed up: news, travel, decisions made fast.",
+                "You're tired but nearly there: don't drop your guard now.",
+                "You've taken on too much: choose what to carry and what to set down.",
+                "Curiosity and the itch to start: a proposal or a piece of news that lights you up.",
+                "You move on impulse: the courage is there, the hurry may cost you.",
+                "Confidence and magnetism: you fire others up simply by being yourself.",
+                "You lead by vision and example: authority here comes from enthusiasm, not pressure.",
+                // Cups
+                "A new feeling opens up: let it in without your defenses raised.",
+                "A meeting of equals: love, friendship, or an understanding that knows itself.",
+                "Celebration and friendship: joy doubles when you share it.",
+                "Flatness and discontent: there's an offer here you aren't seeing.",
+                "A real sorrow: but two cups are still standing behind you.",
+                "Memories, roots, people from the past who come back to do you good.",
+                "Daydreams and blurred options: pick the one that's real and let the rest fall.",
+                "You leave what no longer feeds you to go looking for deeper meaning.",
+                "Personal satisfaction: what you wished for is coming true.",
+                "Emotional fullness: family, home, bonds that hold.",
+                "A sweet piece of news or a hunch from the heart: take it in without suspicion.",
+                "A heartfelt offer arrives: lovely, as long as it stays grounded.",
+                "Listening and intuition: you feel what other people aren't saying.",
+                "You govern your emotions without smothering them: calm, reliable presence.",
+                // Swords
+                "A clear idea cuts through the confusion: say things as they are.",
+                "You're refusing to look: sooner or later the blindfold has to come off.",
+                "A truth hurts: the pain is real, but it cleans the wound.",
+                "Stop and recover: a pause is not a surrender.",
+                "You can be right and lose anyway: weigh the price.",
+                "You're moving away from rough water: a change that brings relief.",
+                "Cleverness or half-truths: act in the open or you'll pay the bill later.",
+                "You feel stuck: the cage is more in your head than in the facts.",
+                "Anxiety and late-night thoughts: almost always worse than the reality.",
+                "Something is genuinely over: from here the only way is up.",
+                "Watch and gather facts: this news asks for attention, not reaction.",
+                "You race toward the goal: you risk running over whoever is beside you.",
+                "Honesty and distance: you can say no, and tell the true from the convenient.",
+                "You decide with logic and ethics: reason in the service of justice.",
+                // Pentacles
+                "A concrete opening: work, money, or health starting to move.",
+                "You're handling two things at once: it can be done, but stay flexible.",
+                "Work done well gets recognized: team up with people who know their craft.",
+                "You're holding on too tightly: security is turning into rigidity.",
+                "A hard stretch, or being left out: the help exists, but you have to ask.",
+                "Giving and receiving find their measure: ask or offer without shame.",
+                "You've sown: now it takes patience and an honest look at the results.",
+                "Steady effort and learning: quality comes out of repetition.",
+                "Comfort you reached on your own: enjoy it, you built it.",
+                "Stability that lasts: family, assets, roots you can trust.",
+                "A hunger to learn: an offer of study or work worth cultivating.",
+                "You advance slowly but you don't stop: reliability is your strength.",
+                "Practical and generous: you know how to make people and things grow.",
+                "Real authority: you've built something and you know how to run it."
             ],
             zodiac: ["Capricorn","Aquarius","Pisces","Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn"],
             elements: { fire:"🔥 Fire", water:"🌊 Water", earth:"🌍 Earth", air:"💨 Air", ether:"⚡ Ether" },
@@ -2414,16 +2945,21 @@
                 {t:"Chakra",d:"Energy centers of the body in Eastern tradition; here tied to your soul number."},
                 {t:"Synergy",d:"A number that summarizes how two paths meet in the compatibility analysis."},
                 {t:"Personal cycles",d:"Personal Year, Month and Day: numbers that describe the energy of the current period and change with the calendar."},
-                {t:"Chinese Zodiac",d:"The animal of the lunar year: it changes at Chinese New Year (between 21 January and 21 February), not on 1 January."}
+                {t:"Chinese Zodiac",d:"The animal of the lunar year: it changes at Chinese New Year (between 21 January and 21 February), not on 1 January."},
+                {t:"Minor Arcana",d:"The remaining 56 cards, in four suits: they speak of daily life rather than destiny."},
+                {t:"Suits",d:"Wands (fire, action), Cups (water, emotion), Swords (air, thought), Pentacles (earth, matter)."},
+                {t:"Court Cards",d:"Page, Knight, Queen and King: a stance to take, or a person involved."},
+                {t:"Spread",d:"The pattern the cards are laid in: each position gives a meaning to the card that falls there."},
+                {t:"Celtic Cross",d:"The ten-position spread: situation, obstacle, root, past, aspiration, future, self, setting, hopes, outcome."}
             ]
         },
 
         es: {
             code: 'es', locale: 'es-ES', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
-                headerSub: 'Secure Uplink — Esoteric Engine v2.1',
+                headerSub: 'Secure Uplink — Esoteric Engine v2.2',
                 panelEyebrow: '⬡ Inicialización del Protocolo Anímico ⬡',
-                desc: "Descifrado de la Entidad Vibracional mediante cálculo numérico pitagórico, lectura de los Arcanos Mayores y cartografía cósmica de la consciencia.",
+                desc: "Descifrado de la Entidad Vibracional mediante cálculo numérico pitagórico, lectura de los 78 Arcanos — Mayores y Menores — y cartografía cósmica de la consciencia.",
                 labelName: '◈ Designación del Sujeto (Nombre Completo)',
                 phName: '— nombre —',
                 labelDob: '◈ Punto de Origen (Fecha de Nacimiento)',
@@ -2461,9 +2997,23 @@
                 cyclesHelpSummary: '¿Cómo se calcula?',
                 cyclesHelp: "Año Personal = día + mes de nacimiento + año actual, reducido a una sola cifra. Mes Personal = Año personal + mes actual. Día Personal = Mes personal + día actual.",
                 secCompat: '◈ Análisis de Compatibilidad', compatSynergy: 'Sinergia',
-                secTarot: '◈ Los Tres Sellos Adivinatorios',
+                secTarot: '◈ Los Sellos Adivinatorios',
                 tarotInstruction: 'Interactúa con los dorsos por turno para revelar tus Arcanos',
                 tarotReveal: 'Revelar la carta — {pos}',
+                spreadLegend: 'Elige la tirada',
+                spreadChange: 'Cambiar tirada: {name}',
+                deckLegacyNote: 'Lectura abierta desde un enlace anterior a los Arcanos Menores: mantiene la baraja original de 22 cartas.',
+                deckFullNote: 'Baraja completa — 78 arcanos: 22 Mayores y 56 Menores.',
+                readingSuits: "En los Bastos la acción trae {k0}; en las Copas el sentimiento pide {k1}; en las Espadas la mente encuentra {k2}; en los Oros la materia ofrece {k3}. Cuatro ámbitos de una sola vida: mira cuál te reclama primero.",
+                readingCeltic: "En el centro de la cuestión está {k0}, atravesada por {k1}. Debajo, como fundamento, actúa {k2}, mientras a tus espaldas se aleja {k3}. Arriba brilla {k4}, aquello a lo que aspiras, y delante se acerca {k5}. Tú mismo te presentas como {k6}, el entorno responde con {k7}, y entre esperanzas y temores se mueve {k8}. El desenlace hacia el que todo converge trae {k9}: no una sentencia, sino la dirección actual de las cosas.",
+                readingYesNo: "{verdict} La carta que responde trae {k0}. Una sola carta no decide por ti: describe el viento que sopla sobre la pregunta.",
+                yesLabel: 'SÍ', noLabel: 'NO', maybeLabel: 'DEPENDE',
+                yesNoYes: 'La respuesta se inclina hacia el sí.',
+                yesNoNo: 'La respuesta se inclina hacia el no.',
+                yesNoMaybe: 'La respuesta sigue condicionada: depende de cómo te muevas.',
+                seqMajorTitle: 'Arcanos Mayores · la Secuencia Sagrada',
+                seqMinorTitle: 'Arcanos Menores · los Cuatro Palos',
+                suitElementLabel: 'Elemento',
                 tUpright: '[ DERECHA ]', tReversed: '[ INVERTIDA ]',
                 secReading: '◈ La Lectura',
                 readingNum: "Tu Sendero de Vida <b>{dest}</b> — {archDest} — marca la dirección de tu existencia; la Expresión <b>{expr}</b> — {archExpr} — es el modo en que la llevas al mundo. {bridge} {soul}",
@@ -2473,9 +3023,9 @@
                 readingSoulDiff: "En el fondo anhelas {archSoul}, pero ante los demás apareces como {archPers}: hacer dialogar esos dos rostros es tu alquimia.",
                 readingTarot: "El Pasado trae {k0}; el Presente te pone ante un tema — {k1}; el Futuro promete {k2}. Tres etapas de un solo camino: honra lo que fue, actúa en el presente, prepara lo que viene.",
                 readingRev: " (aún en una forma por desbloquear)",
-                readingTarotHint: "Gira las tres cartas para completar la lectura.",
-                keyLabel: 'Clave', secSequence: '◈ El Código de los Arcanos Mayores',
-                sequenceIntro: "Leídos en orden del I al XXI, los Arcanos componen una única frase iniciática sobre el camino del alma. La primera palabra es la Voluntad.",
+                readingTarotHint: "Gira todas las cartas de la tirada para completar la lectura.",
+                keyLabel: 'Clave', secSequence: '◈ El Código de los Arcanos',
+                sequenceIntro: "Los veintidós Mayores, leídos en orden del I al XXI, componen una única frase iniciática sobre el camino del alma; los cincuenta y seis Menores, en cambio, cuentan los días, un palo cada vez.",
                 seqShow: '⬡ Revelar la Secuencia Sagrada ⬡', seqHide: '⬡ Ocultar la Secuencia ⬡',
                 initiatic: "Leídos en orden, los Arcanos componen un solo relato: el camino del alma. La Voluntad del Mago, iluminada por la Ciencia de la Sacerdotisa, engendra la Acción de la Emperatriz, que se cumple en la Realización del Emperador, guiada por la Inspiración del Hierofante. Puesto a Prueba por los Enamorados, el iniciado obtiene el Triunfo del Carro gracias al Equilibrio de la Justicia y a la Prudencia del Ermitaño. La Rueda gira: solo la Fuerza interior y el Sacrificio del Colgado conducen a la Transformación de la Muerte. Con la Templanza se doma la Fatalidad del Diablo; se derrumba la Torre de las ilusiones, hasta que la Esperanza de la Estrella disipa los engaños de la Luna. Surge entonces el Sol de la felicidad, llega el Despertar del Juicio y el alma recibe la Recompensa del Mundo: el círculo que se cierra. El Loco es el alma misma que atraviesa cada arcano.",
                 secGlossary: '◈ Glosario Esotérico',
@@ -2496,7 +3046,7 @@
                 'Inicializando secuencia anímica...',
                 'Calculando frecuencia numerológica...',
                 'Descifrando códigos vibracionales...',
-                'Alineando los Arcanos Mayores...',
+                'Alineando la baraja — 78 arcanos...',
                 'Cartografiando el chakra dominante...',
                 'Extrayendo sellos adivinatorios...',
                 'Protocolo esotérico completado.'
@@ -2567,16 +3117,107 @@
                 {n:"La Luna",e:"Ilusión · Subconsciente",kw:"La sombra que habla"},
                 {n:"El Sol",e:"Esplendor · Energía vital",kw:"La luz pura"},
                 {n:"El Juicio",e:"Despertar · Llamada final",kw:"El despertar"},
-                {n:"El Mundo",e:"Culminación · Totalidad",kw:"El círculo se cierra"}
+                {n:"El Mundo",e:"Culminación · Totalidad",kw:"El círculo se cierra"},
+                // ─── BASTOS ───
+                {n:"As de Bastos",e:"Chispa · Impulso creador",kw:"El fuego se enciende"},
+                {n:"Dos de Bastos",e:"Proyecto · Mirada larga",kw:"El mundo en la mano"},
+                {n:"Tres de Bastos",e:"Expansión · Espera activa",kw:"Las naves en el horizonte"},
+                {n:"Cuatro de Bastos",e:"Celebración · Cimientos alegres",kw:"El umbral florido"},
+                {n:"Cinco de Bastos",e:"Competencia · Roce fértil",kw:"La refriega"},
+                {n:"Seis de Bastos",e:"Victoria · Reconocimiento",kw:"El regreso del vencedor"},
+                {n:"Siete de Bastos",e:"Defensa · Posición conquistada",kw:"El terreno alto"},
+                {n:"Ocho de Bastos",e:"Velocidad · Mensajes en vuelo",kw:"Las flechas en el aire"},
+                {n:"Nueve de Bastos",e:"Vigilancia · Última resistencia",kw:"El guardián herido"},
+                {n:"Diez de Bastos",e:"Fardo · Peso asumido",kw:"La carga excesiva"},
+                {n:"Sota de Bastos",e:"Entusiasmo · Noticia ardiente",kw:"El mensajero de fuego"},
+                {n:"Caballero de Bastos",e:"Arranque · Acción impetuosa",kw:"La carga"},
+                {n:"Reina de Bastos",e:"Carisma · Calor seguro",kw:"La llama serena"},
+                {n:"Rey de Bastos",e:"Guía · Visión que enciende",kw:"El fuego gobernado"},
+                // ─── COPAS ───
+                {n:"As de Copas",e:"Apertura · Manantial del corazón",kw:"La copa que rebosa"},
+                {n:"Dos de Copas",e:"Unión · Pacto entre iguales",kw:"La mirada compartida"},
+                {n:"Tres de Copas",e:"Fiesta · Alegría compartida",kw:"El brindis"},
+                {n:"Cuatro de Copas",e:"Hartazgo · Ocasión ignorada",kw:"La mirada en otra parte"},
+                {n:"Cinco de Copas",e:"Pérdida · Duelo y pesar",kw:"Las copas volcadas"},
+                {n:"Seis de Copas",e:"Memoria · Dulzura antigua",kw:"El jardín de la infancia"},
+                {n:"Siete de Copas",e:"Ilusión · Demasiadas opciones",kw:"Las copas de niebla"},
+                {n:"Ocho de Copas",e:"Partida · Abandono consciente",kw:"La espalda vuelta"},
+                {n:"Nueve de Copas",e:"Satisfacción · Deseo cumplido",kw:"La copa del deseo"},
+                {n:"Diez de Copas",e:"Armonía · Felicidad compartida",kw:"El arcoíris sobre la casa"},
+                {n:"Sota de Copas",e:"Sensibilidad · Mensaje del corazón",kw:"El pez en la copa"},
+                {n:"Caballero de Copas",e:"Cortejo · Ideal romántico",kw:"La ofrenda gentil"},
+                {n:"Reina de Copas",e:"Empatía · Hondura que acoge",kw:"El espejo de agua"},
+                {n:"Rey de Copas",e:"Madurez · Emoción gobernada",kw:"El mar en calma"},
+                // ─── ESPADAS ───
+                {n:"As de Espadas",e:"Claridad · Verdad que corta",kw:"El filo de la mente"},
+                {n:"Dos de Espadas",e:"Punto muerto · Elección aplazada",kw:"Los ojos vendados"},
+                {n:"Tres de Espadas",e:"Herida · Dolor lúcido",kw:"El corazón atravesado"},
+                {n:"Cuatro de Espadas",e:"Reposo · Tregua necesaria",kw:"El sueño del caballero"},
+                {n:"Cinco de Espadas",e:"Victoria amarga · Conflicto estéril",kw:"El campo vacío"},
+                {n:"Seis de Espadas",e:"Tránsito · Travesía hacia la calma",kw:"La barca que zarpa"},
+                {n:"Siete de Espadas",e:"Astucia · Estrategia solitaria",kw:"La huida silenciosa"},
+                {n:"Ocho de Espadas",e:"Límite · Prisión mental",kw:"Las ataduras flojas"},
+                {n:"Nueve de Espadas",e:"Angustia · Noche de la mente",kw:"El insomnio"},
+                {n:"Diez de Espadas",e:"Final · Rendición definitiva",kw:"El alba tras el final"},
+                {n:"Sota de Espadas",e:"Vigilancia · Curiosidad aguda",kw:"El centinela"},
+                {n:"Caballero de Espadas",e:"Ímpetu · Verdad lanzada",kw:"La carga del viento"},
+                {n:"Reina de Espadas",e:"Lucidez · Límite nítido",kw:"El juicio limpio"},
+                {n:"Rey de Espadas",e:"Autoridad mental · Ley y método",kw:"La palabra que decide"},
+                // ─── OROS ───
+                {n:"As de Oros",e:"Oportunidad · Semilla concreta",kw:"La moneda ofrecida"},
+                {n:"Dos de Oros",e:"Destreza · Equilibrio móvil",kw:"La danza de los pesos"},
+                {n:"Tres de Oros",e:"Maestría · Obra colectiva",kw:"La obra en construcción"},
+                {n:"Cuatro de Oros",e:"Conservación · Agarre firme",kw:"Las manos cerradas"},
+                {n:"Cinco de Oros",e:"Carencia · Frío fuera de la puerta",kw:"La ventana iluminada"},
+                {n:"Seis de Oros",e:"Don · Intercambio justo",kw:"La balanza del dar"},
+                {n:"Siete de Oros",e:"Paciencia · Cosecha esperada",kw:"La espera del fruto"},
+                {n:"Ocho de Oros",e:"Aplicación · Oficio repetido",kw:"El golpe de cincel"},
+                {n:"Nueve de Oros",e:"Autonomía · Holgura conquistada",kw:"El jardín cercado"},
+                {n:"Diez de Oros",e:"Herencia · Riqueza duradera",kw:"La casa de las generaciones"},
+                {n:"Sota de Oros",e:"Estudio · Promesa concreta",kw:"El aprendiz"},
+                {n:"Caballero de Oros",e:"Constancia · Paso lento y seguro",kw:"El paso del arado"},
+                {n:"Reina de Oros",e:"Concreción · Cuidado que nutre",kw:"La mano que alimenta"},
+                {n:"Rey de Oros",e:"Solidez · Éxito construido",kw:"El trono de piedra"}
             ],
-            tarotPositions: ["Pasado · Origen","Presente · Desafío","Futuro · Eco"],
+            spreads: {
+                ppf: { name: 'Los Tres Sellos', hint: 'Pasado, presente y futuro: la lectura clásica en tres tiempos.',
+                    positions: ["Pasado · Origen","Presente · Desafío","Futuro · Eco"] },
+                suits: { name: 'Los Cuatro Palos', hint: 'Una carta por ámbito: acción, emociones, mente, materia.',
+                    positions: ["Acción · Bastos","Emociones · Copas","Mente · Espadas","Materia · Oros"] },
+                celtic: { name: 'Cruz Celta', hint: 'Diez cartas: la tirada más profunda, para una pregunta que merece tiempo.',
+                    positions: ["El Corazón · la situación","El Obstáculo · lo que se cruza","La Raíz · el fundamento","El Pasado · lo que se aleja","La Corona · aquello a lo que aspiras","El Futuro · lo que se acerca","Tú mismo · cómo te sitúas","El Entorno · los demás","Esperanzas y temores","El Desenlace · adónde conduce"] },
+                yesno: { name: 'Sí o No', hint: 'Una sola carta para una pregunta directa.',
+                    positions: ["El Veredicto"] }
+            },
+            suits: {
+                wands:     { n: 'Bastos',  el: 'Fuego', d: "Acción, voluntad, empresas: lo que enciende y pone en marcha." },
+                cups:      { n: 'Copas',   el: 'Agua',  d: "Emociones, vínculos, imaginación: lo que se siente." },
+                swords:    { n: 'Espadas', el: 'Aire',  d: "Pensamiento, palabra, conflicto: lo que se comprende y se dice." },
+                pentacles: { n: 'Oros',    el: 'Tierra',d: "Cuerpo, trabajo, dinero: lo que se construye y se toca." }
+            },
             tarotKeys: [
                 "La Expiación · el caminante loco","La Voluntad","La Ciencia oculta","La Acción generadora",
                 "La Realización · el dominio","La Inspiración · la ley sagrada","La Prueba · la elección del amor","El Triunfo",
                 "La Fuerza moral","La Prudencia · la sabiduría","El Destino · las vicisitudes","El Equilibrio · la justicia",
                 "El Sacrificio","La Transformación · la regeneración","La Templanza · la iniciativa","La Fatalidad · la pasión",
                 "La Ruina · la caída","La Esperanza","Las Decepciones · los engaños","La Felicidad · la luz",
-                "La Renovación · el despertar","La Recompensa · el cumplimiento"
+                "La Renovación · el despertar","La Recompensa · el cumplimiento",
+                // Bastos
+                "La Semilla del Fuego","La Visión","La Expansión","La Morada","La Contienda",
+                "El Triunfo público","La Resistencia","El Impulso rápido","El Centinela herido","El Peso",
+                "El Discípulo del Fuego","El Caballero del Fuego","La Señora del Fuego","El Señor del Fuego",
+                // Copas
+                "La Semilla del Agua","La Alianza","La Comunión","El Hastío","El Pesar",
+                "La Nostalgia","El Espejismo","El Desapego","La Satisfacción","La Bienaventuranza",
+                "El Discípulo del Agua","El Caballero del Agua","La Señora del Agua","El Señor del Agua",
+                // Espadas
+                "La Semilla del Aire","La Indecisión","La Estocada","La Tregua","La Discordia",
+                "El Tránsito","El Engaño","La Constricción","El Tormento","El Final",
+                "El Discípulo del Aire","El Caballero del Aire","La Señora del Aire","El Señor del Aire",
+                // Oros
+                "La Semilla de la Tierra","El Equilibrio móvil","La Obra","La Avaricia","La Privación",
+                "La Generosidad","La Maduración","La Disciplina","La Independencia","El Patrimonio",
+                "El Discípulo de la Tierra","El Caballero de la Tierra","La Señora de la Tierra","El Señor de la Tierra"
             ],
             tarotPlain: [
                 "Un nuevo comienzo, espontaneidad, un salto hacia lo desconocido.",
@@ -2600,7 +3241,67 @@
                 "Ilusiones e incertidumbre: no todo es lo que parece.",
                 "Alegría, claridad, éxito y energía vital.",
                 "Despertar, balance y una nueva llamada.",
-                "Culminación y realización: un ciclo que se cierra bien."
+                "Culminación y realización: un ciclo que se cierra bien.",
+                // Bastos
+                "Una idea nueva que pide arrancar: energía en estado puro.",
+                "Tienes un proyecto en la mano: decide adónde llevarlo antes de moverte.",
+                "Llegan los primeros resultados: mira más allá de lo que ya conoces.",
+                "Una meta estable que celebrar: casa, grupo, pertenencia.",
+                "Roces y rivalidades: el enfrentamiento sirve, mientras no se vuelva desgaste.",
+                "Un éxito que los demás reconocen: disfrútalo sin que se te suba a la cabeza.",
+                "Defiende lo que has conseguido: llevas ventaja, pero tienes que sostener la posición.",
+                "Todo se acelera: noticias, viajes, decisiones rápidas.",
+                "Estás cansado pero casi has llegado: no bajes la guardia ahora.",
+                "Te has cargado de más: elige qué llevar de verdad y qué soltar.",
+                "Curiosidad y ganas de empezar: una propuesta o una noticia que enciende.",
+                "Te mueves por impulso: valor no te falta, pero la prisa puede costarte.",
+                "Seguridad en ti y magnetismo: enciendes a los demás sin dejar de ser tú.",
+                "Guías con visión y ejemplo: la autoridad nace del entusiasmo, no de la imposición.",
+                // Copas
+                "Se abre un sentimiento nuevo: déjalo entrar sin defensas.",
+                "Un encuentro de igual a igual: amor, amistad o acuerdo que se reconoce.",
+                "Celebración y amistad: la alegría se duplica si la repartes.",
+                "Apatía y desgana: hay algo que te están ofreciendo y no estás viendo.",
+                "Un disgusto real: pero detrás de ti quedan dos copas en pie.",
+                "Recuerdos, raíces, personas del pasado que vuelven para hacerte bien.",
+                "Fantasías y opciones confusas: elige una real y deja caer las demás.",
+                "Dejas algo que ya no te alimenta para buscar un sentido más hondo.",
+                "Satisfacción personal: lo que deseabas se cumple.",
+                "Plenitud afectiva: familia, casa, vínculos que sostienen.",
+                "Una noticia dulce o una intuición del corazón: acógela sin recelo.",
+                "Llega una propuesta sentida: bonita, siempre que se mantenga concreta.",
+                "Escucha e intuición: percibes lo que los demás no dicen.",
+                "Gobiernas las emociones sin reprimirlas: presencia serena y de fiar.",
+                // Espadas
+                "Una idea nítida corta la confusión: di las cosas como son.",
+                "Te niegas a mirar: tarde o temprano hay que quitarse la venda.",
+                "Una verdad duele: el dolor es real, pero limpia.",
+                "Párate y recupérate: la pausa no es una rendición.",
+                "Puedes tener razón y perder igualmente: calcula el precio.",
+                "Te alejas de aguas agitadas: un cambio que trae alivio.",
+                "Astucia o medias verdades: actúa a la luz del día o pagarás la cuenta.",
+                "Te sientes bloqueado: la jaula está más en tu cabeza que en los hechos.",
+                "Ansiedad y pensamientos de madrugada: casi siempre peores que la realidad.",
+                "Algo ha terminado de verdad: desde aquí solo se puede subir.",
+                "Observa e infórmate: una noticia pide atención, no reacción.",
+                "Corres veloz hacia el objetivo: puedes arrollar a quien tienes al lado.",
+                "Honestidad y distancia: sabes decir que no y separar lo cierto de lo cómodo.",
+                "Decides con lógica y ética: la razón al servicio de la justicia.",
+                // Oros
+                "Una ocasión concreta: trabajo, dinero o salud que se mueven.",
+                "Estás llevando dos cosas a la vez: se puede, pero mantente flexible.",
+                "El trabajo bien hecho se reconoce: colabora con quien sabe.",
+                "Retienes demasiado: la seguridad se te está volviendo rigidez.",
+                "Momento de dificultad o exclusión: la ayuda existe, hay que pedirla.",
+                "Dar y recibir encuentran su medida: pide u ofrece sin vergüenza.",
+                "Ya has sembrado: ahora tocan paciencia y una revisión honesta de los resultados.",
+                "Constancia y aprendizaje: la calidad nace de la repetición.",
+                "Un bienestar logrado por ti mismo: disfrútalo, te lo has construido.",
+                "Estabilidad que dura: familia, patrimonio, raíces firmes.",
+                "Ganas de aprender: una oferta de estudio o de trabajo que cultivar.",
+                "Avanzas despacio pero no te paras: tu fuerza es ser de fiar.",
+                "Practicidad y generosidad: sabes hacer crecer a las personas y las cosas.",
+                "Autoridad concreta: has construido y sabes administrar."
             ],
             zodiac: ["Capricornio","Acuario","Piscis","Aries","Tauro","Géminis","Cáncer","Leo","Virgo","Libra","Escorpio","Sagitario","Capricornio"],
             elements: { fire:"🔥 Fuego", water:"🌊 Agua", earth:"🌍 Tierra", air:"💨 Aire", ether:"⚡ Éter" },
@@ -2631,7 +3332,12 @@
                 {t:"Chakra",d:"Centros energéticos del cuerpo en la tradición oriental; aquí asociado a tu número del alma."},
                 {t:"Sinergia",d:"Número que sintetiza el encuentro entre dos caminos en el análisis de compatibilidad."},
                 {t:"Ciclos personales",d:"Año, Mes y Día personal: números que describen la energía del periodo actual y cambian con el calendario."},
-                {t:"Zodiaco Chino",d:"El animal del año lunar: cambia en el Año Nuevo chino (entre el 21 de enero y el 21 de febrero), no el 1 de enero."}
+                {t:"Zodiaco Chino",d:"El animal del año lunar: cambia en el Año Nuevo chino (entre el 21 de enero y el 21 de febrero), no el 1 de enero."},
+                {t:"Arcanos Menores",d:"Las 56 cartas restantes, en cuatro palos: hablan de la vida cotidiana más que del destino."},
+                {t:"Palos",d:"Bastos (fuego, acción), Copas (agua, emociones), Espadas (aire, pensamiento), Oros (tierra, materia)."},
+                {t:"Cartas de Corte",d:"Sota, Caballero, Reina y Rey: una actitud que adoptar, o una persona implicada."},
+                {t:"Tirada",d:"El esquema con el que se disponen las cartas: cada posición da un sentido a la carta que cae en ella."},
+                {t:"Cruz Celta",d:"La tirada de diez posiciones: situación, obstáculo, raíz, pasado, aspiración, futuro, yo, entorno, esperanzas, desenlace."}
             ]
         }
     };
@@ -2654,7 +3360,9 @@
     /* ═══════════════════════════════════════════
        LANGUAGE STATE
        ═══════════════════════════════════════════ */
-    const state = { lang: 'it', result: null };
+    /* `deck` is 'full' for anything drawn from now on and 'major' only when a
+       permalink from before the Minor Arcana asks for its original 22 cards. */
+    const state = { lang: 'it', result: null, deck: DECK_DEFAULT, spread: SPREAD_DEFAULT };
 
     function savedLang() {
         try { return localStorage.getItem('arcanum_lang'); } catch (e) { return null; }
@@ -2837,6 +3545,7 @@
             compatSection.style.display = 'none';
         }
 
+        buildSpreadPicker(d);
         renderTarot(d, animate);
         buildReading(d);
         buildSequence(d);
@@ -2942,8 +3651,16 @@
         document.getElementById('reading-num').innerHTML =
             fill(d.ui.readingNum, { dest: r.dest, expr: r.expr, archDest: dA, archExpr: eA, bridge, soul });
         const key = i => d.tarotKeys[r.cards[i].idx].toLowerCase() + (r.cards[i].rev ? d.ui.readingRev : '');
-        document.getElementById('reading-tarot').innerHTML =
-            fill(d.ui.readingTarot, { k0: key(0), k1: key(1), k2: key(2) });
+        const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
+        const tpl = { ppf: d.ui.readingTarot, suits: d.ui.readingSuits,
+                      celtic: d.ui.readingCeltic, yesno: d.ui.readingYesNo }[spread];
+        const vals = {};
+        for (let i = 0; i < r.cards.length; i++) vals['k' + i] = key(i);
+        if (spread === 'yesno') {
+            const v = yesNoVerdict(r.cards[0]);
+            vals.verdict = { yes: d.ui.yesNoYes, no: d.ui.yesNoNo, maybe: d.ui.yesNoMaybe }[v];
+        }
+        document.getElementById('reading-tarot').innerHTML = fill(tpl, vals);
         updateReadingVisibility();
     }
 
@@ -2957,15 +3674,49 @@
         if (hint) hint.hidden = all;
     }
 
+    /* Seventy-eight entries in one flat list would be a wall. The code is laid
+       out as its five real groups — the Major sequence, then a suit at a time —
+       each introduced by a heading that says what that suit is about. The
+       headings are list items too, so the numbering of the arcana is not broken
+       by inserting titles between them. */
     function buildSequence(d) {
         const ol = document.getElementById('sequence-list');
         ol.innerHTML = '';
-        ARCANA_META.forEach((m, i) => {
+        let n = 0;
+        const group = (title, sub) => {
+            const li = document.createElement('li');
+            li.className = 'seq-group';
+            li.style.animationDelay = (n++ * 0.01) + 's';
+            const h = document.createElement('h3');
+            h.className = 'seq-group-title';
+            h.textContent = title;
+            li.appendChild(h);
+            if (sub) {
+                const p = document.createElement('div');
+                p.className = 'seq-group-sub';
+                p.textContent = sub;
+                li.appendChild(p);
+            }
+            ol.appendChild(li);
+        };
+        const entry = (i) => {
             const li = document.createElement('li');
             li.className = 'seq-item';
-            li.style.animationDelay = (i * 0.02) + 's';
-            li.innerHTML = `<div class="seq-roman">${m.id}</div><div class="seq-body"><div class="seq-name">${d.tarot[i].n}</div><div class="seq-key">${d.tarotKeys[i]}</div></div>`;
+            li.style.animationDelay = (n++ * 0.01) + 's';
+            li.innerHTML = `<div class="seq-roman">${ARCANA_META[i].id}</div><div class="seq-body"><div class="seq-name">${escapeHtml(d.tarot[i].n)}</div><div class="seq-key">${escapeHtml(d.tarotKeys[i])}</div></div>`;
             ol.appendChild(li);
+        };
+
+        group(d.ui.seqMajorTitle);
+        for (let i = 0; i < MAJOR_COUNT; i++) entry(i);
+
+        group(d.ui.seqMinorTitle);
+        SUITS.forEach((suit, s) => {
+            const info = d.suits[suit];
+            const el = d.elements[SUIT_ELEMENT[suit]] || info.el;
+            group(`${SUIT_GLYPH[suit]} ${info.n}`, `${d.ui.suitElementLabel}: ${el} — ${info.d}`);
+            const start = MAJOR_COUNT + s * RANK_ID.length;
+            for (let i = start; i < start + RANK_ID.length; i++) entry(i);
         });
     }
 
@@ -2983,10 +3734,88 @@
         });
     }
 
+    /* The spread picker is a segmented control, like the language switch: one
+       group, one pressed button, no separate boxes. */
+    function buildSpreadPicker(d) {
+        const box = document.getElementById('spread-picker');
+        if (!box) return;
+        box.setAttribute('aria-label', d.ui.spreadLegend);
+        box.innerHTML = '';
+        SPREAD_IDS.forEach(id => {
+            const s = d.spreads[id];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'spread-btn';
+            btn.dataset.spread = id;
+            btn.textContent = s.name;
+            const on = id === state.spread;
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.setAttribute('title', fill(d.ui.spreadChange, { name: s.name }));
+            btn.addEventListener('click', () => selectSpread(id));
+            box.appendChild(btn);
+        });
+        const hint = document.getElementById('spread-hint');
+        if (hint) hint.textContent = d.spreads[state.spread].hint;
+        const note = document.getElementById('deck-note');
+        if (note) note.textContent = state.deck === 'major' ? d.ui.deckLegacyNote : d.ui.deckFullNote;
+    }
+
+    /* Switching spread draws a new set from the same person's seed: each spread
+       has its own independent draw, and each is as stable as the reading itself.
+       Cards already turned over in another spread stay turned over there — the
+       revealed flags belong to the spread, not to the session. */
+    function selectSpread(id) {
+        if (!SPREADS[id] || id === state.spread) return;
+        const r = state.result;
+        if (!r) { state.spread = id; return; }
+        state.spread = id;
+        if (!r.spreads[id]) {
+            r.spreads[id] = {
+                cards: drawCards(SPREADS[id].count, sigilSeed(r.name, r.dob, id), r.deck),
+                revealed: new Array(SPREADS[id].count).fill(false)
+            };
+        }
+        const cur = r.spreads[id];
+        r.cards = cur.cards;
+        r.revealed = cur.revealed;
+        const d = T[state.lang];
+        buildSpreadPicker(d);
+        renderTarot(d, false);
+        buildReading(d);
+        announce(d.spreads[id].name);
+    }
+
+    function renderYesNo(d) {
+        const box = document.getElementById('yesno-verdict');
+        if (!box) return;
+        const r = state.result;
+        const active = state.spread === 'yesno';
+        // The verdict is a spoiler: it appears only once the card is turned.
+        box.hidden = !(active && r && r.revealed[0]);
+        if (box.hidden) { box.innerHTML = ''; return; }
+        const v = yesNoVerdict(r.cards[0]);
+        const label = { yes: d.ui.yesLabel, no: d.ui.noLabel, maybe: d.ui.maybeLabel }[v];
+        const line = { yes: d.ui.yesNoYes, no: d.ui.yesNoNo, maybe: d.ui.yesNoMaybe }[v];
+        box.innerHTML = `<span class="yesno-badge ${v}">${label}</span><div class="yn-line">${line}</div>`;
+    }
+
     function renderTarot(d, animate) {
         const r = state.result;
+        const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
+        const positions = d.spreads[spread].positions;
         const board = document.getElementById('tarot-board');
+        board.className = 'tarot-container spread-' + SPREADS[spread].size +
+            (spread === 'celtic' ? ' spread-celtic' : '');
         board.innerHTML = '';
+        renderYesNo(d);
+        /* The Celtic Cross needs its two halves in separate boxes; every other
+           spread lays its cards straight into the board. */
+        let cross = board, staff = board;
+        if (spread === 'celtic') {
+            cross = document.createElement('div'); cross.className = 'celtic-cross';
+            staff = document.createElement('div'); staff.className = 'celtic-staff';
+            board.appendChild(cross); board.appendChild(staff);
+        }
         r.cards.forEach((c, i) => {
             const meta = ARCANA_META[c.idx];
             const t = d.tarot[c.idx];
@@ -3001,7 +3830,7 @@
             const card = document.createElement('div');
             card.className = 'tarot-card' + (revealed ? ' flipped' + (c.rev ? ' reversed' : '') : '');
 
-            const drawnLabel = `${d.tarotPositions[i]}: ${t.n} ${c.rev ? d.ui.tReversed : d.ui.tUpright}. ${d.tarotPlain[c.idx]}`;
+            const drawnLabel = `${positions[i]}: ${t.n} ${c.rev ? d.ui.tReversed : d.ui.tUpright}. ${d.tarotPlain[c.idx]}`;
             /* Face-down the card is an actionable button; once turned it is only
                content, so the button semantics and tab stop are dropped and the
                label becomes what was actually drawn. */
@@ -3013,7 +3842,7 @@
                 } else {
                     card.setAttribute('role', 'button');
                     card.setAttribute('tabindex', '0');
-                    card.setAttribute('aria-label', fill(d.ui.tarotReveal, { pos: d.tarotPositions[i] }));
+                    card.setAttribute('aria-label', fill(d.ui.tarotReveal, { pos: positions[i] }));
                 }
             };
             labelCard(revealed);
@@ -3055,6 +3884,7 @@
                 r.revealed[i] = true;
                 labelCard(true);
                 announce(drawnLabel);
+                renderYesNo(d);
                 updateReadingVisibility();
                 setTimeout(() => {
                     scramble(card.querySelector('.scr-name'), t.n, 700);
@@ -3070,13 +3900,13 @@
             wrap.appendChild(frame);
             const lbl = document.createElement('div');
             lbl.className = 'tarot-label';
-            lbl.textContent = d.tarotPositions[i];
+            lbl.textContent = positions[i];
             wrap.appendChild(lbl);
             const plain = document.createElement('div');
             plain.className = 'tarot-plain';
             plain.textContent = d.tarotPlain[c.idx];
             wrap.appendChild(plain);
-            board.appendChild(wrap);
+            (i < 6 ? cross : staff).appendChild(wrap);
         });
     }
 
@@ -3235,21 +4065,27 @@
             const [year, month, day] = dob.split('-').map(Number);
 
             const today = new Date();
+            const deck = state.deck;
+            const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
             // Hashing the calendar day decorrelates consecutive days, so the card
             // genuinely changes instead of stepping through the deck in order.
-            const daily = dailyDraw(dailySeed(name, dob, today));
-            const cards = drawCards(3, sigilSeed(name, dob));
+            const daily = dailyDraw(dailySeed(name, dob, today), deck);
+            const cards = drawCards(SPREADS[spread].count, sigilSeed(name, dob, spread), deck);
 
             // Personal cycles for today (change over time → reason to return)
             const py = reduceToDigit(month + day + today.getFullYear());
             const pm = reduceToDigit(py + (today.getMonth() + 1));
             const pd = reduceToDigit(pm + today.getDate());
 
+            const revealed = new Array(cards.length).fill(false);
             const result = {
                 name, dob, day, month, year, dest, expr, soul, pers,
                 zodiacIdx: westernZodiacIdx(dob),
                 chineseIdx: chineseZodiacIdx(year, month, day),
-                daily, cards, revealed: [false, false, false],
+                daily, cards, revealed, deck,
+                /* One draw per spread, kept side by side: switching spread and
+                   coming back must not reshuffle what you already turned over. */
+                spreads: { [spread]: { cards, revealed } },
                 cycles: { year: py, month: pm, day: pd },
                 compat: null, nameA: name.split(' ')[0], nameB: '',
                 name2: '', dob2: ''
@@ -3301,6 +4137,12 @@
         const p = readParams();
         const n = p.get('n'), d = p.get('d');
         if (!n || !d || !validName(n) || !validDate(d)) return;
+        /* A shared reading is a promise: whoever opens the link must see the
+           cards the sender saw. Links made before the Minor Arcana carry no
+           version, so they are replayed on the 22-card deck they were drawn on. */
+        state.deck = p.get('v') === '2' ? 'full' : 'major';
+        const s = p.get('s');
+        state.spread = SPREADS[s] ? s : SPREAD_DEFAULT;
         document.getElementById('fullName').value = n;
         document.getElementById('birthDate').value = d;
         const n2 = p.get('n2'), d2 = p.get('d2');
@@ -3332,6 +4174,10 @@
         p.set('n', r.name);
         p.set('d', r.dob);
         p.set('lang', state.lang);
+        /* v=2 means "drawn from the full 78-card deck". A link without it was
+           made when the deck was 22 cards, and is reproduced on that deck. */
+        if (r.deck !== 'major') p.set('v', '2');
+        if (state.spread !== SPREAD_DEFAULT) p.set('s', state.spread);
         if (r.compat) { p.set('n2', r.name2); p.set('d2', r.dob2); }
         return baseURL() + '#' + p.toString();
     }

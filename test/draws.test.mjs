@@ -1,5 +1,7 @@
-/* The card draws must be two things at once: reproducible (a shared permalink
-   has to show the same reading) and uniform (no card may be favoured).
+/* The card draws must be three things at once: reproducible (a shared permalink
+   has to show the same reading), uniform (no card may be favoured), and
+   backwards compatible (a link shared before the Minor Arcana existed must
+   still deal the cards its sender saw).
 
    Every assertion here corresponds to a bug that actually shipped: an LCG whose
    low bits were used for `% n` skewed the shuffle badly, and a daily seed that
@@ -13,14 +15,108 @@ import { loadEngine, chiSquare } from './harness.mjs';
 
 const E = loadEngine();
 const DECK = E.ARCANA_META.length;
-const CHI_95 = 32.7;   // 5% threshold, 21 degrees of freedom
+const MAJOR = E.MAJOR_COUNT;
+// 5% threshold: 21 degrees of freedom for the old deck, 77 for the full one
+const CHI_95 = 32.7, CHI_95_FULL = 98.5;
 
 // go through the app's own seed derivation, never a copy of it
-const dailyFor = (date, name, dob) => E.dailyDraw(E.dailySeed(name, dob, date));
-const sigilsFor = (name, dob) => E.drawCards(3, E.sigilSeed(name, dob));
+const dailyFor = (date, name, dob) => E.dailyDraw(E.dailySeed(name, dob, date), 'full');
+const sigilsFor = (name, dob) => E.drawCards(3, E.sigilSeed(name, dob), 'full');
 
-test('the deck is the 22 Major Arcana', () => {
-    assert.equal(DECK, 22);
+test('the deck is 22 Major Arcana plus 56 Minor', () => {
+    assert.equal(MAJOR, 22);
+    assert.equal(DECK, 78);
+    assert.equal(E.DECK_SIZE.major, 22);
+    assert.equal(E.DECK_SIZE.full, 78);
+    assert.equal(E.deckCount('major'), 22);
+    assert.equal(E.deckCount('full'), 78);
+    assert.equal(E.deckCount(undefined), 78, 'an unnamed deck must be the full one');
+});
+
+test('every card in the deck is addressable and answers Yes/No', () => {
+    for (let i = 0; i < DECK; i++) {
+        const m = E.ARCANA_META[i];
+        assert.ok(m.id && m.sym, `meta[${i}] incomplete`);
+        assert.ok([-1, 0, 1].includes(m.pol), `meta[${i}].pol is ${m.pol}`);
+        assert.ok(['yes', 'no', 'maybe'].includes(E.yesNoVerdict({ idx: i, rev: false })));
+    }
+    // the ids must be unique or two cards read as the same card
+    assert.equal(new Set(E.ARCANA_META.map((m) => m.id)).size, DECK);
+});
+
+test('a reversal flips the verdict, except where it is conditional', () => {
+    for (let i = 0; i < DECK; i++) {
+        const up = E.yesNoVerdict({ idx: i, rev: false });
+        const rev = E.yesNoVerdict({ idx: i, rev: true });
+        if (up === 'maybe') assert.equal(rev, 'maybe', `card ${i} should stay conditional`);
+        else assert.equal(rev, up === 'yes' ? 'no' : 'yes', `card ${i} does not flip`);
+    }
+    // all three verdicts must be reachable, or the spread is a coin with one face
+    const seen = new Set(E.ARCANA_META.map((_, i) => E.yesNoVerdict({ idx: i, rev: false })));
+    assert.deepEqual([...seen].sort(), ['maybe', 'no', 'yes']);
+});
+
+test('a permalink from before the Minor Arcana deals its original cards', () => {
+    /* Recorded from the 22-card build. These numbers may never change: each one
+       is a link someone has already shared. */
+    const GOLDEN = {
+        'Mario Rossi': {
+            dob: '1990-05-15',
+            sigils: [{ idx: 14, rev: false }, { idx: 5, rev: false }, { idx: 0, rev: false }],
+            daily: { idx: 18, rev: false }
+        },
+        'Ada Lovelace': {
+            dob: '1815-12-10',
+            sigils: [{ idx: 7, rev: false }, { idx: 20, rev: false }, { idx: 14, rev: true }],
+            daily: { idx: 4, rev: false }
+        },
+        'Sofía Martínez': {
+            dob: '1990-01-15',
+            sigils: [{ idx: 11, rev: false }, { idx: 4, rev: true }, { idx: 18, rev: false }],
+            daily: { idx: 9, rev: true }
+        }
+    };
+    const day = new Date(2026, 6, 14);
+    // JSON, not deepEqual: the engine runs in its own realm, so its objects do
+    // not share this file's Object.prototype and a strict compare would fail on
+    // identical values.
+    for (const [name, g] of Object.entries(GOLDEN)) {
+        assert.equal(JSON.stringify(E.drawCards(3, E.sigilSeed(name, g.dob), 'major')),
+            JSON.stringify(g.sigils), name);
+        assert.equal(JSON.stringify(E.dailyDraw(E.dailySeed(name, g.dob, day), 'major')),
+            JSON.stringify(g.daily), name);
+    }
+});
+
+test('the legacy deck never reaches a Minor Arcanum', () => {
+    for (let s = 0; s < 4000; s++) {
+        for (const c of E.drawCards(3, E.hash32('legacy' + s), 'major')) {
+            assert.ok(c.idx < MAJOR, `major-only draw produced index ${c.idx}`);
+        }
+        assert.ok(E.dailyDraw(E.hash32('legacyd' + s), 'major').idx < MAJOR);
+    }
+});
+
+test('the three-card spread keeps its original seed', () => {
+    // prefixing the seed with the spread name would have changed every reading
+    // ever shared; only the new spreads take the qualified form
+    assert.equal(E.sigilSeed('Mario Rossi', '1990-05-15'),
+        E.sigilSeed('Mario Rossi', '1990-05-15', E.SPREAD_DEFAULT));
+    for (const id of E.SPREAD_IDS.filter((s) => s !== E.SPREAD_DEFAULT)) {
+        assert.notEqual(E.sigilSeed('Mario Rossi', '1990-05-15', id),
+            E.sigilSeed('Mario Rossi', '1990-05-15'), `${id} reuses the default seed`);
+    }
+});
+
+test('every spread draws as many distinct cards as it declares', () => {
+    for (const [id, spec] of Object.entries(E.SPREADS)) {
+        for (let s = 0; s < 2000; s++) {
+            const cards = E.drawCards(spec.count, E.hash32(id + s), 'full');
+            assert.equal(cards.length, spec.count, id);
+            assert.equal(new Set(cards.map((c) => c.idx)).size, spec.count,
+                `${id} dealt the same card twice at seed ${s}`);
+        }
+    }
 });
 
 test('a reading is reproducible — permalinks depend on it', () => {
@@ -61,14 +157,14 @@ test('date of birth changes the draw for an identical name', () => {
 
 test('the three sigils are always distinct cards', () => {
     for (let s = 0; s < 20000; s++) {
-        const idx = E.drawCards(3, E.hash32('seed' + s)).map((c) => c.idx);
+        const idx = E.drawCards(3, E.hash32('seed' + s), 'full').map((c) => c.idx);
         assert.equal(new Set(idx).size, 3, `duplicate at seed ${s}: ${idx}`);
     }
 });
 
 test('drawn indices always address a real card', () => {
     for (let s = 0; s < 5000; s++) {
-        for (const c of E.drawCards(3, E.hash32('k' + s))) {
+        for (const c of E.drawCards(3, E.hash32('k' + s), 'full')) {
             assert.ok(Number.isInteger(c.idx) && c.idx >= 0 && c.idx < DECK);
             assert.equal(typeof c.rev, 'boolean');
         }
@@ -76,22 +172,37 @@ test('drawn indices always address a real card', () => {
 });
 
 test('each sigil position is uniform across the deck', () => {
-    const N = 22000, expected = N / DECK;
+    const N = 23400, expected = N / DECK;   // 300 draws expected per card
     for (const pos of [0, 1, 2]) {
         const counts = new Array(DECK).fill(0);
         for (let s = 0; s < N; s++) {
-            counts[E.drawCards(3, E.hash32('u' + s))[pos].idx]++;
+            counts[E.drawCards(3, E.hash32('u' + s), 'full')[pos].idx]++;
         }
         const chi = chiSquare(counts, expected);
-        assert.ok(chi < CHI_95,
-            `position ${pos + 1}: chi-square ${chi.toFixed(1)} >= ${CHI_95}`);
+        assert.ok(chi < CHI_95_FULL,
+            `position ${pos + 1}: chi-square ${chi.toFixed(1)} >= ${CHI_95_FULL}`);
     }
+});
+
+test('the legacy deck is still uniform over its 22 cards', () => {
+    const N = 22000, counts = new Array(MAJOR).fill(0);
+    for (let s = 0; s < N; s++) counts[E.drawCards(3, E.hash32('L' + s), 'major')[0].idx]++;
+    const chi = chiSquare(counts, N / MAJOR);
+    assert.ok(chi < CHI_95, `chi-square ${chi.toFixed(1)} >= ${CHI_95}`);
+});
+
+test('the tenth card of the Celtic Cross is as uniform as the first', () => {
+    // a shuffle that degrades along the deal would show up here and nowhere else
+    const N = 23400, counts = new Array(DECK).fill(0);
+    for (let s = 0; s < N; s++) counts[E.drawCards(10, E.hash32('c' + s), 'full')[9].idx]++;
+    const chi = chiSquare(counts, N / DECK);
+    assert.ok(chi < CHI_95_FULL, `chi-square ${chi.toFixed(1)} >= ${CHI_95_FULL}`);
 });
 
 test('reversal rate matches the configured chance', () => {
     let rev = 0, total = 0;
     for (let s = 0; s < 20000; s++) {
-        for (const c of E.drawCards(3, E.hash32('r' + s))) { total++; if (c.rev) rev++; }
+        for (const c of E.drawCards(3, E.hash32('r' + s), 'full')) { total++; if (c.rev) rev++; }
     }
     const rate = rev / total;
     assert.ok(Math.abs(rate - E.REV_CHANCE_SIGIL) < 0.02,
@@ -99,15 +210,16 @@ test('reversal rate matches the configured chance', () => {
 });
 
 test('the Card of the Day is uniform', () => {
-    const N = 22000, counts = new Array(DECK).fill(0);
-    for (let s = 0; s < N; s++) counts[E.dailyDraw(E.hash32('d' + s)).idx]++;
+    const N = 23400, counts = new Array(DECK).fill(0);
+    for (let s = 0; s < N; s++) counts[E.dailyDraw(E.hash32('d' + s), 'full').idx]++;
     const chi = chiSquare(counts, N / DECK);
-    assert.ok(chi < CHI_95, `chi-square ${chi.toFixed(1)} >= ${CHI_95}`);
+    assert.ok(chi < CHI_95_FULL, `chi-square ${chi.toFixed(1)} >= ${CHI_95_FULL}`);
 });
 
-test('every Life Path sees the whole deck over a year', () => {
-    // one representative person per life path, including the master numbers
-    // that used to collapse to a single card
+test('every Life Path keeps seeing a wide spread of cards over a year', () => {
+    /* With 78 cards a full sweep needs about 388 days, so a year cannot cover
+       the deck — but it must come close, and three years must be exhaustive.
+       This is the test that caught the Life Path 22 who saw one card forever. */
     const people = [
         ['Ada Lovelace', '1815-12-10'], ['Alan Turing', '1912-06-23'],
         ['Mario Rossi', '1990-05-15'], ['Bea Conti', '1978-11-29'],
@@ -115,14 +227,16 @@ test('every Life Path sees the whole deck over a year', () => {
         ['Diego Ramirez', '1985-07-22'], ['Lea Fontana', '1966-03-08']
     ];
     for (const [name, dob] of people) {
-        const seen = new Set();
-        for (let i = 0; i < 365; i++) {
+        const year = new Set(), three = new Set();
+        for (let i = 0; i < 1095; i++) {
             const d = new Date(2026, 0, 1);
             d.setDate(d.getDate() + i);
-            seen.add(dailyFor(d, name, dob).idx);
+            const idx = dailyFor(d, name, dob).idx;
+            three.add(idx);
+            if (i < 365) year.add(idx);
         }
-        assert.equal(seen.size, DECK,
-            `${name} saw only ${seen.size}/${DECK} cards in a year`);
+        assert.ok(year.size >= 55, `${name} saw only ${year.size}/${DECK} cards in a year`);
+        assert.equal(three.size, DECK, `${name} saw only ${three.size}/${DECK} in three years`);
     }
 });
 
@@ -161,8 +275,8 @@ test('two different people usually get different daily cards', () => {
         const b = dailyFor(d, 'Other ' + i, '1990-05-15').idx;
         if (a === b) same++;
     }
-    // expected collision rate is 1/22 ~= 4.5%
-    assert.ok(same / 500 < 0.12, `${same}/500 collisions`);
+    // expected collision rate is 1/78 ~= 1.3%
+    assert.ok(same / 500 < 0.06, `${same}/500 collisions`);
 });
 
 test('hash32 avalanches on a one-character change', () => {

@@ -1067,6 +1067,105 @@
             .celtic-cross .tarot-wrapper:nth-child(6) { grid-column: 4; grid-row: 2; }
         }
 
+        /* ======= TAVOLO COMPATTO (schermi stretti) =======
+           Su un telefono la Croce Celtica a carte intere diventa una colonna di
+           quattro schermate e la figura della stesa sparisce: resta un elenco.
+           Qui il tavolo si rimpicciolisce fino a stare in una schermata sola —
+           la croce resta una croce — e ogni carta mostra solo simbolo e numero.
+           Il significato per esteso non è perduto: si apre nel pannello di
+           dettaglio sotto il tavolo, una carta alla volta.
+
+           La soglia sta nel JS (COMPACT_MQ) e arriva qui come classe: un solo
+           punto decide quando il tavolo è compatto, invece di due breakpoint da
+           tenere allineati fra CSS e comportamento. */
+        /* Le mini-carte non devono ingrassare su un tablet: oltre una certa
+           misura una carta senza testo è solo spazio sprecato, e la figura
+           della stesa si legge meglio raccolta. */
+        .board-compact { gap: 10px; width: 100%; max-width: 480px; margin: 0 auto; }
+        .board-compact .tarot-wrapper { width: auto; min-width: 0; }
+        .board-compact .tarot-card-frame { width: 100%; height: auto; aspect-ratio: 2 / 3; }
+        .board-compact .tarot-card { box-shadow: 0 10px 26px rgba(0,0,0,0.9), 0 0 0 1px rgba(212,175,55,0.1); }
+        /* Il dorso perde la marca: a 70px resterebbe una macchia illeggibile. */
+        .board-compact .cb-sigil { font-size: 22px; }
+        .board-compact .cb-brand, .board-compact .cb-dots { display: none; }
+        .board-compact .card-top-bar { padding: 5px 2px; }
+        .board-compact .c-roman { font-size: 10px; letter-spacing: 0.08em; }
+        .board-compact .card-body { padding: 4px; justify-content: center; }
+        .board-compact .c-symbol { font-size: 24px; margin: 0; }
+        .board-compact .c-name, .board-compact .c-energy, .board-compact .c-keyword,
+        .board-compact .c-key, .board-compact .card-bottom-bar,
+        .board-compact .tarot-label, .board-compact .tarot-plain { display: none; }
+
+        /* Il numero di posizione: senza etichette sotto le carte è l'unica cosa
+           che dice quale posizione stai guardando. Sta fuori dalla carta, così
+           non ruota insieme a un arcano rovesciato. */
+        .tile-num { display: none; }
+        .board-compact .tile-num {
+            display: block; text-align: center; margin-top: 5px;
+            font-family: var(--serif); font-size: 10px; letter-spacing: 0.1em;
+            color: var(--ivory-dim);
+        }
+        .board-compact .tarot-wrapper.selected .tile-num { color: var(--gold-bright); }
+        .board-compact .tarot-wrapper.selected .tarot-card { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+        /* Croce e bastone: la croce in una griglia 4×3, il bastone in una riga
+           di quattro sotto, letto da sinistra a destra come i suoi numeri. */
+        /* display:block, non flex: come elemento flessibile la croce si sarebbe
+           lasciata comprimere sotto la propria altezza, e bastone e pannello le
+           sarebbero finiti sopra. Qui croce, bastone e dettaglio sono tre
+           blocchi che si impilano e basta. */
+        .board-compact.spread-celtic { display: block; }
+        .board-compact .celtic-cross {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 10px; align-items: start;
+        }
+        .board-compact .celtic-cross .tarot-wrapper:nth-child(1) { grid-column: 2; grid-row: 2; }
+        .board-compact .celtic-cross .tarot-wrapper:nth-child(2) { grid-column: 3; grid-row: 2; }
+        .board-compact .celtic-cross .tarot-wrapper:nth-child(3) { grid-column: 2; grid-row: 3; }
+        .board-compact .celtic-cross .tarot-wrapper:nth-child(4) { grid-column: 1; grid-row: 2; }
+        .board-compact .celtic-cross .tarot-wrapper:nth-child(5) { grid-column: 2; grid-row: 1; }
+        .board-compact .celtic-cross .tarot-wrapper:nth-child(6) { grid-column: 4; grid-row: 2; }
+        .board-compact .celtic-staff {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 10px; flex-direction: row;
+            margin-top: 16px; padding-top: 14px;
+            border-top: 1px solid rgba(212,175,55,0.16);
+        }
+        /* I quattro semi: una riga sola, un seme per colonna. */
+        .board-compact.spread-md {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+        }
+
+        /* ======= PANNELLO DI DETTAGLIO ======= */
+        .card-detail {
+            grid-column: 1 / -1; width: 100%;
+            margin-top: 22px; padding: 20px 18px;
+            background: rgba(8,6,4,0.92);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-left: 2px solid var(--gold-dim);
+            display: none;
+        }
+        .board-compact .card-detail { display: block; }
+        .cd-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+        .cd-step {
+            min-width: 44px; min-height: 44px; padding: 8px 14px;
+            background: transparent; border: 1px solid rgba(212,175,55,0.28);
+            color: var(--gold); font-size: 18px; line-height: 1; cursor: pointer;
+        }
+        .cd-step:hover:not(:disabled) { background: rgba(212,175,55,0.08); color: var(--gold-bright); }
+        .cd-step:disabled { opacity: 0.3; cursor: default; }
+        .cd-count { font-family: var(--serif); font-size: 12px; letter-spacing: 0.16em; color: var(--ivory-dim); }
+        .cd-pos { font-family: var(--serif); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-dim); margin-bottom: 8px; }
+        .cd-name { font-family: var(--syne); font-size: 17px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ivory); line-height: 1.25; }
+        .cd-state { font-family: var(--serif); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; padding: 5px 12px; display: inline-block; margin-top: 10px; }
+        .cd-state.upright { color: var(--gold-bright); border: 1px solid rgba(212,175,55,0.25); background: rgba(15,12,0,0.8); }
+        .cd-state.reversed { color: var(--red-text); border: 1px solid rgba(196,30,58,0.35); background: rgba(10,0,0,0.8); }
+        .cd-energy { font-size: 12px; color: var(--ivory-mid); font-style: italic; line-height: 1.6; margin-top: 12px; }
+        .cd-kw { font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-top: 10px; }
+        .cd-key { font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--gold-bright); margin-top: 8px; line-height: 1.5; }
+        .cd-plain { font-size: 13px; line-height: 1.7; color: var(--ivory-mid); margin-top: 14px; }
+        .cd-empty { font-size: 13px; line-height: 1.7; color: var(--ivory-dim); font-style: italic; text-align: center; }
+
         /* ======= CARTA DEL GIORNO ======= */
         .daily-card-wrap {
             width: 100%;
@@ -1143,6 +1242,51 @@
             color: var(--gold-bright); text-transform: uppercase;
         }
         .seq-group-sub { font-size: 12px; line-height: 1.6; color: var(--ivory-mid); font-style: italic; }
+
+        /* I quattro semi a fisarmonica: chiusi mostrano solo nome, elemento e
+           quante carte contengono, così il Codice resta leggibile a colpo
+           d'occhio invece di srotolare 56 voci. */
+        .seq-suit { width: 100%; max-width: 720px; margin: 0 auto; animation: revealFade 0.4s ease both; }
+        .suit-acc {
+            border: 1px solid rgba(212,175,55,0.18);
+            background: linear-gradient(90deg, rgba(212,175,55,0.04), transparent);
+            margin-bottom: 8px;
+        }
+        .suit-acc[open] { border-color: rgba(212,175,55,0.34); }
+        .suit-summary {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 18px; min-height: 44px; cursor: pointer;
+            list-style: none;
+            font-family: var(--serif); letter-spacing: 0.1em;
+            transition: background 0.25s ease;
+        }
+        .suit-summary::-webkit-details-marker { display: none; }
+        .suit-summary:hover { background: rgba(212,175,55,0.07); }
+        .suit-summary::after {
+            content: '⌄'; margin-left: auto; color: var(--gold);
+            font-size: 16px; line-height: 1; transition: transform 0.3s ease;
+        }
+        .suit-acc[open] .suit-summary::after { transform: rotate(180deg); }
+        .suit-glyph { color: var(--gold-bright); font-size: 17px; line-height: 1; }
+        .suit-name { font-size: 14px; text-transform: uppercase; color: var(--gold-bright); }
+        .suit-el { font-size: 12px; font-style: italic; color: var(--ivory-dim); }
+        .suit-count {
+            font-size: 10px; letter-spacing: 0.14em; color: var(--ivory-dim);
+            border: 1px solid rgba(212,175,55,0.22); padding: 3px 8px;
+        }
+        .suit-desc {
+            margin: 0 18px 14px; padding-top: 4px;
+            font-size: 12px; line-height: 1.7; color: var(--ivory-mid); font-style: italic;
+        }
+        .suit-cards { list-style: none; margin: 0; padding: 0 12px 14px; display: grid; gap: 8px; }
+        @media (max-width: 500px) {
+            .suit-summary { padding: 12px 12px; gap: 9px; }
+            .suit-name { font-size: 13px; }
+            .suit-el { font-size: 11px; }
+            .suit-count { display: none; }
+            .suit-desc { margin: 0 12px 12px; }
+            .suit-cards { padding: 0 8px 12px; }
+        }
         @media (max-width: 500px) {
             .seq-item { grid-template-columns: minmax(38px, max-content) 1fr; gap: 10px; padding: 10px 12px; }
             .seq-key { font-size: 12px; }
@@ -1982,6 +2126,20 @@
     const SPREAD_DEFAULT = 'ppf';
     const SPREAD_IDS = Object.keys(SPREADS);
 
+    /* Below these widths a spread no longer fits as full cards, and the board
+       switches to compact tiles plus a detail panel. The Celtic Cross gives up
+       first — its true shape needs 1040px — while the four suits stay whole
+       until a phone. The three Sigils and the single Yes/No card are never
+       compacted: they already fit, and shrinking them would only cost drama.
+
+       These are the only place the thresholds are written down; the stylesheet
+       reacts to the class the board is given, so the two cannot drift apart. */
+    const COMPACT_MQ = { celtic: '(max-width: 1039px)', suits: '(max-width: 560px)' };
+    function isCompact(spread) {
+        const q = COMPACT_MQ[spread];
+        return !!(q && window.matchMedia && window.matchMedia(q).matches);
+    }
+
     const ZODIAC_SYM = ['♑','♒','♓','♈','♉','♊','♋','♌','♍','♎','♏','♐','♑'];
     const ZODIAC_ELEMENT = ['earth','air','water','fire','earth','air','water','fire','earth','air','water','fire','earth'];
     const ZODIAC_BOUNDARIES = [[1,20],[2,19],[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22]];
@@ -2240,6 +2398,10 @@
                 seqMajorTitle: 'Arcani Maggiori · la Sequenza Sacra',
                 seqMinorTitle: 'Arcani Minori · i Quattro Semi',
                 suitElementLabel: 'Elemento',
+                cdEmpty: 'Tocca una carta per rivelarla: qui compare il suo significato per esteso.',
+                cdPrev: 'Carta precedente della stesa',
+                cdNext: 'Carta successiva della stesa',
+                cdCount: 'Carta {i} di {n} fra quelle rivelate',
                 tUpright: '[ DRITTA ]', tReversed: '[ ROVESCIATA ]',
                 secReading: '◈ La Lettura',
                 readingNum: "Il tuo Sentiero di Vita <b>{dest}</b> — {archDest} — indica la direzione della tua esistenza; l'Espressione <b>{expr}</b> — {archExpr} — è il modo in cui la porti nel mondo. {bridge} {soul}",
@@ -2627,6 +2789,10 @@
                 seqMajorTitle: 'Major Arcana · the Sacred Sequence',
                 seqMinorTitle: 'Minor Arcana · the Four Suits',
                 suitElementLabel: 'Element',
+                cdEmpty: 'Tap a card to turn it: its full meaning appears here.',
+                cdPrev: 'Previous card of the spread',
+                cdNext: 'Next card of the spread',
+                cdCount: 'Card {i} of {n} revealed',
                 tUpright: '[ UPRIGHT ]', tReversed: '[ REVERSED ]',
                 secReading: '◈ The Reading',
                 readingNum: "Your Life Path <b>{dest}</b> — {archDest} — sets the direction of your life; your Expression <b>{expr}</b> — {archExpr} — is how you carry it into the world. {bridge} {soul}",
@@ -3014,6 +3180,10 @@
                 seqMajorTitle: 'Arcanos Mayores · la Secuencia Sagrada',
                 seqMinorTitle: 'Arcanos Menores · los Cuatro Palos',
                 suitElementLabel: 'Elemento',
+                cdEmpty: 'Toca una carta para girarla: aquí aparece su significado completo.',
+                cdPrev: 'Carta anterior de la tirada',
+                cdNext: 'Carta siguiente de la tirada',
+                cdCount: 'Carta {i} de {n} reveladas',
                 tUpright: '[ DERECHA ]', tReversed: '[ INVERTIDA ]',
                 secReading: '◈ La Lectura',
                 readingNum: "Tu Sendero de Vida <b>{dest}</b> — {archDest} — marca la dirección de tu existencia; la Expresión <b>{expr}</b> — {archExpr} — es el modo en que la llevas al mundo. {bridge} {soul}",
@@ -3362,7 +3532,7 @@
        ═══════════════════════════════════════════ */
     /* `deck` is 'full' for anything drawn from now on and 'major' only when a
        permalink from before the Minor Arcana asks for its original 22 cards. */
-    const state = { lang: 'it', result: null, deck: DECK_DEFAULT, spread: SPREAD_DEFAULT };
+    const state = { lang: 'it', result: null, deck: DECK_DEFAULT, spread: SPREAD_DEFAULT, selected: -1 };
 
     function savedLang() {
         try { return localStorage.getItem('arcanum_lang'); } catch (e) { return null; }
@@ -3711,12 +3881,46 @@
         for (let i = 0; i < MAJOR_COUNT; i++) entry(i);
 
         group(d.ui.seqMinorTitle);
-        SUITS.forEach((suit, s) => {
+        /* Fifty-six more cards would bury the twenty-two above them, so each
+           suit is a closed <details>: you see the four suits and what each one
+           is about, and open the one you actually want. Native disclosure, so
+           it opens from the keyboard and is announced as expandable without a
+           line of script. */
+        SUITS.forEach((suit, si) => {
             const info = d.suits[suit];
             const el = d.elements[SUIT_ELEMENT[suit]] || info.el;
-            group(`${SUIT_GLYPH[suit]} ${info.n}`, `${d.ui.suitElementLabel}: ${el} — ${info.d}`);
-            const start = MAJOR_COUNT + s * RANK_ID.length;
-            for (let i = start; i < start + RANK_ID.length; i++) entry(i);
+
+            const li = document.createElement('li');
+            li.className = 'seq-suit';
+            li.style.animationDelay = (n++ * 0.01) + 's';
+
+            const acc = document.createElement('details');
+            acc.className = 'suit-acc';
+            const sum = document.createElement('summary');
+            sum.className = 'suit-summary';
+            sum.innerHTML = `<span class="suit-glyph" aria-hidden="true">${SUIT_GLYPH[suit]}</span>` +
+                `<span class="suit-name">${escapeHtml(info.n)}</span>` +
+                `<span class="suit-el">${escapeHtml(el)}</span>` +
+                `<span class="suit-count" aria-hidden="true">${RANK_ID.length}</span>`;
+            acc.appendChild(sum);
+
+            const desc = document.createElement('p');
+            desc.className = 'suit-desc';
+            desc.textContent = info.d;
+            acc.appendChild(desc);
+
+            const cards = document.createElement('ol');
+            cards.className = 'suit-cards';
+            const start = MAJOR_COUNT + si * RANK_ID.length;
+            for (let i = start; i < start + RANK_ID.length; i++) {
+                const item = document.createElement('li');
+                item.className = 'seq-item';
+                item.innerHTML = `<div class="seq-roman">${ARCANA_META[i].id}</div><div class="seq-body"><div class="seq-name">${escapeHtml(d.tarot[i].n)}</div><div class="seq-key">${escapeHtml(d.tarotKeys[i])}</div></div>`;
+                cards.appendChild(item);
+            }
+            acc.appendChild(cards);
+            li.appendChild(acc);
+            ol.appendChild(li);
         });
     }
 
@@ -3778,6 +3982,7 @@
         const cur = r.spreads[id];
         r.cards = cur.cards;
         r.revealed = cur.revealed;
+        state.selected = cur.revealed.indexOf(true);
         const d = T[state.lang];
         buildSpreadPicker(d);
         renderTarot(d, false);
@@ -3799,13 +4004,67 @@
         box.innerHTML = `<span class="yesno-badge ${v}">${label}</span><div class="yn-line">${line}</div>`;
     }
 
+    /* The detail panel is the compact board's other half: the tiles carry the
+       geometry, this carries the words. It shows one card at a time and steps
+       only through the cards already turned — it is not a way to peek. */
+    function renderCardDetail(d) {
+        const box = document.getElementById('card-detail');
+        if (!box) return;
+        const r = state.result;
+        if (!r) { box.innerHTML = ''; return; }
+        const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
+        const positions = d.spreads[spread].positions;
+        const open = r.revealed.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
+
+        document.querySelectorAll('#tarot-board .tarot-wrapper').forEach((w) => {
+            w.classList.toggle('selected', Number(w.dataset.pos) === state.selected);
+        });
+
+        if (!open.length || state.selected < 0 || !r.revealed[state.selected]) {
+            box.innerHTML = `<div class="cd-empty">${escapeHtml(d.ui.cdEmpty)}</div>`;
+            return;
+        }
+        const i = state.selected;
+        const c = r.cards[i];
+        const t = d.tarot[c.idx];
+        const at = open.indexOf(i);
+        const label = fill(d.ui.cdCount, { i: at + 1, n: open.length });
+
+        box.innerHTML = `
+            <div class="cd-nav">
+                <button type="button" class="cd-step" id="cd-prev" aria-label="${escapeHtml(d.ui.cdPrev)}"${at === 0 ? ' disabled' : ''}>‹</button>
+                <span class="cd-count" aria-label="${escapeHtml(label)}">${at + 1} / ${open.length}</span>
+                <button type="button" class="cd-step" id="cd-next" aria-label="${escapeHtml(d.ui.cdNext)}"${at === open.length - 1 ? ' disabled' : ''}>›</button>
+            </div>
+            <div class="cd-pos">${escapeHtml(positions[i])}</div>
+            <div class="cd-name">${escapeHtml(t.n)}</div>
+            <div class="cd-state ${c.rev ? 'reversed' : 'upright'}">${c.rev ? d.ui.tReversed : d.ui.tUpright}</div>
+            <div class="cd-energy">"${escapeHtml(t.e)}"</div>
+            <div class="cd-kw">${escapeHtml(t.kw)}</div>
+            <div class="cd-key">❦ ${escapeHtml(d.tarotKeys[c.idx])}</div>
+            <div class="cd-plain">${escapeHtml(d.ui.plainLabel)}: ${escapeHtml(d.tarotPlain[c.idx])}</div>`;
+
+        const step = (delta) => {
+            const next = open[at + delta];
+            if (next == null) return;
+            state.selected = next;
+            renderCardDetail(d);
+            const btn = document.getElementById(delta < 0 ? 'cd-prev' : 'cd-next');
+            if (btn && !btn.disabled) btn.focus();
+        };
+        document.getElementById('cd-prev').addEventListener('click', () => step(-1));
+        document.getElementById('cd-next').addEventListener('click', () => step(1));
+    }
+
     function renderTarot(d, animate) {
         const r = state.result;
         const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
         const positions = d.spreads[spread].positions;
+        const compact = isCompact(spread);
         const board = document.getElementById('tarot-board');
         board.className = 'tarot-container spread-' + SPREADS[spread].size +
-            (spread === 'celtic' ? ' spread-celtic' : '');
+            (spread === 'celtic' ? ' spread-celtic' : '') +
+            (compact ? ' board-compact' : '');
         board.innerHTML = '';
         renderYesNo(d);
         /* The Celtic Cross needs its two halves in separate boxes; every other
@@ -3822,7 +4081,9 @@
             const revealed = r.revealed[i];
 
             const wrap = document.createElement('div');
-            wrap.className = 'tarot-wrapper' + (revealed ? ' revealed' : '');
+            wrap.className = 'tarot-wrapper' + (revealed ? ' revealed' : '') +
+                (i === state.selected ? ' selected' : '');
+            wrap.dataset.pos = String(i);
 
             const frame = document.createElement('div');
             frame.className = 'tarot-card-frame';
@@ -3891,9 +4152,17 @@
                     scramble(card.querySelector('.scr-energy'), `"${t.e}"`, 900);
                 }, 400);
             };
-            card.addEventListener('click', reveal);
+            /* On the compact board a tile carries no words, so activating one
+               has to do two things: turn it if it is face down, and always make
+               it the card the detail panel is showing. */
+            const activate = () => {
+                reveal();
+                state.selected = i;
+                renderCardDetail(d);
+            };
+            card.addEventListener('click', activate);
             card.addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); }
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
             });
 
             frame.appendChild(card);
@@ -3906,9 +4175,38 @@
             plain.className = 'tarot-plain';
             plain.textContent = d.tarotPlain[c.idx];
             wrap.appendChild(plain);
+            const num = document.createElement('div');
+            num.className = 'tile-num';
+            num.setAttribute('aria-hidden', 'true');   // the card's own label already names the position
+            num.textContent = String(i + 1);
+            wrap.appendChild(num);
             (i < 6 ? cross : staff).appendChild(wrap);
         });
+
+        const detail = document.createElement('div');
+        detail.className = 'card-detail';
+        detail.id = 'card-detail';
+        board.appendChild(detail);
+        // a card revealed under one layout stays selected when the layout changes
+        if (state.selected >= r.cards.length || !r.revealed[state.selected]) {
+            const first = r.revealed.indexOf(true);
+            state.selected = first;
+        }
+        renderCardDetail(d);
     }
+
+    /* Rotating a phone, or dragging a desktop window narrow, crosses a compact
+       threshold: the board has to be laid out again, keeping every card that
+       was already turned. */
+    (function watchCompactBreakpoints() {
+        if (!window.matchMedia) return;
+        for (const q of Object.values(COMPACT_MQ)) {
+            const mq = window.matchMedia(q);
+            const onChange = () => { if (state.result) renderTarot(T[state.lang], false); };
+            if (mq.addEventListener) mq.addEventListener('change', onChange);
+            else if (mq.addListener) mq.addListener(onChange);
+        }
+    })();
 
     function announce(msg) {
         const el = document.getElementById('sr-live');

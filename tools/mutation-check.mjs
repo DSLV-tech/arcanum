@@ -100,6 +100,35 @@ const MUTATIONS = [
         apply: (s) => s.replace('{n:"Due di Bastoni"', '{n:"Asso di Bastoni"')
     },
     {
+        // As a flex item the compact cross was squeezed below its own height
+        // and the staff and detail panel were painted over it.
+        name: 'the compact Celtic board goes back to being a flex container',
+        apply: (s) => s.replace('.board-compact.spread-celtic { display: block; }',
+                                '.board-compact.spread-celtic { display: flex; flex-direction: column; }')
+    },
+    {
+        name: 'the three big Sigils are compacted too',
+        apply: (s) => s.replace(
+            "const COMPACT_MQ = { celtic: '(max-width: 1039px)', suits: '(max-width: 560px)' };",
+            "const COMPACT_MQ = { celtic: '(max-width: 1039px)', suits: '(max-width: 560px)', ppf: '(max-width: 560px)' };"
+        )
+    },
+    {
+        name: 'the detail panel is shown next to full-size cards as well',
+        apply: (s) => s.replace('            display: none;\n        }\n        .board-compact .card-detail { display: block; }',
+                                '            display: block;\n        }\n        .board-compact .card-detail { display: block; }')
+    },
+    {
+        name: 'a detail-panel arrow drops below the 44px touch target',
+        apply: (s) => s.replace('            min-width: 44px; min-height: 44px; padding: 8px 14px;',
+                                '            min-width: 30px; min-height: 30px; padding: 8px 14px;')
+    },
+    {
+        name: 'the suit accordions ship open (56 rows unrolled again)',
+        apply: (s) => s.replace("            acc.className = 'suit-acc';",
+                                "            acc.className = 'suit-acc';\n            acc.open = true;")
+    },
+    {
         name: 'Chinese zodiac ignores the lunar new year',
         apply: (s) => s.replace(
             'const lunarYear = (cny !== null && doy < cny) ? year - 1 : year;',

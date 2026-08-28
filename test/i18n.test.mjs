@@ -139,6 +139,16 @@ test('every spread declares as many positions as it draws cards', () => {
     }
 });
 
+test('only the crowded spreads are compacted on a narrow screen', () => {
+    // three big cards and a single Yes/No card already fit a phone: shrinking
+    // them would cost the drama and buy nothing
+    assert.deepEqual(Object.keys(E.COMPACT_MQ).sort(), ['celtic', 'suits']);
+    for (const [id, q] of Object.entries(E.COMPACT_MQ)) {
+        assert.ok(E.SPREADS[id], `${id} is not a spread`);
+        assert.match(q, /^\(max-width: \d+px\)$/, `${id} threshold: ${q}`);
+    }
+});
+
 test('every suit the engine can draw is named and described', () => {
     for (const [lang, d] of Object.entries(T)) {
         for (const suit of E.SUITS) {

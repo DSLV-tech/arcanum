@@ -363,3 +363,54 @@ test('narrow text hyphenates rather than being cut without a hyphen', () => {
         assert.ok(block[1].includes(sel), `${sel} can be cut without a hyphen`);
     }
 });
+
+/* ─── Il tavolo compatto ───────────────────────────────────────────────────
+   Su schermo stretto le stese numerose passano a mini-carte più un pannello
+   di dettaglio. Le regole che lo rendono utilizzabile sono poche e fragili:
+   qui sono fissate perché non si perdano in una modifica successiva. */
+
+test('the compact board stacks its blocks instead of flexing them', () => {
+    /* As a flex item the Celtic cross let itself be squeezed below its own
+       height and the staff and the detail panel landed on top of it. */
+    const rule = html.match(/\.board-compact\.spread-celtic\s*\{([^}]*)\}/);
+    assert.ok(rule, 'no compact rule for the Celtic Cross');
+    assert.match(rule[1], /display:\s*block/,
+        'the compact Celtic board must not be a flex container');
+});
+
+test('the detail panel appears only on a compact board', () => {
+    // on a full-size board the cards carry their own text; showing the panel
+    // there would print every meaning twice
+    const base = html.match(/\n\s*\.card-detail\s*\{([^}]*)\}/);
+    assert.ok(base, 'no .card-detail rule');
+    assert.match(base[1], /display:\s*none/, '.card-detail must start hidden');
+    assert.match(html, /\.board-compact\s+\.card-detail\s*\{[^}]*display:\s*block/,
+        'nothing ever reveals .card-detail');
+});
+
+test('the compact board keeps every control above the 44px touch target', () => {
+    for (const sel of ['.cd-step', '.suit-summary']) {
+        const rule = html.match(new RegExp('\\' + sel + '\\s*\\{([^}]*)\\}'));
+        assert.ok(rule, `no rule for ${sel}`);
+        const m = rule[1].match(/min-height:\s*(\d+)px/);
+        assert.ok(m, `${sel} declares no min-height`);
+        assert.ok(Number(m[1]) >= 44, `${sel} is ${m[1]}px, below the 44px target`);
+    }
+});
+
+test('the four suits are a closed accordion, not 56 more rows', () => {
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    assert.match(script, /createElement\('details'\)/,
+        'the suits must use native disclosure, which works without script');
+    assert.doesNotMatch(script, /acc\.open\s*=\s*true/,
+        'a suit that starts open defeats the point of collapsing them');
+});
+
+test('the position number under a compact tile is hidden from assistive tech', () => {
+    // the card's own aria-label already names its position; the badge would
+    // read as a bare digit after it
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const badge = script.match(/num\.className = 'tile-num';([\s\S]{0,200})/);
+    assert.ok(badge, 'no tile-num badge');
+    assert.match(badge[1], /aria-hidden/, 'the tile number is announced twice');
+});

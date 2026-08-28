@@ -130,7 +130,7 @@ export function loadEngine(locationOverrides = {}) {
     // top-level `const`/`function` bindings live in the context's lexical scope
     const names = [
         'NE', 'ARCANA_META', 'MAJOR_META', 'SUITS', 'SUIT_ELEMENT', 'SPREADS',
-        'SPREAD_IDS', 'SPREAD_DEFAULT', 'DECK_SIZE', 'DECK_DEFAULT', 'deckCount',
+        'SPREAD_IDS', 'SPREAD_DEFAULT', 'COMPACT_MQ', 'DECK_SIZE', 'DECK_DEFAULT', 'deckCount',
         'MAJOR_COUNT', 'yesNoVerdict',
         'T', 'ZODIAC_ELEMENT', 'ZODIAC_BOUNDARIES',
         'ELEMENT_BY_LIFEPATH', 'CHAKRA_BY_SOUL', 'CNY_FIRST_YEAR', 'CNY_TABLE',

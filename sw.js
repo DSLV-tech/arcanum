@@ -3,7 +3,7 @@
      fall back to cache when offline.
    - Other assets (icons, manifest, fonts): cache-first for speed/offline.
    Bump CACHE when you ship changes to force old caches to clear. */
-const CACHE = 'arcanum-v7';
+const CACHE = 'arcanum-v8';
 const ASSETS = [
   './',
   './index.html',

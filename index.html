@@ -1166,6 +1166,51 @@
         .cd-plain { font-size: 13px; line-height: 1.7; color: var(--ivory-mid); margin-top: 14px; }
         .cd-empty { font-size: 13px; line-height: 1.7; color: var(--ivory-dim); font-style: italic; text-align: center; }
 
+        /* ======= MEMORIA OPT-IN E RITORNO =======
+           La Carta del Giorno cambia ogni giorno ma finora andava riscoperta
+           ricompilando il modulo. Chi lo vuole può far ricordare la lettura a
+           questo browser — scelta esplicita, mai attiva di suo — e al ritorno
+           trova questo pannello. */
+        .welcome-back {
+            width: 100%; max-width: 460px; margin: 0 auto 32px; padding: 26px 24px;
+            background: linear-gradient(160deg, rgba(212,175,55,0.07), rgba(8,6,4,0.9));
+            border: 1px solid rgba(212,175,55,0.28);
+            text-align: center;
+        }
+        .welcome-back[hidden] { display: none; }
+        .wb-rune { font-size: 26px; color: var(--gold); text-shadow: var(--gold-glow); margin-bottom: 12px; }
+        .wb-title {
+            font-family: var(--serif-deco); font-size: 19px; font-weight: 700;
+            letter-spacing: 0.06em; color: var(--gold-bright); margin: 0 0 12px;
+            text-wrap: balance;
+        }
+        .wb-body { font-size: 13px; line-height: 1.7; color: var(--ivory-mid); margin: 0 0 22px; }
+        .wb-actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+        .wb-open {
+            font-family: var(--serif); font-size: 13px; letter-spacing: 0.16em;
+            text-transform: uppercase; min-height: 44px; padding: 13px 20px;
+            color: var(--gold-bright); background: rgba(212,175,55,0.1);
+            border: 1px solid rgba(212,175,55,0.45); cursor: pointer;
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+        }
+        .wb-open:hover { background: rgba(212,175,55,0.18); box-shadow: var(--gold-glow-sm); }
+        .wb-forget {
+            font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+            min-height: 44px; padding: 12px; cursor: pointer;
+            color: var(--ivory-dim); background: transparent;
+            border: 1px solid rgba(212,175,55,0.16);
+        }
+        .wb-forget:hover { color: var(--red-text); border-color: rgba(196,30,58,0.4); }
+
+        .remember-box { width: 100%; max-width: 460px; margin: 0 auto 22px; text-align: left; }
+        .remember-label {
+            display: flex; align-items: flex-start; gap: 12px;
+            min-height: 44px; padding: 10px 0; cursor: pointer;
+            font-family: var(--serif); font-size: 13px; line-height: 1.6; color: var(--ivory-mid);
+        }
+        .remember-label input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); cursor: pointer; }
+        .remember-note { font-size: 11px; line-height: 1.7; color: var(--ivory-dim); margin: 0 0 0 32px; }
+
         /* ======= CARTA DEL GIORNO ======= */
         .daily-card-wrap {
             width: 100%;
@@ -1607,6 +1652,43 @@
         [data-theme="manuscript"] .c-name { color: var(--ivory); }
         [data-theme="manuscript"] .dcm-frame { background: #ded0a8; border-color: rgba(92,70,38,0.5); }
         [data-theme="manuscript"] .dc-name { text-shadow: none; }
+
+        /* I pannelli aggiunti dopo — selettore di stesa, verdetto, dettaglio
+           della carta, fisarmonica dei semi, bentornato — hanno un fondo scuro
+           esplicito: sulla pergamena diventerebbero macchie nere. Qui prendono
+           la stessa carta chiara delle altre schede. */
+        [data-theme="manuscript"] .spread-picker,
+        [data-theme="manuscript"] .card-detail,
+        [data-theme="manuscript"] .suit-acc,
+        [data-theme="manuscript"] .welcome-back {
+            background: rgba(233,221,190,0.9);
+            border-color: rgba(92,70,38,0.22);
+        }
+        [data-theme="manuscript"] .welcome-back { border: 1px solid rgba(92,70,38,0.3); }
+        [data-theme="manuscript"] .card-detail { border-left-color: var(--gold-dim); }
+        [data-theme="manuscript"] .spread-btn { border-right-color: rgba(92,70,38,0.18); }
+        [data-theme="manuscript"] .spread-btn:last-child { border-right: 0; }
+        [data-theme="manuscript"] .spread-btn[aria-pressed="true"],
+        [data-theme="manuscript"] .spread-btn:hover { background: rgba(92,70,38,0.1); }
+        [data-theme="manuscript"] .suit-summary:hover { background: rgba(92,70,38,0.08); }
+        [data-theme="manuscript"] .suit-count,
+        [data-theme="manuscript"] .cd-step,
+        [data-theme="manuscript"] .wb-forget { border-color: rgba(92,70,38,0.32); }
+        [data-theme="manuscript"] .cd-step:hover:not(:disabled),
+        [data-theme="manuscript"] .wb-open:hover { background: rgba(92,70,38,0.1); }
+        [data-theme="manuscript"] .wb-open { background: rgba(212,175,55,0.16); border-color: rgba(92,70,38,0.45); }
+        [data-theme="manuscript"] .wb-rune { text-shadow: none; }
+        [data-theme="manuscript"] .cd-state.upright,
+        [data-theme="manuscript"] .yesno-badge { color: var(--gold-bright); background: rgba(212,175,55,0.16); border-color: rgba(92,70,38,0.45); }
+        [data-theme="manuscript"] .cd-state.reversed,
+        [data-theme="manuscript"] .yesno-badge.no { color: var(--red-text); background: rgba(143,45,30,0.12); border-color: rgba(143,45,30,0.45); }
+        [data-theme="manuscript"] .yesno-badge.maybe { color: var(--ivory-mid); border-color: rgba(92,70,38,0.3); }
+        [data-theme="manuscript"] .board-compact .tarot-wrapper.selected .tarot-card { outline-color: var(--gold-dim); }
+        /* Sulla pergamena il bordo della carta rovesciata veniva sovrascritto da
+           quello generico: sul tavolo compatto, dove la fascia [ ROVESCIATA ] è
+           nascosta, restava solo il simbolo capovolto a dirlo. */
+        [data-theme="manuscript"] .card-front.reversed-border { border-color: rgba(143,45,30,0.55); }
+        [data-theme="manuscript"] .card-top-bar.rev-bar { background: rgba(143,45,30,0.08); border-bottom-color: rgba(143,45,30,0.2); }
     </style>
 </head>
 <body>
@@ -1648,6 +1730,18 @@
                     <span lang="en">⚠ ARCANUM runs every calculation in your browser: enable JavaScript to get your reading.</span>
                 </p>
             </noscript>
+
+            <!-- Pannello di bentornato: compare solo se in una visita precedente
+                 hai scelto tu di far ricordare la lettura a questo browser. -->
+            <div class="welcome-back" id="welcome-back" hidden>
+                <div class="wb-rune" aria-hidden="true">⛤</div>
+                <h2 class="wb-title" id="wb-title"></h2>
+                <p class="wb-body" id="wb-body"></p>
+                <div class="wb-actions">
+                    <button type="button" class="wb-open" id="wb-open"></button>
+                    <button type="button" class="wb-forget" id="wb-forget"></button>
+                </div>
+            </div>
 
             <div class="loader-wrap" id="loader-wrap">
                 <div class="sigil-loader" aria-hidden="true"></div>
@@ -1812,6 +1906,14 @@
             <p class="section-sub" data-i18n="glossaryIntro" style="margin-top:0; margin-bottom:28px;">I termini chiave della lettura, spiegati in modo semplice.</p>
             <button class="seq-toggle" id="gloss-toggle" aria-expanded="false" aria-controls="glossary-list" data-i18n="glossaryShow">⬡ Apri il Glossario ⬡</button>
             <dl class="glossary-list" id="glossary-list" hidden></dl>
+
+            <div class="remember-box">
+                <label class="remember-label" for="remember-me">
+                    <input type="checkbox" id="remember-me">
+                    <span data-i18n="rememberLabel">Ricorda questa lettura su questo dispositivo</span>
+                </label>
+                <p class="remember-note" data-i18n="rememberNote">Nome e data di nascita restano nel tuo browser, su questo dispositivo. Nulla viene inviato a un server, e puoi cancellarli quando vuoi.</p>
+            </div>
 
             <div class="results-actions">
                 <button class="btn-share" id="btn-share" data-i18n="shareBtn">⛤ Condividi il Responso ⛤</button>
@@ -2398,6 +2500,13 @@
                 seqMajorTitle: 'Arcani Maggiori · la Sequenza Sacra',
                 seqMinorTitle: 'Arcani Minori · i Quattro Semi',
                 suitElementLabel: 'Elemento',
+                rememberLabel: 'Ricorda questa lettura su questo dispositivo',
+                rememberNote: 'Nome e data di nascita restano nel tuo browser, su questo dispositivo. Nulla viene inviato a un server, e "Purga Dati" li cancella.',
+                welcomeTitle: 'La lettura di {name} è ancora qui',
+                welcomeBody: 'La tua Carta del Giorno cambia ogni giorno: quella di oggi, {date}, ti aspetta. Nome e data sono rimasti soltanto in questo browser.',
+                welcomeOpen: '⬡ Riapri la lettura ⬡',
+                welcomeForget: '[ Dimentica questi dati ]',
+                forgotten: '✦ Dati dimenticati ✦',
                 cdEmpty: 'Tocca una carta per rivelarla: qui compare il suo significato per esteso.',
                 cdPrev: 'Carta precedente della stesa',
                 cdNext: 'Carta successiva della stesa',
@@ -2789,6 +2898,13 @@
                 seqMajorTitle: 'Major Arcana · the Sacred Sequence',
                 seqMinorTitle: 'Minor Arcana · the Four Suits',
                 suitElementLabel: 'Element',
+                rememberLabel: 'Remember this reading on this device',
+                rememberNote: 'Your name and date of birth stay in your browser, on this device. Nothing is sent to a server, and "Purge Data" clears them.',
+                welcomeTitle: 'The reading for {name} is still here',
+                welcomeBody: 'Your Card of the Day changes every day: today\'s, {date}, is waiting. Your name and date stayed in this browser alone.',
+                welcomeOpen: '⬡ Reopen the reading ⬡',
+                welcomeForget: '[ Forget this data ]',
+                forgotten: '✦ Data forgotten ✦',
                 cdEmpty: 'Tap a card to turn it: its full meaning appears here.',
                 cdPrev: 'Previous card of the spread',
                 cdNext: 'Next card of the spread',
@@ -3180,6 +3296,13 @@
                 seqMajorTitle: 'Arcanos Mayores · la Secuencia Sagrada',
                 seqMinorTitle: 'Arcanos Menores · los Cuatro Palos',
                 suitElementLabel: 'Elemento',
+                rememberLabel: 'Recordar esta lectura en este dispositivo',
+                rememberNote: 'Tu nombre y tu fecha de nacimiento se quedan en tu navegador, en este dispositivo. No se envía nada a ningún servidor, y "Purgar Datos" los borra.',
+                welcomeTitle: 'La lectura de {name} sigue aquí',
+                welcomeBody: 'Tu Carta del Día cambia cada día: la de hoy, {date}, te espera. Tu nombre y tu fecha se quedaron solo en este navegador.',
+                welcomeOpen: '⬡ Reabrir la lectura ⬡',
+                welcomeForget: '[ Olvidar estos datos ]',
+                forgotten: '✦ Datos olvidados ✦',
                 cdEmpty: 'Toca una carta para girarla: aquí aparece su significado completo.',
                 cdPrev: 'Carta anterior de la tirada',
                 cdNext: 'Carta siguiente de la tirada',
@@ -3537,6 +3660,35 @@
     function savedLang() {
         try { return localStorage.getItem('arcanum_lang'); } catch (e) { return null; }
     }
+    /* ═══════════════════════════════════════════
+       REMEMBERED READING (opt-in, this browser only)
+
+       The Card of the Day is the one thing here that changes every day, and
+       until now the only way back to it was to fill the form in again. So the
+       reading can be remembered — but a name and a date of birth are not
+       something to store because it is convenient: the box is unchecked, the
+       note says exactly where the data goes, forgetting is one click, and
+       "Purga Dati" means what it says and clears it too.
+       ═══════════════════════════════════════════ */
+    const READING_KEY = 'arcanum_reading';
+
+    function loadRemembered() {
+        try {
+            const raw = localStorage.getItem(READING_KEY);
+            if (!raw) return null;
+            const v = JSON.parse(raw);
+            // never trust storage: another tab, an old version or a hand edit
+            if (!v || !validName(String(v.n || '')) || !validDate(String(v.d || ''))) return null;
+            return v;
+        } catch (e) { return null; }
+    }
+    function storeRemembered(v) {
+        try { localStorage.setItem(READING_KEY, JSON.stringify(v)); } catch (e) { /* ignore */ }
+    }
+    function forgetRemembered() {
+        try { localStorage.removeItem(READING_KEY); } catch (e) { /* ignore */ }
+    }
+
     function storeLang(l) {
         try { localStorage.setItem('arcanum_lang', l); } catch (e) { /* ignore */ }
     }
@@ -3987,6 +4139,7 @@
         buildSpreadPicker(d);
         renderTarot(d, false);
         buildReading(d);
+        syncRemembered();   // keep the stored copy on the language and spread you left
         announce(d.spreads[id].name);
     }
 
@@ -4233,7 +4386,11 @@
             btn.classList.toggle('active', on);
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        if (state.result) renderResults(d, false); // re-render instantly, keep revealed cards
+        if (state.result) {
+            renderResults(d, false); // re-render instantly, keep revealed cards
+            syncRemembered();   // keep the stored copy on the language and spread you left
+        }
+        paintWelcome(d);
     }
 
     document.querySelectorAll('.lang-switch .lang-btn').forEach(btn => {
@@ -4398,6 +4555,7 @@
             }
 
             state.result = result;
+            syncRemembered();
 
             // ---- REVEAL RESULTS ----
             inputSec.style.opacity = '0'; inputSec.style.transform = 'scale(1.05)';
@@ -4418,6 +4576,8 @@
     function baseURL() { return location.href.split(/[?#]/)[0]; }
 
     document.getElementById('btn-restart').addEventListener('click', () => {
+        // the button promises to purge the data: a remembered reading is data
+        forgetRemembered();
         location.href = baseURL(); // clean URL, fresh form
     });
 
@@ -4435,6 +4595,8 @@
         const p = readParams();
         const n = p.get('n'), d = p.get('d');
         if (!n || !d || !validName(n) || !validDate(d)) return;
+        const wb = document.getElementById('welcome-back');
+        if (wb) wb.hidden = true;      // a shared link outranks what this browser remembers
         /* A shared reading is a promise: whoever opens the link must see the
            cards the sender saw. Links made before the Minor Arcana carry no
            version, so they are replayed on the 22-card deck they were drawn on. */
@@ -4517,6 +4679,75 @@
     }
 
     document.getElementById('btn-share').addEventListener('click', doShare);
+
+    /* ═══════════════════════════════════════════
+       REMEMBER / FORGET
+       ═══════════════════════════════════════════ */
+    const rememberBox = document.getElementById('remember-me');
+
+    function rememberedPayload() {
+        const r = state.result;
+        if (!r) return null;
+        const v = { n: r.name, d: r.dob, lang: state.lang, deck: r.deck, s: state.spread };
+        if (r.compat) { v.n2 = r.name2; v.d2 = r.dob2; }
+        return v;
+    }
+    function syncRemembered() {
+        if (!rememberBox || !rememberBox.checked) return;
+        const v = rememberedPayload();
+        if (v) storeRemembered(v);
+    }
+    if (rememberBox) {
+        rememberBox.addEventListener('change', () => {
+            if (rememberBox.checked) syncRemembered();
+            else forgetRemembered();
+        });
+    }
+
+    function paintWelcome(d) {
+        const box = document.getElementById('welcome-back');
+        if (!box) return;
+        const v = loadRemembered();
+        // the panel belongs to the form: a permalink or a fresh reading hides it
+        if (!v || state.result) { box.hidden = true; return; }
+        box.hidden = false;
+        const first = String(v.n).trim().split(/\s+/)[0];
+        document.getElementById('wb-title').textContent = fill(d.ui.welcomeTitle, { name: first.toUpperCase() });
+        document.getElementById('wb-body').textContent =
+            fill(d.ui.welcomeBody, { date: new Date().toLocaleDateString(d.locale) });
+        document.getElementById('wb-open').textContent = d.ui.welcomeOpen;
+        document.getElementById('wb-forget').textContent = d.ui.welcomeForget;
+    }
+
+    (function wireWelcome() {
+        const open = document.getElementById('wb-open');
+        const forget = document.getElementById('wb-forget');
+        if (open) open.addEventListener('click', () => {
+            const v = loadRemembered();
+            if (!v) return;
+            state.deck = v.deck === 'major' ? 'major' : DECK_DEFAULT;
+            state.spread = SPREADS[v.s] ? v.s : SPREAD_DEFAULT;
+            if (v.lang && T[v.lang]) setLang(v.lang);
+            document.getElementById('fullName').value = v.n;
+            document.getElementById('birthDate').value = v.d;
+            if (v.n2 && v.d2 && validName(v.n2) && validDate(v.d2)) {
+                if (!compatActive) compatToggle.click();
+                document.getElementById('fullName2').value = v.n2;
+                document.getElementById('birthDate2').value = v.d2;
+            }
+            if (rememberBox) rememberBox.checked = true;
+            document.getElementById('welcome-back').hidden = true;
+            if (typeof form.requestSubmit === 'function') form.requestSubmit();
+            else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        });
+        if (forget) forget.addEventListener('click', () => {
+            forgetRemembered();
+            if (rememberBox) rememberBox.checked = false;
+            document.getElementById('welcome-back').hidden = true;
+            showToast(T[state.lang].ui.forgotten);
+            document.getElementById('fullName').focus();
+        });
+    })();
 
     /* ═══════════════════════════════════════════
        THEME SWITCHING

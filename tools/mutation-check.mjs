@@ -129,6 +129,37 @@ const MUTATIONS = [
                                 "            acc.className = 'suit-acc';\n            acc.open = true;")
     },
     {
+        name: 'the remember box ships ticked (name and DOB stored unasked)',
+        apply: (s) => s.replace('<input type="checkbox" id="remember-me">',
+                                '<input type="checkbox" id="remember-me" checked>')
+    },
+    {
+        name: '"Purga Dati" leaves the remembered name in storage',
+        apply: (s) => s.replace(
+            '        // the button promises to purge the data: a remembered reading is data\n        forgetRemembered();\n', '')
+    },
+    {
+        name: 'a stored reading is trusted without validation',
+        apply: (s) => s.replace(
+            "            if (!v || !validName(String(v.n || '')) || !validDate(String(v.d || ''))) return null;",
+            '            if (!v) return null;')
+    },
+    {
+        name: 'an Italian template glues a preposition onto an article again',
+        apply: (s) => s.replace('mentre alle spalle si allontana {k3}',
+                                'mentre alle spalle resta indietro il {k3}')
+    },
+    {
+        name: 'a card key loses its capital and reads as a typo mid-sentence',
+        apply: (s) => s.replace('"Il Seme del Fuoco","La Visione"',
+                                '"il Seme del Fuoco","La Visione"')
+    },
+    {
+        name: 'a reading template picks up a double space',
+        apply: (s) => s.replace('Il Passato porta {k0}; il Presente',
+                                'Il Passato porta {k0};  il Presente')
+    },
+    {
         name: 'Chinese zodiac ignores the lunar new year',
         apply: (s) => s.replace(
             'const lunarYear = (cny !== null && doy < cny) ? year - 1 : year;',

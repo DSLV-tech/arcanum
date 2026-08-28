@@ -18,6 +18,7 @@ Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocch
 - **La Lettura** — sintesi interpretativa che collega i quattro numeri tra loro (direzione vs manifestazione, anima vs personalità) e intreccia le carte estratte in un'unica narrazione, con un testo dedicato per ogni stesa (appare dopo aver girato tutte le carte)
 - **Analisi di Compatibilità** — Score vibrazionale tra due soggetti (opzionale)
 - **Il Codice degli Arcani** — la Sequenza Sacra 0→XXI con la chiave esoterica di ogni arcano (tradizione egizio-occulta) e la **frase iniziatica** che le lega in un unico racconto del cammino dell'anima, seguita dai quattro semi dei Minori **a fisarmonica**: chiusi mostrano seme, elemento, ambito e numero di carte, e si apre solo quello che interessa (`<details>` nativo, quindi funziona da tastiera e viene annunciato come espandibile senza una riga di script). Ogni arcano estratto e la Carta del Giorno hanno anche una sintesi "In chiaro"
+- **Memoria opt-in e ritorno quotidiano** — la Carta del Giorno cambia ogni giorno ma finora andava riscoperta ricompilando il modulo. Una casella (mai spuntata di suo) fa ricordare la lettura a **questo** browser: al ritorno un pannello ti accoglie con la data di oggi e riapre la lettura nella lingua e nella stesa che avevi lasciato. Nome e data non lasciano il dispositivo, "Dimentica questi dati" li cancella subito e **"Purga Dati" li cancella davvero**
 - **Multilingua IT / EN / ES** — selettore in alto a destra, rilevamento automatico dalle preferenze di lingua del browser e memoria della scelta
 - **Doppio tema** — ⛤ *Occult / Dark* e ❦ *Manoscritto Alchemico*, commutabili a runtime e persistenti
 - **Glossario Esoterico** — sezione collassabile che spiega in linguaggio semplice i termini della lettura (Sentiero di Vita, Espressione, Arcani, Chakra…), in tutte e tre le lingue
@@ -34,6 +35,7 @@ Un calcolatore esoterico interattivo che combina numerologia pitagorica, tarocch
 - **Una sola soglia per il tavolo compatto**: i breakpoint vivono in `COMPACT_MQ` nel JS, che assegna al tavolo la classe `board-compact`; il CSS reagisce alla classe. Così il momento in cui il tavolo si rimpicciolisce e il momento in cui compare il pannello di dettaglio non possono divergere.
 - Animazioni ottimizzate: particelle scalate sul viewport, pausa automatica a tab nascosta, rispetto di `prefers-reduced-motion`.
 - Accessibilità di livello **WCAG AAA** come standard: contrasto testo ≥7:1 su entrambi i temi, target touch ≥44px, interlinea ≥1.5, heading semantici, label collegate, navigazione da tastiera dei tarocchi, `aria-live` sul loader, `prefers-reduced-motion`, validazione degli input.
+- **Nessuna raccolta di dati**: l'unica cosa che può essere conservata è la lettura che *tu* chiedi di ricordare, in `localStorage`, su quel solo dispositivo, cancellabile da due punti dell'interfaccia. Restano lì anche tema e lingua. Nient'altro viene scritto, e nulla raggiunge un server.
 - **Disclaimer** in tutte e tre le lingue nel footer, quindi visibile sia sulla schermata di input sia sulla lettura: opera creativa a scopo ricreativo, non consulenza medica, psicologica, legale o finanziaria.
 - Meta tag SEO / Open Graph inclusi.
 - **PWA installabile e offline**: `manifest.webmanifest` + service worker (`sw.js`) e icone. Una volta pubblicata su HTTPS, l'app può essere "aggiunta alla schermata Home" e funziona senza connessione.
@@ -64,6 +66,10 @@ npm test
 ```
 
 I test caricano il vero `<script>` di `index.html` in un contesto `vm` con un DOM stub, quindi non possono divergere dall'app: se lo script solleva un'eccezione al caricamento, la suite fallisce subito. Coprono numerologia, zodiaco occidentale e cinese, estrazioni delle carte (uniformità con chi-quadro su tutte e 78, determinismo, collisioni, fedeltà del mazzo storico), il verdetto Sì/No e il suo ribaltamento, la corrispondenza fra carte estratte e posizioni dichiarate da ogni stesa, validazione, parità dei tre dizionari, permalink e integrità degli asset.
+
+La suite comprende un **correttore di bozze automatico** (`test/copy.test.mjs`): costruisce ogni frase che l'app può davvero produrre — ciascun segnaposto riempito a turno con ognuna delle 78 chiavi, dritta e rovesciata, nelle tre lingue, oltre alla Carta del Giorno e alla lettura numerologica — e la rilegge come farebbe un correttore: segnaposto rimasti, spazi doppi, spazio prima della punteggiatura, parole ripetute e **preposizioni non articolate**. Sono oltre quattromila frasi in un decimo di secondo. È il test che avrebbe intercettato subito `parla di l'alleanza`: la frase è corretta nel sorgente e sbagliata solo per alcune delle 78 carte possibili.
+
+> Nota per chi lo estende: i confini di parola vanno espressi con `\p{L}`, non con `\b`. In JavaScript `\w` si ferma all'ASCII, quindi `actúa el triunfo` contiene un `\b` proprio davanti alla sua ultima `a` e una regola basata su `\b` ci legge una preposizione che non c'è — e all'inverso non vede `porta la`. Il primo falso positivo l'ha prodotto questo test alla sua prima esecuzione.
 
 ```bash
 npm run test:mutation

@@ -414,3 +414,53 @@ test('the position number under a compact tile is hidden from assistive tech', (
     assert.ok(badge, 'no tile-num badge');
     assert.match(badge[1], /aria-hidden/, 'the tile number is announced twice');
 });
+
+/* ─── La lettura ricordata ─────────────────────────────────────────────────
+   Nome e data di nascita finiscono in localStorage solo se lo chiedi tu. Le
+   quattro proprietà che rendono accettabile quella scelta sono verificate
+   qui, perché sono esattamente quelle che una modifica distratta erode. */
+
+test('remembering a reading is opt-in, never the default', () => {
+    const box = html.match(/<input type="checkbox" id="remember-me"[^>]*>/);
+    assert.ok(box, 'no remember control');
+    assert.doesNotMatch(box[0], /\bchecked\b/,
+        'the box ships ticked: a name and a date would be stored without being asked for');
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    assert.doesNotMatch(script, /rememberBox\.checked\s*=\s*true;\s*\n\s*storeRemembered/,
+        'nothing may tick the box on the user’s behalf and store in the same breath');
+});
+
+test('purging the data purges the remembered reading too', () => {
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const handler = script.match(/getElementById\('btn-restart'\)\.addEventListener\('click',[\s\S]{0,300}?\}\);/);
+    assert.ok(handler, 'no restart handler');
+    assert.match(handler[0], /forgetRemembered\(\)/,
+        '"Purge Data" reloads the page but leaves the stored name behind');
+});
+
+test('a forget control is always within reach', () => {
+    assert.match(html, /id="wb-forget"/, 'the welcome panel offers no way to forget');
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const handler = script.match(/forget\.addEventListener\('click',[\s\S]*?\n        \}\);/);
+    assert.ok(handler, 'the forget button is never wired up');
+    assert.match(handler[0], /forgetRemembered\(\)/, 'the forget button does not clear storage');
+});
+
+test('what comes back out of storage is validated, not trusted', () => {
+    // another tab, an older version or a hand-edited value all land here
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const fn = script.match(/function loadRemembered\(\)[\s\S]*?\n    \}/);
+    assert.ok(fn, 'no loadRemembered');
+    assert.match(fn[0], /validName\(/, 'a stored name is used without validation');
+    assert.match(fn[0], /validDate\(/, 'a stored date is used without validation');
+    assert.match(fn[0], /catch/, 'a corrupt stored value would throw on load');
+});
+
+test('the remember note says where the data goes, in every language', () => {
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const notes = [...script.matchAll(/rememberNote: '([^']*)'/g)].map((m) => m[1]);
+    assert.equal(notes.length, 3, 'expected one note per language');
+    for (const n of notes) {
+        assert.ok(n.length > 60, `too vague to be informed consent: ${n}`);
+    }
+});

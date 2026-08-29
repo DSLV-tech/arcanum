@@ -464,3 +464,23 @@ test('the remember note says where the data goes, in every language', () => {
         assert.ok(n.length > 60, `too vague to be informed consent: ${n}`);
     }
 });
+
+test('a permalink pasted into an open tab is acted on', () => {
+    /* Same-document navigation: without this the recipient sees their own old
+       reading and concludes the link is broken. */
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const handler = script.match(/addEventListener\('hashchange',[\s\S]*?\n    \}\);/);
+    assert.ok(handler, 'nothing listens for hashchange');
+    assert.match(handler[0], /location\.reload\(\)/, 'the handler never opens the shared reading');
+    // every section chip in the nav is a fragment too, and fires the same event
+    assert.match(handler[0], /validName\(n\)[\s\S]*validDate\(d\)/,
+        'the handler would reload on every anchor click');
+});
+
+test('the Yes/No spread is the only one that takes a question', () => {
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    assert.match(script, /yesno:\s*\{[^}]*asks:\s*true/, 'Yes/No no longer declares asks');
+    // the flag, not the spread's name, is what gates the question everywhere
+    assert.doesNotMatch(script, /spread === 'yesno'|id === 'yesno'/,
+        'a hard-coded name would drift from the flag');
+});

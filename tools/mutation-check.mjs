@@ -44,8 +44,8 @@ const MUTATIONS = [
     {
         name: 'name seed as a character sum (anagrams collide)',
         apply: (s) => s.replace(
-            "            : 'sigils#' + key);",
-            "            : (name.split('').reduce((a,c)=>a+c.charCodeAt(0),0) >>> 0));"
+            '        const key = personKey(name, dob);',
+            '        const key = String(name.split("").reduce((a,c)=>a+c.charCodeAt(0),0));'
         )
     },
     {
@@ -60,15 +60,15 @@ const MUTATIONS = [
     {
         name: 'the three-card seed is qualified by its spread (old readings change)',
         apply: (s) => s.replace(
-            "        return hash32(spread && spread !== SPREAD_DEFAULT\n            ? 'sigils#' + spread + '#' + key\n            : 'sigils#' + key);",
-            "        return hash32('sigils#' + (spread || SPREAD_DEFAULT) + '#' + key);"
+            "        if (!spread || spread === SPREAD_DEFAULT) return hash32('sigils#' + key);",
+            "        if (!spread) return hash32('sigils#' + key);"
         )
     },
     {
         name: 'every spread draws from the same seed (four identical readings)',
         apply: (s) => s.replace(
-            "            ? 'sigils#' + spread + '#' + key",
-            "            ? 'sigils#' + key"
+            "            : 'sigils#' + spread + '#' + key);",
+            "            : 'sigils#' + key);"
         )
     },
     {
@@ -158,6 +158,49 @@ const MUTATIONS = [
         name: 'a reading template picks up a double space',
         apply: (s) => s.replace('Il Passato porta {k0}; il Presente',
                                 'Il Passato porta {k0};  il Presente')
+    },
+    {
+        // one card for life: every question the same person ever asked got the
+        // same answer, which is not an oracle
+        name: 'the Yes/No draw ignores the question',
+        apply: (s) => s.replace(
+            "        const q = (SPREADS[spread] && SPREADS[spread].asks) ? normalizeQuestion(question) : '';",
+            "        const q = '';")
+    },
+    {
+        name: 'the question leaks into the other spreads',
+        apply: (s) => s.replace(
+            "        const q = (SPREADS[spread] && SPREADS[spread].asks) ? normalizeQuestion(question) : '';",
+            '        const q = normalizeQuestion(question);')
+    },
+    {
+        name: 'punctuation makes the same question a different one',
+        apply: (s) => s.replace(
+            "            .replace(/^[\"'«»“”\\s]+|[\"'«»“”\\s?!.…]+$/g, '');",
+            "            .replace(/^\\s+|\\s+$/g, '');")
+    },
+    {
+        name: 'the oracle goes back to saying yes half the time',
+        apply: (s) => s.replace(
+            '        swords:    [ 1, 0,-1, 0,-1, 1,-1,-1,-1,-1,-1,-1, 0, 0],',
+            '        swords:    [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],')
+    },
+    {
+        name: 'the Celtic reading goes back to all-or-nothing',
+        apply: (s) => s.replace(
+            "        celtic: { count: 10, size: 'sm', stages: [6, 10], templates: ['readingCeltic', 'readingCelticStaff'] },",
+            "        celtic: { count: 10, size: 'sm' },")
+    },
+    {
+        name: 'a pasted permalink is ignored in an open tab',
+        apply: (s) => s.replace("    window.addEventListener('hashchange', () => {",
+                                "    window.addEventListener('hashchange_disabled', () => {")
+    },
+    {
+        name: 'the hashchange handler reloads on every navigation anchor',
+        apply: (s) => s.replace(
+            "        if (!n || !d || !validName(n) || !validDate(d)) return;   // #sec-tarot and friends",
+            '        if (false) return;')
     },
     {
         name: 'Chinese zodiac ignores the lunar new year',

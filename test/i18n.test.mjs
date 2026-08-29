@@ -160,20 +160,35 @@ test('every suit the engine can draw is named and described', () => {
     }
 });
 
-test('the reading templates carry one placeholder per drawn card', () => {
-    const expected = {
-        ppf: ['readingTarot', 3], suits: ['readingSuits', 4],
-        celtic: ['readingCeltic', 10], yesno: ['readingYesNo', 1]
-    };
-    for (const [id, [key, n]] of Object.entries(expected)) {
-        assert.equal(E.SPREADS[id].count, n, `${id} draws ${E.SPREADS[id].count}, not ${n}`);
+test('the reading templates account for every drawn card, once', () => {
+    /* A spread may tell its reading in stages — the Celtic Cross writes the
+       cross first and the staff when it is turned — but between them the
+       stages must name every card exactly once: a card in no stage is drawn
+       and never read, and a card in two is read twice. */
+    const single = { ppf: 'readingTarot', suits: 'readingSuits', yesno: 'readingYesNo' };
+    for (const [id, spec] of Object.entries(E.SPREADS)) {
+        const templates = spec.templates || [single[id]];
+        const stages = spec.stages || [spec.count];
+        assert.equal(templates.length, stages.length, `${id}: a stage without a template`);
+        assert.equal(stages[stages.length - 1], spec.count,
+            `${id}: the last stage must cover the whole spread`);
         for (const [lang, d] of Object.entries(T)) {
-            for (let i = 0; i < n; i++) {
-                assert.ok(d.ui[key].includes(`{k${i}}`),
-                    `${lang}.ui.${key} never places {k${i}}`);
+            const seen = new Set();
+            templates.forEach((key, s) => {
+                const tpl = d.ui[key];
+                assert.ok(tpl, `${lang}.ui.${key} missing`);
+                const from = s === 0 ? 0 : stages[s - 1];
+                for (let i = from; i < stages[s]; i++) {
+                    assert.ok(tpl.includes(`{k${i}}`), `${lang}.ui.${key} never places {k${i}}`);
+                    assert.ok(!seen.has(i), `${lang}: card ${i} is read twice in ${id}`);
+                    seen.add(i);
+                }
+            });
+            assert.equal(seen.size, spec.count, `${lang}: ${id} leaves a card unread`);
+            for (const key of templates) {
+                assert.ok(!d.ui[key].includes(`{k${spec.count}}`),
+                    `${lang}.ui.${key} places more cards than ${id} draws`);
             }
-            assert.ok(!d.ui[key].includes(`{k${n}}`),
-                `${lang}.ui.${key} places more cards than ${id} draws`);
         }
     }
 });

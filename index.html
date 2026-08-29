@@ -999,6 +999,37 @@
             .spread-btn:nth-child(even) { border-right: 0; }
             .spread-btn:nth-child(-n+2) { border-bottom: 1px solid rgba(212,175,55,0.18); }
         }
+        .question-box { width: 100%; max-width: 520px; margin: 0 auto 26px; }
+        .question-box[hidden] { display: none; }
+        .question-label {
+            display: block; font-family: var(--serif); font-size: 11px;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--ivory-dim); margin-bottom: 10px; text-align: center;
+        }
+        .question-row { display: flex; gap: 10px; }
+        .question-row input {
+            flex: 1; min-width: 0; min-height: 44px; padding: 12px 14px;
+            font-family: var(--mono); font-size: 14px; color: var(--ivory);
+            background: rgba(8,6,4,0.8); border: 1px solid rgba(212,175,55,0.28);
+        }
+        .question-row input::placeholder { color: var(--ivory-dim); opacity: 0.6; }
+        .question-row input:focus { outline: none; border-color: var(--gold); box-shadow: var(--gold-glow-sm); }
+        .question-btn {
+            font-family: var(--serif); font-size: 12px; letter-spacing: 0.16em;
+            text-transform: uppercase; min-height: 44px; padding: 12px 20px;
+            color: var(--gold-bright); background: rgba(212,175,55,0.1);
+            border: 1px solid rgba(212,175,55,0.4); cursor: pointer; white-space: nowrap;
+        }
+        .question-btn:hover { background: rgba(212,175,55,0.2); }
+        .question-note {
+            font-size: 11px; line-height: 1.7; color: var(--ivory-dim);
+            margin: 12px 0 0; text-align: center;
+        }
+        @media (max-width: 480px) {
+            .question-row { flex-direction: column; }
+            .question-btn { width: 100%; }
+        }
+
         .deck-note {
             text-align: center; font-size: 11px; line-height: 1.6;
             color: var(--ivory-dim); max-width: 620px; margin: 34px auto 0;
@@ -1687,6 +1718,11 @@
         /* Sulla pergamena il bordo della carta rovesciata veniva sovrascritto da
            quello generico: sul tavolo compatto, dove la fascia [ ROVESCIATA ] è
            nascosta, restava solo il simbolo capovolto a dirlo. */
+        [data-theme="manuscript"] .question-row input {
+            background: rgba(255,252,244,0.75); border-color: rgba(92,70,38,0.35); color: var(--ivory);
+        }
+        [data-theme="manuscript"] .question-btn { background: rgba(212,175,55,0.16); border-color: rgba(92,70,38,0.45); }
+        [data-theme="manuscript"] .question-btn:hover { background: rgba(92,70,38,0.1); }
         [data-theme="manuscript"] .card-front.reversed-border { border-color: rgba(143,45,30,0.55); }
         [data-theme="manuscript"] .card-top-bar.rev-bar { background: rgba(143,45,30,0.08); border-bottom-color: rgba(143,45,30,0.2); }
     </style>
@@ -1873,6 +1909,16 @@
             </div>
             <div class="spread-picker" role="group" id="spread-picker"></div>
             <p class="spread-hint" id="spread-hint"></p>
+            <!-- La domanda entra nel seme: stessa domanda, stessa carta, sempre.
+                 Compare solo quando la stesa è quella che una domanda la esige. -->
+            <form class="question-box" id="question-box" hidden>
+                <label class="question-label" for="yesno-question" data-i18n="questionLabel">La tua domanda</label>
+                <div class="question-row">
+                    <input type="text" id="yesno-question" maxlength="140" autocomplete="off" data-i18n-ph="questionPh">
+                    <button type="submit" class="question-btn" data-i18n="questionAsk">Chiedi</button>
+                </div>
+                <p class="question-note" data-i18n="questionNote"></p>
+            </form>
             <div class="tarot-instruction" data-i18n="tarotInstruction">
                 Interagisci con i dorsi in successione per rivelare i tuoi Arcani
             </div>
@@ -2165,14 +2211,19 @@
     /* `pol` is the card's answer-polarity, used only by the Yes/No spread:
        +1 favourable, 0 conditional, -1 unfavourable. A reversal flips the sign,
        so a reversed Sun answers "no" and a reversed Tower answers "yes". It is
-       language-neutral on purpose — the verdict must not depend on the wording. */
+       language-neutral on purpose — the verdict must not depend on the wording.
+
+       Three Majors sit at 0 against first instinct. The Hierophant counsels,
+       the Lovers put a choice in front of you and the Wheel turns: none of the
+       three says yes, they say "that is not the question". Reading them as
+       assent is what tilted the oracle optimistic. */
     const MAJOR_META = [
         { id: "0",     sym: "🃏", pol:  0 }, { id: "I",    sym: "⚗️", pol:  1 },
         { id: "II",    sym: "🌙", pol:  0 }, { id: "III",  sym: "🌿", pol:  1 },
-        { id: "IV",    sym: "♜",  pol:  1 }, { id: "V",    sym: "⛪", pol:  1 },
-        { id: "VI",    sym: "⚖️", pol:  1 }, { id: "VII",  sym: "🐎", pol:  1 },
+        { id: "IV",    sym: "♜",  pol:  1 }, { id: "V",    sym: "⛪", pol:  0 },
+        { id: "VI",    sym: "⚖️", pol:  0 }, { id: "VII",  sym: "🐎", pol:  1 },
         { id: "VIII",  sym: "🦁", pol:  1 }, { id: "IX",   sym: "🕯️", pol:  0 },
-        { id: "X",     sym: "☸️", pol:  1 }, { id: "XI",   sym: "⚖️", pol:  0 },
+        { id: "X",     sym: "☸️", pol:  0 }, { id: "XI",   sym: "⚖️", pol:  0 },
         { id: "XII",   sym: "🔄", pol: -1 }, { id: "XIII", sym: "🌑", pol: -1 },
         { id: "XIV",   sym: "🌊", pol:  1 }, { id: "XV",   sym: "⛓️", pol: -1 },
         { id: "XVI",   sym: "⚡",  pol: -1 }, { id: "XVII", sym: "✨", pol:  1 },
@@ -2189,11 +2240,15 @@
     const SUIT_SYM   = { wands: '🪄', cups: '🏆', swords: '⚔️', pentacles: '🪙' };
     const SUIT_ELEMENT = { wands: 'fire', cups: 'water', swords: 'air', pentacles: 'earth' };
     const RANK_ID = ['A','2','3','4','5','6','7','8','9','10','♟','♞','♛','♚'];
+    /*                 A   2   3   4   5   6   7   8   9  10   P  Kn   Q   K
+       Fanti e Cavalieri sono messaggi e movimenti: annunciano, non decidono, e
+       stanno a 0 in ogni seme tranne le Spade, dove anche la notizia arriva
+       tagliente. Il Sei di Coppe guarda indietro, quindi neanche lui risponde. */
     const MINOR_POL = {
-        wands:     [ 1, 0, 1, 1,-1, 1, 0, 1, 0,-1, 1, 0, 1, 1],
-        cups:      [ 1, 1, 1,-1,-1, 1,-1, 0, 1, 1, 1, 1, 1, 1],
-        swords:    [ 1, 0,-1, 0,-1, 1,-1,-1,-1,-1, 0, 0, 0, 1],
-        pentacles: [ 1, 0, 1,-1,-1, 1, 0, 1, 1, 1, 1, 0, 1, 1]
+        wands:     [ 1, 0, 1, 1,-1, 1, 0, 1, 0,-1, 0, 0, 1, 1],
+        cups:      [ 1, 1, 1,-1,-1, 0,-1, 0, 1, 1, 0, 0, 1, 1],
+        swords:    [ 1, 0,-1, 0,-1, 1,-1,-1,-1,-1,-1,-1, 0, 0],
+        pentacles: [ 1, 0, 1,-1,-1, 1, 0, 1, 1, 1, 0, 0, 1, 1]
     };
 
     /* 22 Major Arcana followed by the 56 Minor: index 22 opens the Wands, 36 the
@@ -2220,10 +2275,15 @@
     /* The spreads. `count` is how many cards are drawn; the position labels and
        the interpretive sentence live in the dictionaries, keyed by the same id. */
     const SPREADS = {
+        /* `stages` is how much of the reading each turn of the spread unlocks.
+           Ten cards before a single sentence appears is a wall, especially on a
+           phone: the cross earns its own paragraph, the staff completes it. */
         ppf:    { count: 3,  size: 'lg' },
         suits:  { count: 4,  size: 'md' },
-        celtic: { count: 10, size: 'sm' },
-        yesno:  { count: 1,  size: 'lg' }
+        celtic: { count: 10, size: 'sm', stages: [6, 10], templates: ['readingCeltic', 'readingCelticStaff'] },
+        // `asks` is the one spread that takes a question — the flag, rather than
+        // a check on the name, is what keeps the question out of the others
+        yesno:  { count: 1,  size: 'lg', asks: true }
     };
     const SPREAD_DEFAULT = 'ppf';
     const SPREAD_IDS = Object.keys(SPREADS);
@@ -2332,15 +2392,33 @@
 
     /* The two seeds are named functions rather than inline expressions so the
        test suite exercises the real derivation instead of reproducing it. */
+    /* Two questions worded the same are the same question: an oracle that
+       answered differently for a trailing question mark would be a random
+       number generator with a costume on. */
+    function normalizeQuestion(q) {
+        return String(q || '').trim().toLowerCase()
+            .replace(/\s+/g, ' ')
+            .replace(/^["'«»“”\s]+|["'«»“”\s?!.…]+$/g, '');
+    }
+
     /* The three-card spread keeps its original, unqualified seed: prefixing it
        with the spread name would have changed every reading ever shared. The
        other spreads are new, so they take the qualified form and each one draws
-       its own independent cards for the same person. */
-    function sigilSeed(name, dob, spread) {
+       its own independent cards for the same person.
+
+       Yes/No takes one thing more. Without it the same person drew the same
+       card for the rest of their life, so every question they ever asked got
+       the same answer — an oracle that answers once is not an oracle. With the
+       question in the seed the answer is still fixed (ask again, get the same
+       card; share the link, your friend sees the same card) but it is fixed
+       to the question, which is what determinism should mean here. */
+    function sigilSeed(name, dob, spread, question) {
         const key = personKey(name, dob);
-        return hash32(spread && spread !== SPREAD_DEFAULT
-            ? 'sigils#' + spread + '#' + key
-            : 'sigils#' + key);
+        if (!spread || spread === SPREAD_DEFAULT) return hash32('sigils#' + key);
+        const q = (SPREADS[spread] && SPREADS[spread].asks) ? normalizeQuestion(question) : '';
+        return hash32(q
+            ? 'sigils#' + spread + '#q:' + q + '#' + key
+            : 'sigils#' + spread + '#' + key);
     }
     function dailySeed(name, dob, date) {
         const dayKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
@@ -2491,7 +2569,8 @@
                 deckLegacyNote: 'Lettura aperta da un link creato prima degli Arcani Minori: per fedeltà usa il mazzo originale di 22 carte.',
                 deckFullNote: 'Mazzo completo — 78 arcani: 22 Maggiori e 56 Minori.',
                 readingSuits: "Nei Bastoni l'azione porta {k0}; nelle Coppe il sentimento chiede {k1}; nelle Spade la mente incontra {k2}; nei Denari la materia offre {k3}. Quattro ambiti di una sola vita: guarda quale ti sta chiedendo attenzione per primo.",
-                readingCeltic: "Al centro della questione sta {k0}; ciò che la attraversa porta {k1}. Come fondamento, più in basso, agisce {k2}, mentre alle spalle si allontana {k3}. In alto brilla {k4}, ciò a cui aspiri, e davanti si avvicina {k5}. Tu stesso ti presenti come {k6}, l'ambiente intorno mostra {k7}, e tra speranze e timori si muove {k8}. L'esito verso cui tutto converge porta {k9}: non una sentenza, ma la direzione attuale delle cose.",
+                readingCeltic: "Al centro della questione sta {k0}; ciò che la attraversa porta {k1}. Come fondamento, più in basso, agisce {k2}, mentre alle spalle si allontana {k3}. In alto brilla {k4}, ciò a cui aspiri, e davanti si avvicina {k5}.",
+                readingCelticStaff: "Tu stesso ti presenti come {k6}, l'ambiente intorno mostra {k7}, e tra speranze e timori si muove {k8}. L'esito verso cui tutto converge porta {k9}: non una sentenza, ma la direzione attuale delle cose.",
                 readingYesNo: "{verdict} La carta che risponde porta {k0}. Una sola carta non decide al posto tuo: descrive il vento che spira sulla domanda.",
                 yesLabel: 'SÌ', noLabel: 'NO', maybeLabel: 'DIPENDE',
                 yesNoYes: 'La risposta pende verso il sì.',
@@ -2500,6 +2579,11 @@
                 seqMajorTitle: 'Arcani Maggiori · la Sequenza Sacra',
                 seqMinorTitle: 'Arcani Minori · i Quattro Semi',
                 suitElementLabel: 'Elemento',
+                questionLabel: 'La tua domanda',
+                questionPh: '— devo accettare quella proposta? —',
+                questionAsk: 'Chiedi',
+                questionNote: 'La stessa domanda riceve sempre la stessa carta: chiedere due volte non fa cambiare idea all\'oracolo. Cambia la domanda, e cambia il responso.',
+                questionSame: 'La domanda non è cambiata: il responso resta questo.',
                 rememberLabel: 'Ricorda questa lettura su questo dispositivo',
                 rememberNote: 'Nome e data di nascita restano nel tuo browser, su questo dispositivo. Nulla viene inviato a un server, e "Purga Dati" li cancella.',
                 welcomeTitle: 'La lettura di {name} è ancora qui',
@@ -2889,7 +2973,8 @@
                 deckLegacyNote: 'This reading came from a link made before the Minor Arcana: it keeps faith with the original 22-card deck.',
                 deckFullNote: 'Full deck — 78 arcana: 22 Major and 56 Minor.',
                 readingSuits: "In Wands, action brings {k0}; in Cups, feeling asks for {k1}; in Swords, the mind meets {k2}; in Pentacles, matter offers {k3}. Four domains of one life: notice which is asking for you first.",
-                readingCeltic: "At the heart of the matter stands {k0}, crossed by {k1}. Beneath it, as its foundation, works {k2}, while behind you recedes {k3}. Above shines {k4}, what you are aiming at, and ahead approaches {k5}. You yourself stand as {k6}, the setting around you answers with {k7}, and between hope and fear moves {k8}. The outcome everything converges on carries {k9}: not a sentence, but the present direction of things.",
+                readingCeltic: "At the heart of the matter stands {k0}, crossed by {k1}. Beneath it, as its foundation, works {k2}, while behind you recedes {k3}. Above shines {k4}, what you are aiming at, and ahead approaches {k5}.",
+                readingCelticStaff: "You yourself stand as {k6}, the setting around you answers with {k7}, and between hope and fear moves {k8}. The outcome everything converges on carries {k9}: not a sentence, but the present direction of things.",
                 readingYesNo: "{verdict} The answering card carries {k0}. One card does not decide for you: it describes the wind blowing on the question.",
                 yesLabel: 'YES', noLabel: 'NO', maybeLabel: 'IT DEPENDS',
                 yesNoYes: 'The answer leans towards yes.',
@@ -2898,6 +2983,11 @@
                 seqMajorTitle: 'Major Arcana · the Sacred Sequence',
                 seqMinorTitle: 'Minor Arcana · the Four Suits',
                 suitElementLabel: 'Element',
+                questionLabel: 'Your question',
+                questionPh: '— should I take that offer? —',
+                questionAsk: 'Ask',
+                questionNote: 'The same question always draws the same card: asking twice will not make the oracle reconsider. Change the question to change the answer.',
+                questionSame: 'The question has not changed, so neither has the answer.',
                 rememberLabel: 'Remember this reading on this device',
                 rememberNote: 'Your name and date of birth stay in your browser, on this device. Nothing is sent to a server, and "Purge Data" clears them.',
                 welcomeTitle: 'The reading for {name} is still here',
@@ -3287,7 +3377,8 @@
                 deckLegacyNote: 'Lectura abierta desde un enlace anterior a los Arcanos Menores: mantiene la baraja original de 22 cartas.',
                 deckFullNote: 'Baraja completa — 78 arcanos: 22 Mayores y 56 Menores.',
                 readingSuits: "En los Bastos la acción trae {k0}; en las Copas el sentimiento pide {k1}; en las Espadas la mente encuentra {k2}; en los Oros la materia ofrece {k3}. Cuatro ámbitos de una sola vida: mira cuál te reclama primero.",
-                readingCeltic: "En el centro de la cuestión está {k0}, atravesada por {k1}. Debajo, como fundamento, actúa {k2}, mientras a tus espaldas se aleja {k3}. Arriba brilla {k4}, aquello a lo que aspiras, y delante se acerca {k5}. Tú mismo te presentas como {k6}, el entorno responde con {k7}, y entre esperanzas y temores se mueve {k8}. El desenlace hacia el que todo converge trae {k9}: no una sentencia, sino la dirección actual de las cosas.",
+                readingCeltic: "En el centro de la cuestión está {k0}, atravesada por {k1}. Debajo, como fundamento, actúa {k2}, mientras a tus espaldas se aleja {k3}. Arriba brilla {k4}, aquello a lo que aspiras, y delante se acerca {k5}.",
+                readingCelticStaff: "Tú mismo te presentas como {k6}, el entorno responde con {k7}, y entre esperanzas y temores se mueve {k8}. El desenlace hacia el que todo converge trae {k9}: no una sentencia, sino la dirección actual de las cosas.",
                 readingYesNo: "{verdict} La carta que responde trae {k0}. Una sola carta no decide por ti: describe el viento que sopla sobre la pregunta.",
                 yesLabel: 'SÍ', noLabel: 'NO', maybeLabel: 'DEPENDE',
                 yesNoYes: 'La respuesta se inclina hacia el sí.',
@@ -3296,6 +3387,11 @@
                 seqMajorTitle: 'Arcanos Mayores · la Secuencia Sagrada',
                 seqMinorTitle: 'Arcanos Menores · los Cuatro Palos',
                 suitElementLabel: 'Elemento',
+                questionLabel: 'Tu pregunta',
+                questionPh: '— ¿debo aceptar esa propuesta? —',
+                questionAsk: 'Preguntar',
+                questionNote: 'La misma pregunta recibe siempre la misma carta: insistir no hace que el oráculo cambie de idea. Cambia la pregunta y cambiará la respuesta.',
+                questionSame: 'La pregunta no ha cambiado: la respuesta tampoco.',
                 rememberLabel: 'Recordar esta lectura en este dispositivo',
                 rememberNote: 'Tu nombre y tu fecha de nacimiento se quedan en tu navegador, en este dispositivo. No se envía nada a ningún servidor, y "Purgar Datos" los borra.',
                 welcomeTitle: 'La lectura de {name} sigue aquí',
@@ -3655,7 +3751,7 @@
        ═══════════════════════════════════════════ */
     /* `deck` is 'full' for anything drawn from now on and 'major' only when a
        permalink from before the Minor Arcana asks for its original 22 cards. */
-    const state = { lang: 'it', result: null, deck: DECK_DEFAULT, spread: SPREAD_DEFAULT, selected: -1 };
+    const state = { lang: 'it', result: null, deck: DECK_DEFAULT, spread: SPREAD_DEFAULT, selected: -1, question: '' };
 
     function savedLang() {
         try { return localStorage.getItem('arcanum_lang'); } catch (e) { return null; }
@@ -3974,25 +4070,34 @@
             fill(d.ui.readingNum, { dest: r.dest, expr: r.expr, archDest: dA, archExpr: eA, bridge, soul });
         const key = i => d.tarotKeys[r.cards[i].idx].toLowerCase() + (r.cards[i].rev ? d.ui.readingRev : '');
         const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
-        const tpl = { ppf: d.ui.readingTarot, suits: d.ui.readingSuits,
-                      celtic: d.ui.readingCeltic, yesno: d.ui.readingYesNo }[spread];
+        const spec = SPREADS[spread];
+        const single = { ppf: 'readingTarot', suits: 'readingSuits', yesno: 'readingYesNo' }[spread];
+        const templates = spec.templates || [single];
         const vals = {};
         for (let i = 0; i < r.cards.length; i++) vals['k' + i] = key(i);
-        if (spread === 'yesno') {
+        if (spec.asks) {
             const v = yesNoVerdict(r.cards[0]);
             vals.verdict = { yes: d.ui.yesNoYes, no: d.ui.yesNoNo, maybe: d.ui.yesNoMaybe }[v];
         }
-        document.getElementById('reading-tarot').innerHTML = fill(tpl, vals);
+        // a stage is written only once every card it speaks about is face up
+        const stages = spec.stages || [spec.count];
+        const open = templates
+            .filter((_, i) => r.revealed.slice(0, stages[i]).every(Boolean))
+            .map((t) => fill(d.ui[t], vals));
+        document.getElementById('reading-tarot').innerHTML = open.join(' ');
         updateReadingVisibility();
     }
 
     function updateReadingVisibility() {
         const r = state.result;
         if (!r) return;
+        const spec = SPREADS[state.spread] || SPREADS[SPREAD_DEFAULT];
+        const stages = spec.stages || [spec.count];
+        const started = r.revealed.slice(0, stages[0]).every(Boolean);
         const all = r.revealed.every(Boolean);
         const rt = document.getElementById('reading-tarot');
         const hint = document.getElementById('reading-tarot-hint');
-        if (rt) rt.hidden = !all;
+        if (rt) rt.hidden = !started;
         if (hint) hint.hidden = all;
     }
 
@@ -4114,6 +4219,12 @@
         if (hint) hint.textContent = d.spreads[state.spread].hint;
         const note = document.getElementById('deck-note');
         if (note) note.textContent = state.deck === 'major' ? d.ui.deckLegacyNote : d.ui.deckFullNote;
+        const qbox = document.getElementById('question-box');
+        if (qbox) {
+            qbox.hidden = !SPREADS[state.spread].asks;
+            const input = document.getElementById('yesno-question');
+            if (input && input.value !== state.question) input.value = state.question;
+        }
     }
 
     /* Switching spread draws a new set from the same person's seed: each spread
@@ -4125,13 +4236,7 @@
         const r = state.result;
         if (!r) { state.spread = id; return; }
         state.spread = id;
-        if (!r.spreads[id]) {
-            r.spreads[id] = {
-                cards: drawCards(SPREADS[id].count, sigilSeed(r.name, r.dob, id), r.deck),
-                revealed: new Array(SPREADS[id].count).fill(false)
-            };
-        }
-        const cur = r.spreads[id];
+        const cur = spreadDraw(r, id);
         r.cards = cur.cards;
         r.revealed = cur.revealed;
         state.selected = cur.revealed.indexOf(true);
@@ -4143,11 +4248,23 @@
         announce(d.spreads[id].name);
     }
 
+    /* One draw per spread, kept side by side: switching spread and coming back
+       must not reshuffle what you already turned over. Yes/No is the exception
+       that proves it — a new question is a new draw, and says so. */
+    function spreadDraw(r, id) {
+        const q = SPREADS[id].asks ? normalizeQuestion(state.question) : '';
+        const cached = r.spreads[id];
+        if (cached && cached.q === q) return cached;
+        const cards = drawCards(SPREADS[id].count, sigilSeed(r.name, r.dob, id, q), r.deck);
+        r.spreads[id] = { cards, revealed: new Array(cards.length).fill(false), q };
+        return r.spreads[id];
+    }
+
     function renderYesNo(d) {
         const box = document.getElementById('yesno-verdict');
         if (!box) return;
         const r = state.result;
-        const active = state.spread === 'yesno';
+        const active = !!(SPREADS[state.spread] && SPREADS[state.spread].asks);
         // The verdict is a spoiler: it appears only once the card is turned.
         box.hidden = !(active && r && r.revealed[0]);
         if (box.hidden) { box.innerHTML = ''; return; }
@@ -4209,132 +4326,143 @@
         document.getElementById('cd-next').addEventListener('click', () => step(1));
     }
 
-    function renderTarot(d, animate) {
-        const r = state.result;
-        const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
-        const positions = d.spreads[spread].positions;
-        const compact = isCompact(spread);
-        const board = document.getElementById('tarot-board');
+    /* Where the cards go. Only the Celtic Cross needs more than the board
+       itself: its two halves have to be separate boxes, or the height of a
+       staff card stretches a row of the cross and the figure stops reading as
+       a cross. Everything else is laid straight in. */
+    function layoutBoard(board, spread, compact) {
         board.className = 'tarot-container spread-' + SPREADS[spread].size +
             (spread === 'celtic' ? ' spread-celtic' : '') +
             (compact ? ' board-compact' : '');
         board.innerHTML = '';
-        renderYesNo(d);
-        /* The Celtic Cross needs its two halves in separate boxes; every other
-           spread lays its cards straight into the board. */
-        let cross = board, staff = board;
-        if (spread === 'celtic') {
-            cross = document.createElement('div'); cross.className = 'celtic-cross';
-            staff = document.createElement('div'); staff.className = 'celtic-staff';
-            board.appendChild(cross); board.appendChild(staff);
-        }
-        r.cards.forEach((c, i) => {
-            const meta = ARCANA_META[c.idx];
-            const t = d.tarot[c.idx];
-            const revealed = r.revealed[i];
+        if (spread !== 'celtic') return { slot: () => board };
+        const cross = document.createElement('div'); cross.className = 'celtic-cross';
+        const staff = document.createElement('div'); staff.className = 'celtic-staff';
+        board.appendChild(cross); board.appendChild(staff);
+        return { slot: (i) => (i < 6 ? cross : staff) };
+    }
 
-            const wrap = document.createElement('div');
-            wrap.className = 'tarot-wrapper' + (revealed ? ' revealed' : '') +
-                (i === state.selected ? ' selected' : '');
-            wrap.dataset.pos = String(i);
+    /* One card, everything about it: its two faces, what it announces to a
+       screen reader before and after being turned, and what happens when it is
+       activated. Returns the wrapper, ready to be put wherever the layout says. */
+    function buildTile(d, c, i, positions) {
+        const r = state.result;
+        const meta = ARCANA_META[c.idx];
+        const t = d.tarot[c.idx];
+        const revealed = r.revealed[i];
 
-            const frame = document.createElement('div');
-            frame.className = 'tarot-card-frame';
+        const wrap = document.createElement('div');
+        wrap.className = 'tarot-wrapper' + (revealed ? ' revealed' : '') +
+            (i === state.selected ? ' selected' : '');
+        wrap.dataset.pos = String(i);
 
-            const card = document.createElement('div');
-            card.className = 'tarot-card' + (revealed ? ' flipped' + (c.rev ? ' reversed' : '') : '');
+        const frame = document.createElement('div');
+        frame.className = 'tarot-card-frame';
 
-            const drawnLabel = `${positions[i]}: ${t.n} ${c.rev ? d.ui.tReversed : d.ui.tUpright}. ${d.tarotPlain[c.idx]}`;
-            /* Face-down the card is an actionable button; once turned it is only
-               content, so the button semantics and tab stop are dropped and the
-               label becomes what was actually drawn. */
-            const labelCard = (isRevealed) => {
-                if (isRevealed) {
-                    card.removeAttribute('role');
-                    card.removeAttribute('tabindex');
-                    card.setAttribute('aria-label', drawnLabel);
-                } else {
-                    card.setAttribute('role', 'button');
-                    card.setAttribute('tabindex', '0');
-                    card.setAttribute('aria-label', fill(d.ui.tarotReveal, { pos: positions[i] }));
-                }
-            };
-            labelCard(revealed);
+        const card = document.createElement('div');
+        card.className = 'tarot-card' + (revealed ? ' flipped' + (c.rev ? ' reversed' : '') : '');
 
-            const nameTxt = revealed ? t.n : '████████';
-            const energyTxt = revealed ? `"${t.e}"` : '██████████████';
+        const drawnLabel = `${positions[i]}: ${t.n} ${c.rev ? d.ui.tReversed : d.ui.tUpright}. ${d.tarotPlain[c.idx]}`;
+        /* Face-down the card is an actionable button; once turned it is only
+           content, so the button semantics and tab stop are dropped and the
+           label becomes what was actually drawn. */
+        const labelCard = (isRevealed) => {
+            if (isRevealed) {
+                card.removeAttribute('role');
+                card.removeAttribute('tabindex');
+                card.setAttribute('aria-label', drawnLabel);
+            } else {
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', fill(d.ui.tarotReveal, { pos: positions[i] }));
+            }
+        };
+        labelCard(revealed);
 
-            card.innerHTML = `
-                <div class="card-face card-back">
-                    <div class="card-back-inner">
-                        <span class="cb-sigil">⛤</span>
-                        <div class="cb-brand">ARCANUM</div>
-                        <div class="cb-dots">· · · · ·</div>
+        const nameTxt = revealed ? t.n : '████████';
+        const energyTxt = revealed ? `"${t.e}"` : '██████████████';
+
+        card.innerHTML = `
+            <div class="card-face card-back">
+                <div class="card-back-inner">
+                    <span class="cb-sigil">⛤</span>
+                    <div class="cb-brand">ARCANUM</div>
+                    <div class="cb-dots">· · · · ·</div>
+                </div>
+            </div>
+            <div class="card-face card-front ${c.rev?'reversed-border reversed-content':''}">
+                <div class="card-top-bar ${c.rev?'rev-bar':''}">
+                    <div class="c-roman">${meta.id}</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-body-inner">
+                        <div class="c-symbol">${meta.sym}</div>
+                        <div class="c-name scr-name">${nameTxt}</div>
+                        <div class="c-energy scr-energy">${energyTxt}</div>
+                        <div class="c-keyword">${t.kw}</div>
+                        <div class="c-key">❦ ${d.tarotKeys[c.idx]}</div>
                     </div>
                 </div>
-                <div class="card-face card-front ${c.rev?'reversed-border reversed-content':''}">
-                    <div class="card-top-bar ${c.rev?'rev-bar':''}">
-                        <div class="c-roman">${meta.id}</div>
-                    </div>
-                    <div class="card-body">
-                        <div class="card-body-inner">
-                            <div class="c-symbol">${meta.sym}</div>
-                            <div class="c-name scr-name">${nameTxt}</div>
-                            <div class="c-energy scr-energy">${energyTxt}</div>
-                            <div class="c-keyword">${t.kw}</div>
-                            <div class="c-key">❦ ${d.tarotKeys[c.idx]}</div>
-                        </div>
-                    </div>
-                    <div class="card-bottom-bar">
-                        <span class="c-state ${c.rev?'reversed':'upright'}">${c.rev?d.ui.tReversed:d.ui.tUpright}</span>
-                    </div>
-                </div>`;
+                <div class="card-bottom-bar">
+                    <span class="c-state ${c.rev?'reversed':'upright'}">${c.rev?d.ui.tReversed:d.ui.tUpright}</span>
+                </div>
+            </div>`;
 
-            const reveal = () => {
-                if (card.classList.contains('flipped')) return;
-                card.classList.add('flipped');
-                if (c.rev) card.classList.add('reversed');
-                wrap.classList.add('revealed');
-                r.revealed[i] = true;
-                labelCard(true);
-                announce(drawnLabel);
-                renderYesNo(d);
-                updateReadingVisibility();
-                setTimeout(() => {
-                    scramble(card.querySelector('.scr-name'), t.n, 700);
-                    scramble(card.querySelector('.scr-energy'), `"${t.e}"`, 900);
-                }, 400);
-            };
-            /* On the compact board a tile carries no words, so activating one
-               has to do two things: turn it if it is face down, and always make
-               it the card the detail panel is showing. */
-            const activate = () => {
-                reveal();
-                state.selected = i;
-                renderCardDetail(d);
-            };
-            card.addEventListener('click', activate);
-            card.addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
-            });
-
-            frame.appendChild(card);
-            wrap.appendChild(frame);
-            const lbl = document.createElement('div');
-            lbl.className = 'tarot-label';
-            lbl.textContent = positions[i];
-            wrap.appendChild(lbl);
-            const plain = document.createElement('div');
-            plain.className = 'tarot-plain';
-            plain.textContent = d.tarotPlain[c.idx];
-            wrap.appendChild(plain);
-            const num = document.createElement('div');
-            num.className = 'tile-num';
-            num.setAttribute('aria-hidden', 'true');   // the card's own label already names the position
-            num.textContent = String(i + 1);
-            wrap.appendChild(num);
-            (i < 6 ? cross : staff).appendChild(wrap);
+        const reveal = () => {
+            if (card.classList.contains('flipped')) return;
+            card.classList.add('flipped');
+            if (c.rev) card.classList.add('reversed');
+            wrap.classList.add('revealed');
+            r.revealed[i] = true;
+            labelCard(true);
+            announce(drawnLabel);
+            renderYesNo(d);
+            buildReading(d);   // a finished stage adds its paragraph
+            setTimeout(() => {
+                scramble(card.querySelector('.scr-name'), t.n, 700);
+                scramble(card.querySelector('.scr-energy'), `"${t.e}"`, 900);
+            }, 400);
+        };
+        /* On the compact board a tile carries no words, so activating one has to
+           do two things: turn it if it is face down, and always make it the card
+           the detail panel is showing. */
+        const activate = () => {
+            reveal();
+            state.selected = i;
+            renderCardDetail(d);
+        };
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
         });
+
+        frame.appendChild(card);
+        wrap.appendChild(frame);
+        const lbl = document.createElement('div');
+        lbl.className = 'tarot-label';
+        lbl.textContent = positions[i];
+        wrap.appendChild(lbl);
+        const plain = document.createElement('div');
+        plain.className = 'tarot-plain';
+        plain.textContent = d.tarotPlain[c.idx];
+        wrap.appendChild(plain);
+        const num = document.createElement('div');
+        num.className = 'tile-num';
+        num.setAttribute('aria-hidden', 'true');   // the card's own label already names the position
+        num.textContent = String(i + 1);
+        wrap.appendChild(num);
+        return wrap;
+    }
+
+    function renderTarot(d, animate) {
+        const r = state.result;
+        const spread = SPREADS[state.spread] ? state.spread : SPREAD_DEFAULT;
+        const positions = d.spreads[spread].positions;
+        const board = document.getElementById('tarot-board');
+        const layout = layoutBoard(board, spread, isCompact(spread));
+        renderYesNo(d);
+
+        r.cards.forEach((c, i) => layout.slot(i).appendChild(buildTile(d, c, i, positions)));
 
         const detail = document.createElement('div');
         detail.className = 'card-detail';
@@ -4342,8 +4470,7 @@
         board.appendChild(detail);
         // a card revealed under one layout stays selected when the layout changes
         if (state.selected >= r.cards.length || !r.revealed[state.selected]) {
-            const first = r.revealed.indexOf(true);
-            state.selected = first;
+            state.selected = r.revealed.indexOf(true);
         }
         renderCardDetail(d);
     }
@@ -4525,7 +4652,8 @@
             // Hashing the calendar day decorrelates consecutive days, so the card
             // genuinely changes instead of stepping through the deck in order.
             const daily = dailyDraw(dailySeed(name, dob, today), deck);
-            const cards = drawCards(SPREADS[spread].count, sigilSeed(name, dob, spread), deck);
+            const q = SPREADS[spread].asks ? normalizeQuestion(state.question) : '';
+            const cards = drawCards(SPREADS[spread].count, sigilSeed(name, dob, spread, q), deck);
 
             // Personal cycles for today (change over time → reason to return)
             const py = reduceToDigit(month + day + today.getFullYear());
@@ -4538,9 +4666,7 @@
                 zodiacIdx: westernZodiacIdx(dob),
                 chineseIdx: chineseZodiacIdx(year, month, day),
                 daily, cards, revealed, deck,
-                /* One draw per spread, kept side by side: switching spread and
-                   coming back must not reshuffle what you already turned over. */
-                spreads: { [spread]: { cards, revealed } },
+                spreads: { [spread]: { cards, revealed, q } },
                 cycles: { year: py, month: pm, day: pd },
                 compat: null, nameA: name.split(' ')[0], nameB: '',
                 name2: '', dob2: ''
@@ -4603,6 +4729,7 @@
         state.deck = p.get('v') === '2' ? 'full' : 'major';
         const s = p.get('s');
         state.spread = SPREADS[s] ? s : SPREAD_DEFAULT;
+        state.question = (p.get('q') || '').slice(0, 140);
         document.getElementById('fullName').value = n;
         document.getElementById('birthDate').value = d;
         const n2 = p.get('n2'), d2 = p.get('d2');
@@ -4614,6 +4741,28 @@
         if (typeof form.requestSubmit === 'function') form.requestSubmit();
         else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
     }
+
+    /* A link pasted into the address bar of a tab that already has ARCANUM open
+       is a same-document navigation: nothing reloads, autoloadFromURL never
+       runs again, and the recipient sits looking at their own old reading
+       deciding the link is broken.
+
+       Reloading rather than re-rendering is deliberate. Everything on screen is
+       derived from the URL, so a reload is exactly correct and cannot leave
+       half of one reading next to half of another. The guard matters more than
+       the action: the section chips in the nav are fragments too, and every one
+       of them fires this event. */
+    window.addEventListener('hashchange', () => {
+        const p = readParams();
+        const n = p.get('n'), d = p.get('d');
+        if (!n || !d || !validName(n) || !validDate(d)) return;   // #sec-tarot and friends
+        const r = state.result;
+        const already = r && r.name === n && r.dob === d &&
+            (p.get('s') || SPREAD_DEFAULT) === state.spread &&
+            (p.get('q') || '') === state.question.trim();
+        if (already) return;
+        location.reload();
+    });
 
     /* ═══════════════════════════════════════════
        SHARE / PERMALINK
@@ -4638,6 +4787,7 @@
            made when the deck was 22 cards, and is reproduced on that deck. */
         if (r.deck !== 'major') p.set('v', '2');
         if (state.spread !== SPREAD_DEFAULT) p.set('s', state.spread);
+        if (SPREADS[state.spread].asks && state.question.trim()) p.set('q', state.question.trim());
         if (r.compat) { p.set('n2', r.name2); p.set('d2', r.dob2); }
         return baseURL() + '#' + p.toString();
     }
@@ -4678,6 +4828,35 @@
         showToast(ok ? d.ui.shareCopied : d.ui.shareError);
     }
 
+    /* Asking again re-deals only if the question actually changed; otherwise the
+       oracle would look like it was reconsidering, which it is not. */
+    (function wireQuestion() {
+        const box = document.getElementById('question-box');
+        if (!box) return;
+        box.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const r = state.result;
+            // the box is hidden unless the current spread asks a question
+            if (!r || !SPREADS[state.spread] || !SPREADS[state.spread].asks) return;
+            const input = document.getElementById('yesno-question');
+            const asked = normalizeQuestion(input.value);
+            if (asked === normalizeQuestion(state.question) && r.spreads[state.spread]) {
+                announce(T[state.lang].ui.questionSame);
+                return;
+            }
+            state.question = input.value.trim();
+            state.selected = -1;
+            const cur = spreadDraw(r, state.spread);
+            r.cards = cur.cards;
+            r.revealed = cur.revealed;
+            const d = T[state.lang];
+            renderTarot(d, false);
+            buildReading(d);
+            syncRemembered();
+            announce(d.spreads[state.spread].positions[0]);
+        });
+    })();
+
     document.getElementById('btn-share').addEventListener('click', doShare);
 
     /* ═══════════════════════════════════════════
@@ -4689,6 +4868,7 @@
         const r = state.result;
         if (!r) return null;
         const v = { n: r.name, d: r.dob, lang: state.lang, deck: r.deck, s: state.spread };
+        if (state.question.trim()) v.q = state.question.trim();
         if (r.compat) { v.n2 = r.name2; v.d2 = r.dob2; }
         return v;
     }
@@ -4727,6 +4907,7 @@
             if (!v) return;
             state.deck = v.deck === 'major' ? 'major' : DECK_DEFAULT;
             state.spread = SPREADS[v.s] ? v.s : SPREAD_DEFAULT;
+            state.question = String(v.q || '').slice(0, 140);
             if (v.lang && T[v.lang]) setLang(v.lang);
             document.getElementById('fullName').value = v.n;
             document.getElementById('birthDate').value = v.d;

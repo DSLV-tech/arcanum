@@ -108,6 +108,53 @@ test('the three-card spread keeps its original seed', () => {
     }
 });
 
+test('a Yes/No answer belongs to the question, not to the person', () => {
+    /* Without the question in the seed, one person drew one card for life and
+       every question they ever asked got the same answer. */
+    const [n, d] = ['Mario Rossi', '1990-05-15'];
+    const one = E.sigilSeed(n, d, 'yesno', 'devo accettare quel lavoro?');
+    const two = E.sigilSeed(n, d, 'yesno', 'devo trasferirmi?');
+    assert.notEqual(one, two, 'two different questions draw the same card');
+    // and the same question is the same question, however it is typed
+    for (const variant of ['Devo accettare quel lavoro?', '  devo   accettare quel lavoro  ',
+                           '«Devo accettare quel lavoro»', 'devo accettare quel lavoro!']) {
+        assert.equal(E.sigilSeed(n, d, 'yesno', variant), one, variant);
+    }
+    // asking nothing keeps the plain, question-less draw
+    assert.equal(E.sigilSeed(n, d, 'yesno', ''), E.sigilSeed(n, d, 'yesno'));
+    assert.equal(E.sigilSeed(n, d, 'yesno', '   '), E.sigilSeed(n, d, 'yesno'));
+    // and the answer is still fixed: a shared link must reproduce it
+    assert.equal(E.sigilSeed(n, d, 'yesno', 'devo partire?'),
+        E.sigilSeed(n, d, 'yesno', 'devo partire?'));
+});
+
+test('a question never leaks into another spread', () => {
+    // only Yes/No asks one; the others must be untouched by whatever is typed
+    for (const id of E.SPREAD_IDS) {
+        if (id === 'yesno') continue;
+        assert.equal(E.sigilSeed('Mario Rossi', '1990-05-15', id, 'una domanda'),
+            E.sigilSeed('Mario Rossi', '1990-05-15', id), id);
+    }
+});
+
+test('the oracle is not systematically optimistic', () => {
+    /* Reading the Hierophant, the Lovers and the Wheel as assent, and every
+       court card as a verdict, once tilted this to 47% yes against 22% "it
+       depends". No target distribution is enforced — each card's polarity is
+       argued on its own — but a deck that says yes half the time is not
+       answering, and one that never says it is not either. */
+    const counts = { yes: 0, no: 0, maybe: 0 };
+    const N = 40000;
+    for (let i = 0; i < N; i++) {
+        counts[E.yesNoVerdict(E.drawCards(1, E.hash32('v' + i), 'full')[0])]++;
+    }
+    for (const [verdict, n] of Object.entries(counts)) {
+        const pct = n / N;
+        assert.ok(pct > 0.2 && pct < 0.45,
+            `"${verdict}" comes up ${(pct * 100).toFixed(1)}% of the time`);
+    }
+});
+
 test('every spread draws as many distinct cards as it declares', () => {
     for (const [id, spec] of Object.entries(E.SPREADS)) {
         for (let s = 0; s < 2000; s++) {

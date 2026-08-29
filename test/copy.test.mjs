@@ -78,16 +78,19 @@ function proofread(lang, where, text) {
 const cardValue = (d, idx, rev) =>
     d.tarotKeys[idx].toLowerCase() + (rev ? d.ui.readingRev : '');
 
-const SPREAD_TEMPLATE = {
-    ppf: 'readingTarot', suits: 'readingSuits',
-    celtic: 'readingCeltic', yesno: 'readingYesNo'
-};
+const SINGLE_TEMPLATE = { ppf: 'readingTarot', suits: 'readingSuits', yesno: 'readingYesNo' };
+
+/* A spread may tell its reading in stages, and the reader sees the stages run
+   together as one paragraph — so that joined paragraph is what gets proofread,
+   not each fragment on its own. */
+const templatesOf = (spec, id) => spec.templates || [SINGLE_TEMPLATE[id]];
 
 test('every spread sentence holds together for every card in every slot', () => {
     let checked = 0;
     for (const [lang, d] of Object.entries(T)) {
-        for (const [spread, key] of Object.entries(SPREAD_TEMPLATE)) {
-            const n = E.SPREADS[spread].count;
+        for (const [spread, spec] of Object.entries(E.SPREADS)) {
+            const n = spec.count;
+            const keys = templatesOf(spec, spread);
             for (let slot = 0; slot < n; slot++) {
                 for (let idx = 0; idx < E.ARCANA_META.length; idx++) {
                     for (const rev of [false, true]) {
@@ -97,9 +100,12 @@ test('every spread sentence holds together for every card in every slot', () => 
                             // fixed one, so a failure names a single culprit
                             vals['k' + i] = cardValue(d, i === slot ? idx : 0, i === slot && rev);
                         }
-                        if (spread === 'yesno') vals.verdict = d.ui.yesNoYes;
-                        proofread(lang, `${spread}[${slot}] card ${idx}${rev ? ' reversed' : ''}`,
-                            E.fill(d.ui[key], vals));
+                        if (spec.asks) vals.verdict = d.ui.yesNoYes;
+                        const joined = keys.map((k) => E.fill(d.ui[k], vals)).join(' ');
+                        proofread(lang, `${spread}[${slot}] card ${idx}${rev ? ' reversed' : ''}`, joined);
+                        // each stage must also stand alone: it is shown by itself
+                        keys.forEach((k, si) =>
+                            proofread(lang, `${spread} stage ${si} card ${idx}`, E.fill(d.ui[k], vals)));
                         checked++;
                     }
                 }

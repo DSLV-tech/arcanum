@@ -218,6 +218,14 @@
             --purple: #7B2D8B;
             --teal: #1A6B5C;
             --panel-border: 1px solid rgba(212,175,55,0.25);
+            /* I simboli degli arcani, dell'identità e della carta del giorno
+               arrivano dalle tavole dati come emoji, che il sistema operativo
+               disegna a colori pieni: un cavallo marrone, un diamante azzurro e
+               una fiamma arancione in mezzo a una tavolozza di oro su nero.
+               Un solo filtro li riporta tutti allo stesso inchiostro, così
+               un'emoji e un glifo monocromatico si leggono come la stessa
+               incisione. Il tema lo ridefinisce in inchiostro scuro. */
+            --ink-glyph: grayscale(1) sepia(1) saturate(4.5) hue-rotate(-6deg) brightness(1.05);
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -439,7 +447,7 @@
         }
 
         #input-section h1 {
-            font-family: var(--serif-deco); font-size: 34px;
+            font-family: var(--serif-deco); font-size: clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem);
             text-transform: uppercase; letter-spacing: 0.05em;
             margin-bottom: 8px; text-align: center;
             color: var(--ivory); text-shadow: 0 0 20px rgba(255,255,255,0.3);
@@ -663,7 +671,7 @@
             color: var(--red-text); animation: pulse 2s infinite; margin-bottom: 16px;
         }
         .masthead-name {
-            font-family: var(--serif-deco); font-size: 52px; color: var(--gold);
+            font-family: var(--serif-deco); font-size: clamp(1.875rem, 1.1rem + 3.4vw, 3.25rem); color: var(--gold);
             text-shadow: var(--gold-glow); line-height: 1; margin-bottom: 16px;
             animation: glitchShift 8s infinite;
             overflow-wrap: break-word;
@@ -726,16 +734,23 @@
             text-align: center; margin-bottom: 40px; margin-top: -24px;
         }
 
-        /* ======= NUMEROLOGY GRID ======= */
+        /* ======= NUMEROLOGY GRID =======
+           Due colonne, non quattro. Con la spiegazione sempre visibile (vedi
+           .num-expl più giù) la scheda porta prosa, e quattro colonne dentro un
+           contenitore da 1100px lasciano 198px di testo: a 11px di monospaziato
+           sono trenta caratteri per riga, meno della metà dei 45-75 che il
+           progetto si è dato. Per arrivare a 45 servirebbe un contenitore da
+           1372px, quindi la riga da quattro è incompatibile con il testo
+           visibile, non solo stretta. A due colonne la misura è 62-67. */
         .numero-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 16px; width: 100%; margin-bottom: 20px;
         }
         .numero-card {
             background: linear-gradient(145deg, rgba(18,14,8,0.9), rgba(4,3,2,0.95));
             border: 1px solid rgba(212,175,55,0.12);
-            padding: 30px 16px 24px; text-align: center;
+            padding: 32px 34px 26px; text-align: center;
             position: relative; overflow: hidden;
             transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
             cursor: default;
@@ -753,7 +768,7 @@
         }
         .num-icon { font-size: 18px; margin-bottom: 8px; opacity: 0.5; }
         .num-value {
-            font-family: var(--serif); font-size: 60px; font-weight: 800;
+            font-family: var(--serif); font-size: clamp(2.875rem, 2.4rem + 1.6vw, 3.75rem); font-weight: 800;
             color: var(--ivory); margin-bottom: 4px;
             text-shadow: 0 0 30px rgba(255,255,255,0.3);
             line-height: 1;
@@ -767,19 +782,26 @@
             font-family: var(--serif); font-size: 11px; color: var(--red-text);
             letter-spacing: 0.1em; font-style: italic; margin-bottom: 12px;
         }
+        /* La spiegazione occupava il suo spazio ma era trasparente finché il
+           mouse non passava sopra: su un desktop le quattro schede erano quattro
+           scatole alte con un terzo di vuoto in fondo, e su un tablet — che ha il
+           touch ma non la larghezza del telefono — quel testo non si rivelava
+           mai. Ora il testo c’è sempre, nel grigio dei paragrafi secondari, e
+           il passaggio del mouse lo schiarisce invece di farlo comparire:
+           nessun vuoto riservato, nessun contenuto irraggiungibile. */
         .num-expl {
             font-size: 10px; line-height: 1.7; color: var(--ivory-dim);
             padding-top: 14px; border-top: 1px solid rgba(212,175,55,0.08);
-            opacity: 0; transform: translateY(8px); transition: all 0.4s ease;
+            transition: color 0.4s ease;
         }
-        .numero-card:hover .num-expl, .numero-card:focus-within .num-expl { opacity: 1; transform: translateY(0); color: var(--ivory-mid); }
+        .numero-card:hover .num-expl, .numero-card:focus-within .num-expl { color: var(--ivory-mid); }
         .num-plain {
             font-size: 10px; line-height: 1.6; color: var(--gold-bright);
             font-style: italic; margin-top: 10px;
             padding-top: 10px; border-top: 1px dashed rgba(212,175,55,0.14);
-            opacity: 0; transform: translateY(8px); transition: all 0.4s ease;
+            opacity: 0.78; transition: opacity 0.4s ease;
         }
-        .numero-card:hover .num-plain, .numero-card:focus-within .num-plain { opacity: 1; transform: translateY(0); }
+        .numero-card:hover .num-plain, .numero-card:focus-within .num-plain { opacity: 1; }
 
         /* ======= IDENTITY GRID (zodiac/element/chakra/stone) ======= */
         .identity-grid {
@@ -797,7 +819,11 @@
             transform: translateY(-4px);
             box-shadow: 0 10px 30px rgba(0,0,0,0.7);
         }
-        .id-glyph { font-size: 32px; margin-bottom: 10px; filter: drop-shadow(0 0 8px currentColor); }
+        .id-glyph { font-size: 32px; margin-bottom: 10px; filter: var(--ink-glyph) drop-shadow(0 0 8px rgba(212,175,55,0.35)); }
+        /* L'emoji dell'elemento apre la riga di sottotitolo ("🌊 Acqua"): isolata
+           in uno span prende lo stesso inchiostro del glifo grande sopra, invece
+           di restare l'unica macchia di colore pieno della scheda. */
+        .id-sub .ink { display: inline-block; filter: var(--ink-glyph); }
         .id-title { font-size: 9px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
         .id-value { font-family: var(--serif); font-size: 14px; color: var(--ivory); margin-bottom: 6px; }
         .id-sub { font-size: 10px; color: var(--ivory-dim); line-height: 1.5; }
@@ -928,7 +954,7 @@
         .card-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; text-align: center; }
         .card-body-inner { display: flex; flex-direction: column; align-items: center; width: 100%; }
         .card-front.reversed-content .card-body-inner { transform: rotate(180deg); }
-        .c-symbol { font-size: 36px; margin-bottom: 12px; filter: drop-shadow(0 0 8px rgba(212,175,55,0.4)); }
+        .c-symbol { font-size: 36px; margin-bottom: 12px; filter: var(--ink-glyph) drop-shadow(0 0 8px rgba(212,175,55,0.4)); }
         .c-name { font-family: var(--syne); font-size: 16px; font-weight: 800; color: var(--ivory); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2; margin-bottom: 8px; }
         .c-energy { font-size: 9px; color: var(--ivory-dim); letter-spacing: 0.1em; line-height: 1.6; font-style: italic; margin-bottom: 14px; }
         .c-keyword { font-size: 8px; color: var(--gold); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 6px; }
@@ -1239,7 +1265,26 @@
             min-height: 44px; padding: 10px 0; cursor: pointer;
             font-family: var(--serif); font-size: 13px; line-height: 1.6; color: var(--ivory-mid);
         }
-        .remember-label input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); cursor: pointer; }
+        /* Era l'unico elemento dell'interfaccia disegnato dal sistema: un
+           quadrato grigio di Chrome in mezzo all'oro. `accent-color` colora solo
+           lo stato spuntato, quindi da spento restava grigio. Qui la casella è
+           disegnata come le altre superfici — fondo scuro, filo d'oro — e la
+           spunta è una stella che cresce. In alto contrasto torna quella di
+           sistema, dove un controllo ridisegnato sparirebbe. */
+        .remember-label input {
+            appearance: none; -webkit-appearance: none;
+            width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0;
+            display: grid; place-content: center; cursor: pointer;
+            background: rgba(0,0,0,0.55); border: 1px solid var(--gold-dim);
+            transition: background 0.25s, border-color 0.25s;
+        }
+        .remember-label input::before {
+            content: '\2726'; font-size: 12px; line-height: 1; color: var(--gold-bright);
+            transform: scale(0); transition: transform 0.22s cubic-bezier(0.16,1,0.3,1);
+        }
+        .remember-label input:checked { background: rgba(212,175,55,0.16); border-color: var(--gold); }
+        .remember-label input:checked::before { transform: scale(1); }
+        .remember-label:hover input { border-color: var(--gold); }
         .remember-note { font-size: 11px; line-height: 1.7; color: var(--ivory-dim); margin: 0 0 0 32px; }
 
         /* ======= CARTA DEL GIORNO ======= */
@@ -1256,7 +1301,7 @@
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             gap: 8px;
         }
-        .dcm-symbol { font-size: 30px; }
+        .dcm-symbol { font-size: 30px; filter: var(--ink-glyph); }
         .dcm-roman { font-family: var(--serif); font-size: 11px; color: var(--gold); }
         .daily-card-info { flex: 1; }
         .dc-eyebrow { font-size: 9px; letter-spacing: 0.4em; color: var(--red-text); text-transform: uppercase; margin-bottom: 10px; }
@@ -1475,12 +1520,9 @@
 
         /* ======= RESPONSIVE ======= */
         @media (max-width: 900px) {
-            .numero-grid { grid-template-columns: repeat(2,1fr); }
             .identity-grid { grid-template-columns: repeat(2,1fr); }
             .tarot-container { flex-direction: column; align-items: center; gap: 60px; }
-            #input-section h1 { font-size: 26px; }
             #input-section { padding: 36px 28px; }
-            .masthead-name { font-size: 36px; }
             .daily-card-wrap { flex-direction: column; text-align: center; }
             .compat-score-wrap { flex-direction: column; gap: 16px; }
         }
@@ -1501,8 +1543,6 @@
             .numero-grid { grid-template-columns: 1fr; gap: 12px; }
             .numero-card { padding: 26px 22px 22px; }
             .identity-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .num-value { font-size: 46px; }
-            .masthead-name { font-size: 30px; }
             .compat-result { padding: 28px 18px; }
             .daily-card-wrap { padding: 28px 18px; gap: 24px; }
             /* Long section titles must wrap instead of being clipped by overflow-x */
@@ -1513,9 +1553,6 @@
             .header-tag, .id-title, .num-label { letter-spacing: 0.18em; }
             .reading-num, .reading-tarot, .seq-initiatic { padding: 18px 18px; }
             .masthead-sub { letter-spacing: 0.2em; }
-            /* Reveal explanations on tap (no hover on touch) */
-            .num-expl { opacity: 1; transform: none; color: var(--ivory-mid); }
-            .num-plain { opacity: 1; transform: none; }
         }
         @media (max-width: 380px) {
             .tarot-wrapper, .tarot-card-frame { width: 190px; }
@@ -1550,6 +1587,11 @@
                 border: 1px solid CanvasText;
             }
             :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+            /* Il filtro dell'inchiostro appiattisce i glifi su una palette che
+               qui non vale più, e una casella ridisegnata non verrebbe affatto
+               dipinta: entrambi tornano come li disegna il sistema. */
+            .id-glyph, .c-symbol, .dcm-symbol, .id-sub .ink { filter: none; }
+            .remember-label input { appearance: auto; -webkit-appearance: auto; }
         }
 
         /* ═══════════ THEME: ALCHEMICAL MANUSCRIPT ═══════════ */
@@ -1571,10 +1613,18 @@
             --red-dim: rgba(143, 45, 30, 0.5);
             --mono: 'Cinzel', Georgia, serif;
             --syne: 'Cinzel Decorative', serif;
+            --ink-glyph: grayscale(1) sepia(1) saturate(1.6) brightness(0.42) contrast(1.35);
         }
         [data-theme="manuscript"] body {
             background-color: var(--bg);
+            /* Le due trame incrociate in testa alla pila sono la fibra del
+               foglio: senza, la pergamena è un beige piatto e le macchie di
+               umidita' sotto sembrano appoggiate sul nulla. Sono gradienti,
+               non un'immagine: nessuna richiesta in più e nessun byte nel
+               pacchetto offline. */
             background-image:
+                repeating-linear-gradient(93deg, rgba(120,88,44,0.045) 0 1px, transparent 1px 3px),
+                repeating-linear-gradient(3deg, rgba(92,70,38,0.03) 0 1px, transparent 1px 4px),
                 radial-gradient(ellipse at 18% 22%, rgba(150,118,66,0.14), transparent 42%),
                 radial-gradient(ellipse at 82% 72%, rgba(120,88,44,0.12), transparent 46%),
                 radial-gradient(ellipse at 60% 90%, rgba(90,60,28,0.08), transparent 50%),
@@ -1652,7 +1702,7 @@
             border: 1px solid rgba(92,70,38,0.22);
         }
         [data-theme="manuscript"] .cyc-num { text-shadow: none; }
-        [data-theme="manuscript"] .id-glyph { filter: none; }
+        [data-theme="manuscript"] .id-glyph { filter: var(--ink-glyph); }
         [data-theme="manuscript"] .compat-bar {
             background: linear-gradient(90deg, var(--red), var(--gold), #b89334);
         }
@@ -1679,7 +1729,7 @@
         [data-theme="manuscript"] .c-state.upright { color: var(--gold-bright); background: rgba(212,175,55,0.16); border-color: rgba(92,70,38,0.45); }
         [data-theme="manuscript"] .c-state.reversed { color: var(--red-text); background: rgba(143,45,30,0.12); border-color: rgba(143,45,30,0.45); }
         [data-theme="manuscript"] .card-bottom-bar { border-top-color: rgba(92,70,38,0.2); }
-        [data-theme="manuscript"] .c-symbol { filter: none; }
+        [data-theme="manuscript"] .c-symbol { filter: var(--ink-glyph); }
         [data-theme="manuscript"] .c-name { color: var(--ivory); }
         [data-theme="manuscript"] .dcm-frame { background: #ded0a8; border-color: rgba(92,70,38,0.5); }
         [data-theme="manuscript"] .dc-name { text-shadow: none; }
@@ -1718,6 +1768,12 @@
         /* Sulla pergamena il bordo della carta rovesciata veniva sovrascritto da
            quello generico: sul tavolo compatto, dove la fascia [ ROVESCIATA ] è
            nascosta, restava solo il simbolo capovolto a dirlo. */
+        [data-theme="manuscript"] .remember-label input {
+            background: rgba(255,250,235,0.6); border-color: rgba(92,70,38,0.5);
+        }
+        [data-theme="manuscript"] .remember-label input:checked {
+            background: rgba(212,175,55,0.22); border-color: var(--gold);
+        }
         [data-theme="manuscript"] .question-row input {
             background: rgba(255,252,244,0.75); border-color: rgba(92,70,38,0.35); color: var(--ivory);
         }
@@ -2302,12 +2358,24 @@
         return !!(q && window.matchMedia && window.matchMedia(q).matches);
     }
 
-    const ZODIAC_SYM = ['♑','♒','♓','♈','♉','♊','♋','♌','♍','♎','♏','♐','♑'];
+    /* Il selettore di presentazione testuale (U+FE0E) dopo ogni segno. Senza,
+       Apple disegna i simboli zodiacali come emoji — un badge pieno con lo
+       stemma dentro — e in mezzo agli altri glifi, che sono incisioni a filo,
+       restava l'unico blocco pieno della riga. */
+    const ZODIAC_SYM = ['♑︎','♒︎','♓︎','♈︎','♉︎','♊︎','♋︎','♌︎','♍︎','♎︎','♏︎','♐︎','♑︎'];
     const ZODIAC_ELEMENT = ['earth','air','water','fire','earth','air','water','fire','earth','air','water','fire','earth'];
     const ZODIAC_BOUNDARIES = [[1,20],[2,19],[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22]];
 
     const CHINESE_SYM = ['🐀','🐂','🐅','🐇','🐉','🐍','🐎','🐐','🐒','🐓','🐕','🐖'];
-    const CHAKRA_SYM = { solar:'🟡', heart:'💚', throat:'🔵', root:'🔴', thirdEye:'🟣', crown:'⬆', sacral:'🟠' };
+    /* Erano sette cerchi colorati — l'unica cosa che distingueva un chakra
+       dall'altro era la tinta dell'emoji, che su una tavolozza di oro su nero
+       stonava e che il filtro dell'inchiostro avrebbe comunque appiattito.
+       Questi sono invece gli yantra della tradizione: triangolo verso il basso
+       per Muladhara, falce per Svadhisthana, triangolo di fuoco per Manipura,
+       esagramma per Anahata, cerchio dell'etere per Vishuddha, cerchio con il
+       punto per Ajna, stella del loto per Sahasrara. Tutti glifi di testo, che
+       prendono il colore del tema invece di imporre il proprio. */
+    const CHAKRA_SYM = { solar:'△', heart:'✶', throat:'◯', root:'▽', thirdEye:'◉', crown:'✸', sacral:'☽︎' };
 
     const ELEMENT_BY_LIFEPATH = {
         1:'fire',2:'water',3:'fire',4:'earth',5:'air',6:'earth',
@@ -3887,12 +3955,15 @@
         // Identity grid
         const zEl = d.elements[ZODIAC_ELEMENT[r.zodiacIdx]];
         const lifeEl = d.elements[ELEMENT_BY_LIFEPATH[r.dest] || 'ether'];
+        /* "🌊 Acqua" -> "<span class=\"ink\">🌊</span> Acqua". Le stringhe degli
+           elementi sono costanti dell'app, non testo dell'utente. */
+        const inkLead = (str) => str.replace(/^(\P{L}+?)\s/u, '<span class="ink">$1</span> ');
         const chK = CHAKRA_BY_SOUL[r.soul] || 'sacral';
         const idItems = [
-            { glyph: ZODIAC_SYM[r.zodiacIdx], title: d.ui.idZodiac, val: d.zodiac[r.zodiacIdx], sub: `${d.ui.elementLabel}: ${zEl}` },
+            { glyph: ZODIAC_SYM[r.zodiacIdx], title: d.ui.idZodiac, val: d.zodiac[r.zodiacIdx], sub: `${d.ui.elementLabel}: ${inkLead(zEl)}` },
             { glyph: CHINESE_SYM[r.chineseIdx], title: d.ui.idChinese, val: d.chinese[r.chineseIdx].n, sub: d.chinese[r.chineseIdx].trait },
-            { glyph: CHAKRA_SYM[chK], title: d.ui.idChakra, val: d.chakras[chK], sub: `${d.ui.energyLabel}: ${lifeEl}` },
-            { glyph: "💎", title: d.ui.idStone, val: (d.stones[r.expr] || d.stones.def), sub: `${d.ui.stoneSub} ${r.expr}` }
+            { glyph: CHAKRA_SYM[chK], title: d.ui.idChakra, val: d.chakras[chK], sub: `${d.ui.energyLabel}: ${inkLead(lifeEl)}` },
+            { glyph: "◈", title: d.ui.idStone, val: (d.stones[r.expr] || d.stones.def), sub: `${d.ui.stoneSub} ${r.expr}` }
         ];
         const ig = document.getElementById('identity-grid');
         ig.innerHTML = '';

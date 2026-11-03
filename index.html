@@ -666,9 +666,14 @@
             width: 200px; height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
+        /* Stesso caso delle stelle sopra le carte, ma qui a lampeggiare era
+           una riga di testo da leggere, non un fregio. Il calcolo è finito
+           nel momento in cui questa riga compare: non ha uno stato da
+           annunciare, e il lampeggio le toglieva anche il contrasto, perché
+           a opacità 0,4 il rosso su nero scende sotto la soglia. Resta ferma. */
         .masthead-rune {
             font-family: var(--mono); font-size: 10px; letter-spacing: 0.5em;
-            color: var(--red-text); animation: pulse 2s infinite; margin-bottom: 16px;
+            color: var(--red-text); margin-bottom: 16px;
         }
         .masthead-name {
             font-family: var(--serif-deco); font-size: clamp(1.875rem, 1.1rem + 3.4vw, 3.25rem); color: var(--gold);
@@ -884,8 +889,15 @@
             text-align: center; margin-bottom: 50px;
             display: flex; align-items: center; gap: 16px; justify-content: center;
         }
+        /* Le due stelle che reggono la riga di istruzioni sono un fregio
+           tipografico, non una spia di stato: non hanno niente da segnalare.
+           Lampeggiavano all'infinito fra opacità 1 e 0,4, e a 8px d'oro sul
+           nero lo 0,4 non è un oro più tenue, è il fondo: le stelle
+           sparivano e tornavano ogni due secondi accanto al testo da leggere.
+           Restano ferme. Via anche l'unico contenuto che lampeggiava senza
+           fine in questa sezione, che WCAG 2.2.2 vuole fermabile. */
         .tarot-instruction::before, .tarot-instruction::after {
-            content: '✦'; color: var(--gold); font-size: 8px; animation: pulse 2s infinite;
+            content: '✦'; color: var(--gold); font-size: 8px;
         }
 
         .tarot-container {

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320"
+     role="img" aria-labelledby="t d">
+  <title id="t">Come ARCANUM estrae le carte</title>
+  <desc id="d">Catena: nome più data di nascita, hash FNV-1a, seme a 32 bit, PRNG mulberry32, mazzo di 78 carte mescolato, taglio per posizione, la tua stesa. Stesso input, stessa stesa; la Carta del Giorno parte invece dal giorno di calendario.</desc>
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#6B5620"/>
+    </marker>
+    <g id="box"><rect width="236" height="92" rx="4" fill="#120E08" stroke="#3A2F18"/></g>
+  </defs>
+
+  <rect width="1200" height="320" rx="14" fill="#0A0806"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#9A8A62" text-anchor="middle">
+    <text x="316" y="88">FNV-1a</text>
+    <text x="600" y="88">mulberry32</text>
+    <text x="884" y="88">taglio</text>
+  </g>
+
+  <g stroke="#6B5620" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="296" y1="150" x2="334" y2="150"/>
+    <line x1="580" y1="150" x2="618" y2="150"/>
+    <line x1="864" y1="150" x2="902" y2="150"/>
+  </g>
+
+  <g>
+    <use href="#box" x="56" y="104"/><use href="#box" x="340" y="104"/>
+    <use href="#box" x="624" y="104"/><use href="#box" x="908" y="104"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="2" fill="#9A8A62">
+    <text x="80" y="136">INPUT</text><text x="364" y="136">SEME</text>
+    <text x="648" y="136">MAZZO</text><text x="932" y="136">OUTPUT</text>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#F7F3E8">
+    <text x="80" y="170">nome + data</text><text x="364" y="170">32 bit</text>
+    <text x="648" y="170">78 carte mescolate</text><text x="932" y="170">la tua stesa</text>
+  </g>
+
+  <line x1="56" y1="226" x2="1144" y2="226" stroke="#3A2F18"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="22">
+    <text x="56" y="264" fill="#F7F3E8">Stesso nome e stessa data danno sempre la stessa stesa — per questo un permalink resta valido.</text>
+    <text x="56" y="296" fill="#9A8A62">La Carta del Giorno parte invece dal giorno di calendario: cambia ogni giorno.</text>
+  </g>
+</svg>

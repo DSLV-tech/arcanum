@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440"
+     role="img" aria-labelledby="t d">
+  <title id="t">ARCANUM — calcolatore esoterico</title>
+  <desc id="d">Il nome ARCANUM accanto a una stesa di tre carte dell'app — La Stella, La Luna, Il Sole — etichettate Passato, Presente e Futuro. Ogni carta ha la barra col numero romano, il glifo, il nome, l'energia in corsivo e la pillola DRITTA, come nell'app.</desc>
+
+  <defs>
+    <!-- il fondo della carta: .card-front, linear-gradient(160deg, #0D0B08, #050402) -->
+    <linearGradient id="card-bg" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#0D0B08"/>
+      <stop offset="1" stop-color="#050402"/>
+    </linearGradient>
+
+    <!-- il reticolo del dorso: .card-back-inner, due gradienti ripetuti a 45° -->
+    <pattern id="lattice" width="24" height="24" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="24" x2="24" y2="0" stroke="#D4AF37" stroke-width="1"/>
+      <line x1="0" y1="0" x2="24" y2="24" stroke="#D4AF37" stroke-width="1"/>
+    </pattern>
+
+    <!-- la cornice vuota: .card-front + .card-top-bar + .card-bottom-bar -->
+    <g id="card">
+      <rect x="0" y="0" width="172" height="274" fill="url(#card-bg)"
+            stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"/>
+      <rect x="1" y="1" width="170" height="39" fill="#D4AF37" fill-opacity="0.08"/>
+      <line x1="0" y1="40" x2="172" y2="40" stroke="#D4AF37" stroke-opacity="0.3" stroke-width="1"/>
+      <line x1="0" y1="230" x2="172" y2="230" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
+      <rect x="19" y="238" width="134" height="26" fill="#0F0C00" fill-opacity="0.8"
+            stroke="#D4AF37" stroke-opacity="0.3" stroke-width="1"/>
+    </g>
+
+    <!-- i glifi: l'app filtra le emoji con il filtro ink-glyph, che le rende oro monocromo -->
+    <g id="glyph-star" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round">
+      <path d="M0,-24 L3.7,-8.9 L16.9,-16.9 L8.9,-3.7 L24,0 L8.9,3.7 L16.9,16.9 L3.7,8.9 L0,24 L-3.7,8.9 L-16.9,16.9 L-8.9,3.7 L-24,0 L-8.9,-3.7 L-16.9,-16.9 L-3.7,-8.9 Z"/>
+    </g>
+    <g id="glyph-moon">
+      <circle cx="0" cy="0" r="22" fill="none" stroke="#D4AF37" stroke-width="2"/>
+      <g fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-opacity="0.85">
+        <circle cx="-7" cy="-7" r="4.5"/>
+        <circle cx="8" cy="3" r="3.2"/>
+        <circle cx="-3" cy="10" r="2.4"/>
+      </g>
+    </g>
+    <g id="glyph-sun">
+      <circle cx="0" cy="0" r="11" fill="none" stroke="#FFDF73" stroke-width="2"/>
+      <g stroke="#D4AF37" stroke-width="2" stroke-linecap="round">
+        <line x1="0" y1="-17" x2="0" y2="-24"/><line x1="0" y1="17" x2="0" y2="24"/>
+        <line x1="-17" y1="0" x2="-24" y2="0"/><line x1="17" y1="0" x2="24" y2="0"/>
+        <line x1="-12" y1="-12" x2="-17" y2="-17"/><line x1="12" y1="-12" x2="17" y2="-17"/>
+        <line x1="-12" y1="12" x2="-17" y2="17"/><line x1="12" y1="12" x2="17" y2="17"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1200" height="440" rx="14" fill="#0A0806"/>
+  <rect width="1200" height="440" rx="14" fill="url(#lattice)" opacity="0.05"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9A8A62">
+    <text x="64" y="100" font-size="18" letter-spacing="3">CALCOLATORE ESOTERICO</text>
+    <text x="64" y="378" font-size="16" letter-spacing="1.6">78 ARCANI · 4 STESE · 3 LINGUE · 0 DIPENDENZE</text>
+  </g>
+
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="64" y="196" font-size="78" letter-spacing="16" fill="#F7F3E8">ARCANUM</text>
+    <text x="64" y="268" font-size="22" fill="#D9CEB4">Dai un nome e una data di nascita: ottieni</text>
+    <text x="64" y="300" font-size="22" fill="#D9CEB4">numerologia, 78 arcani e una lettura in chiaro.</text>
+  </g>
+  <line x1="64" y1="224" x2="300" y2="224" stroke="#D4AF37" stroke-width="1.5"/>
+
+  <!-- la stesa: tre carte 172×274 col passo di .spread-md, le misure dell'app -->
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <g fill="#FDFBF5" fill-opacity="0.62" font-size="18" letter-spacing="2.5">
+      <text x="678" y="82">PASSATO</text>
+      <text x="876" y="82">PRESENTE</text>
+      <text x="1074" y="82">FUTURO</text>
+    </g>
+
+    <g transform="translate(592 98)">
+      <use href="#card"/>
+      <text x="86" y="27" font-size="19" letter-spacing="2.5" fill="#D4AF37">XVII</text>
+      <use href="#glyph-star" transform="translate(86 96)"/>
+      <text x="86" y="156" font-size="20" letter-spacing="1" fill="#FDFBF5">LA STELLA</text>
+      <g font-size="16" font-style="italic" fill="#FDFBF5" fill-opacity="0.62">
+        <text x="86" y="184">Speranza ·</text>
+        <text x="86" y="206">Connessione cosmica</text>
+      </g>
+      <text x="88" y="256" font-size="15" letter-spacing="2.5" fill="#FFDF73">[ DRITTA ]</text>
+    </g>
+
+    <g transform="translate(790 98)">
+      <use href="#card"/>
+      <text x="86" y="27" font-size="19" letter-spacing="2.5" fill="#D4AF37">XVIII</text>
+      <use href="#glyph-moon" transform="translate(86 96)"/>
+      <text x="86" y="156" font-size="20" letter-spacing="1" fill="#FDFBF5">LA LUNA</text>
+      <g font-size="16" font-style="italic" fill="#FDFBF5" fill-opacity="0.62">
+        <text x="86" y="184">Illusione ·</text>
+        <text x="86" y="206">Subconscio</text>
+      </g>
+      <text x="88" y="256" font-size="15" letter-spacing="2.5" fill="#FFDF73">[ DRITTA ]</text>
+    </g>
+
+    <g transform="translate(988 98)">
+      <use href="#card"/>
+      <text x="86" y="27" font-size="19" letter-spacing="2.5" fill="#D4AF37">XIX</text>
+      <use href="#glyph-sun" transform="translate(86 96)"/>
+      <text x="86" y="156" font-size="20" letter-spacing="1" fill="#FDFBF5">IL SOLE</text>
+      <g font-size="16" font-style="italic" fill="#FDFBF5" fill-opacity="0.62">
+        <text x="86" y="184">Splendore ·</text>
+        <text x="86" y="206">Energia vitale</text>
+      </g>
+      <text x="88" y="256" font-size="15" letter-spacing="2.5" fill="#FFDF73">[ DRITTA ]</text>
+    </g>
+  </g>
+</svg>

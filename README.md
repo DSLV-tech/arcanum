@@ -61,6 +61,23 @@ punteggiatura o maiuscole resta la stessa domanda.
 carte, quella del bastone si aggiunge con le ultime quattro: non serve girarne dieci prima di
 leggere una frase.
 
+## Quattordici ranghi, non tredici
+
+I 56 Minori sono quattro semi che vanno dall'Asso al Re, e la corte del tarocco è di quattro
+figure: Fante, Cavaliere, Regina, Re. È il Cavaliere la carta che il mazzo da poker ha perso —
+lì la corte è di tre, J Q K, e ogni seme si ferma a tredici ranghi.
+
+Da qui una somma che viene scambiata spesso. Nelle 52 carte francesi, con A…K da 1 a 13:
+
+- 1+…+13 = **91** per seme, 91 × 4 = **364** — il numero della vecchia lore del calendario:
+  364 + 1 (il jolly) = 365 giorni, 52 carte = 52 settimane, 4 semi = stagioni, 13 ranghi = mesi lunari
+- nel tarocco il quattordicesimo rango c'è: 1+…+14 = **105** per seme, 105 × 4 = **420**
+- la differenza, 420 − 364 = **56**, è il numero stesso degli Arcani Minori
+
+Nel codice è la stessa cosa: `RANK_ID` elenca quattordici posizioni (`A, 2…10, ♟, ♞, ♛, ♚`) e
+ogni carta minore riceve `rank` da 1 a 14 nel suo seme. Le figure prendono in prestito i pezzi
+degli scacchi perché un segno si legge uguale in ogni lingua, come i semi delle carte da gioco.
+
 ## Perché la stessa persona ottiene sempre la stessa lettura
 
 <p align="center">
@@ -89,11 +106,21 @@ apre oggi. I link nuovi portano `v=2` (mazzo completo) e, se serve, `s=<stesa>`;
 </p>
 
 ⛤ *Occult / Dark* e ❦ *Manoscritto Alchemico*, commutabili a runtime e persistenti. Ogni tema
-definisce anche l'inchiostro dei glifi: oro su nero, seppia scura sulla pergamena. I simboli
-arrivano dalle tavole dati come emoji, che il sistema operativo disegna a colori pieni — un
-cavallo marrone, un diamante azzurro in mezzo a una tavolozza d'oro. Un solo filtro CSS li
-riporta tutti allo stesso metallo, così un'emoji e un glifo monocromatico si leggono allo
-stesso modo.
+definisce anche l'inchiostro dei glifi: oro su nero, seppia scura sulla pergamena.
+
+I glifi degli arcani sono disegni a tratto, non emoji: venticinque `<symbol>` in un unico
+sprite SVG — ventuno per i Maggiori (gli Amanti e la Giustizia condividono la bilancia) e
+quattro per i semi, uno per seme — che ogni carta richiama con `<use>`, così lo stesso disegno
+serve tutte le copie. Il tratto è `currentColor`: prende il colore del tema come qualsiasi
+altra linea, senza passare da un filtro. La misura è `1em`, quindi continua a venire dal
+corpo del contenitore, e dove le carte si stringono il segno si ingrossa invece di
+assottigliarsi fino a sparire.
+
+Prima erano emoji, e un'emoji il sistema operativo la disegna a colori pieni — un cavallo
+marrone, un diamante azzurro in mezzo a una tavolozza d'oro. Serviva un filtro CSS per
+riportarle tutte allo stesso metallo, e quel filtro le schiacciava su una tavolozza sola.
+Resta in piedi solo dove le emoji sono rimaste: la griglia dell'identità, coi segni zodiacali
+e gli animali cinesi.
 
 ## Il tavolo su un telefono
 

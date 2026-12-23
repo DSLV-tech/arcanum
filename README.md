@@ -105,13 +105,18 @@ apre oggi. I link nuovi portano `v=2` (mazzo completo) e, se serve, `s=<stesa>`;
        alt="La stessa lettura nel tema Manoscritto Alchemico: fondo pergamena, inchiostro seppia, matrice numerologica a due colonne">
 </p>
 
-⛤ *Occult / Dark* e ❦ *Manoscritto Alchemico*, commutabili a runtime e persistenti. Ogni tema
+*Occult / Dark* e *Manoscritto Alchemico*, commutabili a runtime e persistenti. Ogni tema
 definisce anche l'inchiostro dei glifi: oro su nero, seppia scura sulla pergamena.
 
-I glifi degli arcani sono disegni a tratto, non emoji: venticinque `<symbol>` in un unico
+I ventidue Maggiori hanno un'illustrazione ciascuno (`arte/`), generata con Gemini nello stile
+di una xilografia e ridotta al solo inchiostro: il file è una maschera trasparente, il colore lo
+mette il tema. Sul tavolo compatto, dove un'incisione non si leggerebbe, resta il glifo.
+
+I glifi degli arcani sono disegni a tratto, non emoji: `<symbol>` in un unico
 sprite SVG — ventuno per i Maggiori (gli Amanti e la Giustizia condividono la bilancia) e
 quattro per i semi, uno per seme — che ogni carta richiama con `<use>`, così lo stesso disegno
-serve tutte le copie. Il tratto è `currentColor`: prende il colore del tema come qualsiasi
+serve tutte le copie. Nello stesso sprite stanno le quattro figure di corte, i dodici
+segni zodiacali e i simboli dei chakra. Il tratto è `currentColor`: prende il colore del tema come qualsiasi
 altra linea, senza passare da un filtro. La misura è `1em`, quindi continua a venire dal
 corpo del contenitore, e dove le carte si stringono il segno si ingrossa invece di
 assottigliarsi fino a sparire.
@@ -139,7 +144,7 @@ con avanti/indietro fra quelle già girate. Su un telefono da 375px la Croce Cel
 
 - **Nessuna richiesta a terze parti.** I font sono self-hostati in `fonts/`: nessun IP dei visitatori raggiunge un CDN, e la PWA rende correttamente anche a installazione offline a freddo.
 - **I permalink viaggiano nel fragment.** I parametri stanno dopo il `#`, che i browser non trasmettono mai al server: nome e data di nascita non finiscono nei log di accesso né nell'header `Referer`.
-- **Nessuna raccolta di dati.** L'unica cosa che può essere conservata è la lettura che *tu* chiedi di ricordare, in `localStorage`, su quel solo dispositivo. Restano lì anche tema e lingua. "Dimentica questi dati" li cancella subito e "Purga Dati" li cancella davvero.
+- **Nessuna raccolta di dati.** L'unica cosa che può essere conservata è la lettura che *tu* chiedi di ricordare, in `localStorage`, su quel solo dispositivo. Restano lì anche tema e lingua. "Dimentica questi dati" li cancella subito e "Chiudi e cancella i dati" fa lo stesso a fine lettura.
 - **Accessibilità WCAG AAA come standard** — contrasto ≥7:1 su entrambi i temi, target touch ≥44px, interlinea ≥1.5, navigazione da tastiera dei tarocchi, `prefers-reduced-motion`. La checklist dell'audit è in [`ACCESSIBILITA-AAA.md`](ACCESSIBILITA-AAA.md).
 
 ## Usare
@@ -251,7 +256,7 @@ npm run preview
 
 - **Memoria opt-in.** Una casella, mai spuntata di suo, fa ricordare la lettura a *questo* browser: al ritorno un pannello accoglie con la data di oggi e riapre la lettura nella lingua e nella stesa lasciate.
 
-- Animazioni ottimizzate: particelle scalate sul viewport, pausa automatica a tab nascosta, rispetto di `prefers-reduced-motion`.
+- Animazioni solo dove spiegano qualcosa (una carta che si gira, un pannello che si apre), nessuna in ciclo oltre all'indicatore di caricamento, con rispetto di `prefers-reduced-motion`.
 
 - I quattro font sono sotto **SIL Open Font License 1.1**: il testo integrale di ogni licenza e le attribuzioni sono in `fonts/`, come la licenza richiede per la redistribuzione.
 
@@ -261,7 +266,7 @@ npm run preview
 
 ## Stack
 
-`HTML5` · `CSS3` · `Vanilla JS` · `Canvas API` · font self-hostati (SIL OFL 1.1)
+`HTML5` · `CSS3` · `Vanilla JS` · font self-hostati (SIL OFL 1.1)
 
 ---
 

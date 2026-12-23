@@ -15,7 +15,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 
 | Criterio | Livello | Stato | Note ARCANUM |
 |---|---|---|---|
-| 1.1.1 Contenuti non testuali | A | ✅ | Canvas decorativi con `aria-hidden`; pulsanti-icona (⛤ ❦) con `aria-label`; glifi/emoji accompagnati da testo. |
+| 1.1.1 Contenuti non testuali | A | ✅ | Carte e glifi decorativi con `aria-hidden`; pulsante del tema con `aria-label`; i simboli sono sempre accompagnati da testo. |
 | 1.3.1 Info e relazioni | A | ✅ | `label` collegate agli input, sezioni come heading (`role=heading aria-level=2`), liste semantiche (`<ol>`). |
 | 1.3.2 Sequenza significativa | A | ✅ | Ordine DOM = ordine di lettura logico. |
 | 1.3.5 Identificare lo scopo dell'input | AA | ✅ | `autocomplete="name"`, `type="date"`. |
@@ -40,7 +40,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | **2.1.3 Tastiera (nessuna eccezione)** | **AAA** | 🔍 | **Da verificare** con navigazione sola tastiera dell'intero flusso (form → risultati → flip carte → sequenza → share). |
 | 2.2.1 Tempi regolabili | A | ✅ | Nessun limite di tempo sull'interazione utente. |
 | **2.2.3 Nessun limite di tempo** | **AAA** | ✅ | Il loader è puramente decorativo (~2,5s), non un timeout imposto all'utente. |
-| 2.3.1 Tre lampeggiamenti (soglia) | A | ✅ | Animazioni lente (glitch 8s, flicker 6s, scanline 5s): nessun flash. |
+| 2.3.1 Tre lampeggiamenti (soglia) | A | ✅ | Nessuna animazione in ciclo, tranne l'indicatore di caricamento: nessun flash. |
 | **2.3.2 Tre lampeggiamenti (nessuna eccezione)** | **AAA** | ✅ | Nessuna animazione supera 3 flash/secondo; `prefers-reduced-motion` annulla comunque le animazioni. |
 | 2.4.3 Ordine del focus | A | ✅ | Ordine naturale del DOM. |
 | 2.4.7 Focus visibile | AA | ✅ | `:focus-visible` con outline oro 2px + offset. |
@@ -85,7 +85,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | 4.1.2 Nome, ruolo, valore | A | ✅ | `aria-pressed` sugli switch, `aria-expanded`/`aria-controls` su toggle compat e sequenza, ruoli corretti. |
 | 4.1.3 Messaggi di stato | AA | ✅ | Loader e toast con `role=status` + `aria-live=polite`. |
 
-**Supporto extra:** blocco `@media (forced-colors: active)` — in modalità Alto contrasto/colori forzati i livelli decorativi (canvas, fog, scanline, vignette) vengono nascosti e ogni superficie/controllo mantiene un bordo visibile con i colori di sistema; il focus usa `Highlight`.
+**Supporto extra:** blocco `@media (forced-colors: active)` — in modalità Alto contrasto/colori forzati ogni superficie/controllo mantiene un bordo visibile con i colori di sistema; il focus usa `Highlight`.
 
 ---
 
@@ -109,7 +109,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
    Con un color picker, misura l'outline oro sul focus contro lo sfondo adiacente in **entrambi i temi**: target ≥3:1 e spessore adeguato.
 
 6. **Movimento ridotto** (2.3.x)
-   Attiva "Riduci movimento" nel sistema: canvas fermi su un frame, animazioni disattivate, funzionalità intatte.
+   Attiva "Riduci movimento" nel sistema: animazioni disattivate, funzionalità intatte.
 
 7. **Forced colors / Alto contrasto**
    Attiva la modalità colori forzati (Windows High Contrast): verifica che testo e bordi restino percepibili (eventuale aggiunta futura di supporto `forced-colors`).

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { INDEX } from './harness.mjs';
+import { INDEX, loadEngine } from './harness.mjs';
 
 /* INDEX may be a mutated copy in a temp directory (see tools/mutation-check.mjs),
    so only the HTML comes from there. Every sibling file — sw.js, the manifest,
@@ -107,6 +107,17 @@ test('every file the service worker precaches actually exists', () => {
     for (const a of assets) {
         assert.ok(existsSync(join(ROOT, a)), `sw.js precaches a missing file: ${a}`);
     }
+});
+
+test('every Major has an illustration of its own, available offline', () => {
+    // VI e XI dividono il glifo della bilancia: senza `art` dividerebbero anche il disegno
+    const names = loadEngine().MAJOR_META.map((m) => m.art || m.sym);
+    assert.equal(new Set(names).size, 22, 'two Majors share an illustration');
+    for (const n of names) {
+        assert.ok(sw.includes(`'./arte/${n}.webp'`), `sw.js does not precache arte/${n}.webp`);
+    }
+    assert.equal(readdirSync(join(ROOT, 'arte')).filter((f) => f.endsWith('.webp')).length, 22,
+        'orphan illustrations are shipped');
 });
 
 test('the cache name is bumped away from earlier releases', () => {

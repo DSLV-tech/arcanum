@@ -25,7 +25,7 @@ const FILES = [
     'icon-512.png',
     'icon-maskable-512.png'
 ];
-const DIRS = ['fonts'];
+const DIRS = ['fonts', 'arte'];
 
 /* Anything matching these must never appear in _site. */
 const FORBIDDEN = [

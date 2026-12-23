@@ -3,7 +3,7 @@
      fall back to cache when offline.
    - Other assets (icons, manifest, fonts): cache-first for speed/offline.
    Bump CACHE when you ship changes to force old caches to clear. */
-const CACHE = 'arcanum-v10';
+const CACHE = 'arcanum-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,29 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
+  // i ventidue Maggiori; la registrazione parte dopo il load, quindi non rallentano l'apertura
+  './arte/matto.webp',
+  './arte/mago.webp',
+  './arte/papessa.webp',
+  './arte/imperatrice.webp',
+  './arte/imperatore.webp',
+  './arte/papa.webp',
+  './arte/amanti.webp',
+  './arte/carro.webp',
+  './arte/forza.webp',
+  './arte/eremita.webp',
+  './arte/ruota.webp',
+  './arte/giustizia.webp',
+  './arte/appeso.webp',
+  './arte/morte.webp',
+  './arte/temperanza.webp',
+  './arte/diavolo.webp',
+  './arte/torre.webp',
+  './arte/stella.webp',
+  './arte/luna.webp',
+  './arte/sole.webp',
+  './arte/giudizio.webp',
+  './arte/mondo.webp',
   // fonts are precached so a cold offline install renders correctly
   './fonts/cinzel-400-800-latin-ext.woff2',
   './fonts/cinzel-400-800-latin.woff2',

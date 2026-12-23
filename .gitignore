@@ -1,5 +1,9 @@
 # Assembled by `npm run build`; GitHub Actions rebuilds it on every deploy.
 _site/
 
+# Built by the graphify skill: graph, report and extraction cache.
+# Regenerated on demand from the sources, so it is not part of the repo.
+graphify-out/
+
 node_modules/
 .DS_Store

@@ -5,8 +5,8 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#020202",
-  "theme_color": "#020202",
+  "background_color": "#141210",
+  "theme_color": "#141210",
   "lang": "it",
   "categories": ["lifestyle", "entertainment"],
   "icons": [

@@ -380,7 +380,6 @@
             border-radius: 8px; box-shadow: var(--card-shadow);
             font-family: var(--serif); font-size: 14px; line-height: 1;
         }
-        .hero-card .glyph { font-size: 96px; margin: 0; stroke-width: 1.5; }
         .hero-card:nth-child(1) { transform: rotate(-5deg); }
         .hero-card:nth-child(2) { transform: translateY(-8px); margin-left: -12px; z-index: 1; }
         .hero-card:nth-child(3) { transform: rotate(5deg); margin-left: -12px; }
@@ -695,7 +694,6 @@
         .reversed-content .arte, .dcm-frame .arte.rev { transform: rotate(180deg); }
         .dcm-frame .arte { position: absolute; inset: 56px 24px 24px; }
         .hero-card .arte { flex: 1; width: 100%; }
-        .hero-card .glyph { display: none; }
         /* Rimpicciolendo, un tratto sottile si perde: sotto i 40px il segno si
            ingrossa per restare della stessa densità. */
         .theme-btn .glyph, .suit-glyph .glyph { stroke-width: 3; }
@@ -1037,10 +1035,13 @@
         @media (max-width: 1040px) {
             #input-section h1 { font-size: clamp(1.5rem, 7.8vw, 3.25rem); }
             #input-section { grid-template-columns: minmax(0, 560px); justify-content: center; gap: 32px; }
-            .hero-cards { margin-top: 32px; }
-            .hero-card { width: 84px; height: 136px; padding: 16px 8px; gap: 16px; font-size: 14px; }
-            .hero-card .glyph { display: block; font-size: 60px; stroke-width: 2; }
-            .hero-card .arte { display: none; }
+            /* Le tre carte si dividono la colonna e restano illustrate: il margine
+               ai lati lascia posto alla rotazione delle due esterne. */
+            .hero-cards { margin: 32px 8px 0; justify-content: center; }
+            .hero-card {
+                width: min(172px, calc((100% + 24px) / 3)); height: auto; aspect-ratio: 172 / 280;
+                padding: 14px 10px 12px; gap: 8px;
+            }
             .hero-card::before { inset: 4px; }
             .identity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -1196,9 +1197,9 @@
                 <h1 data-i18n="heroTitle">Numeri e tarocchi dal tuo nome</h1>
                 <p class="desc" data-i18n="desc">Quattro numeri pitagorici, il tuo segno e una stesa dal mazzo completo di 78 arcani.</p>
                 <div class="hero-cards" aria-hidden="true">
-                    <div class="hero-card"><span>XVII</span><div class="arte" style="--arte:url(arte/stella.webp)"></div><svg class="glyph" viewBox="0 0 48 48"><use href="#g-stella"/></svg></div>
-                    <div class="hero-card"><span>XVIII</span><div class="arte" style="--arte:url(arte/luna.webp)"></div><svg class="glyph" viewBox="0 0 48 48"><use href="#g-luna"/></svg></div>
-                    <div class="hero-card"><span>XIX</span><div class="arte" style="--arte:url(arte/sole.webp)"></div><svg class="glyph" viewBox="0 0 48 48"><use href="#g-sole"/></svg></div>
+                    <div class="hero-card"><span>XVII</span><div class="arte" style="--arte:url(arte/stella.webp)"></div></div>
+                    <div class="hero-card"><span>XVIII</span><div class="arte" style="--arte:url(arte/luna.webp)"></div></div>
+                    <div class="hero-card"><span>XIX</span><div class="arte" style="--arte:url(arte/sole.webp)"></div></div>
                 </div>
             </div>
 

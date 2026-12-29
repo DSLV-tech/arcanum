@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%"
-       alt="ARCANUM — dai un nome e una data di nascita, ottieni numerologia, 78 arcani e una lettura in chiaro">
+  <img src="./assets/readme/hero.jpg" width="100%"
+       alt="Arcanum: dai un nome e una data di nascita, ottieni numerologia, 78 arcani e una lettura in chiaro. Accanto, tre carte illustrate: La Stella, La Luna e Il Sole">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="./assets/readme/shot-spread-occult.jpg" width="100%"
-       alt="La stesa I Tre Sigilli: tre arcani rivelati — Quattro di Coppe, Il Mondo e Il Sole — con posizione, orientamento e significato sotto ogni carta">
+       alt="La stesa I Tre Sigilli: tre arcani rivelati, La Temperanza, La Papessa e Il Matto, con posizione e significato sotto ogni carta">
 </p>
 
 ---
@@ -31,7 +31,7 @@ Gira interamente nel browser: un solo `index.html`, nessun build step, nessun se
 - **Matrice numerologica** — Sentiero di Vita, Espressione, Anima, Personalità
 - **Identità cosmica** — segno occidentale, animale cinese (sul Capodanno lunare, tabella 1900–2100, quindi chi nasce a gennaio ottiene l'animale giusto), chakra dominante, pietra portafortuna
 - **Carta del Giorno e cicli personali** — anno, mese e giorno: cambiano nel tempo
-- **78 arcani** — 22 Maggiori e 56 Minori, con significati nella tradizione Rider-Waite-Smith
+- **78 arcani** — 22 Maggiori illustrati e 56 Minori, con significati nella tradizione Rider-Waite-Smith
 - **Quattro stese**, ognuna con la sua lettura narrativa
 - **Analisi di compatibilità** fra due soggetti, opzionale
 - **Il Codice degli Arcani** — la Sequenza Sacra 0→XXI e i quattro semi dei Minori
@@ -74,9 +74,10 @@ Da qui una somma che viene scambiata spesso. Nelle 52 carte francesi, con A…K 
 - nel tarocco il quattordicesimo rango c'è: 1+…+14 = **105** per seme, 105 × 4 = **420**
 - la differenza, 420 − 364 = **56**, è il numero stesso degli Arcani Minori
 
-Nel codice è la stessa cosa: `RANK_ID` elenca quattordici posizioni (`A, 2…10, ♟, ♞, ♛, ♚`) e
-ogni carta minore riceve `rank` da 1 a 14 nel suo seme. Le figure prendono in prestito i pezzi
-degli scacchi perché un segno si legge uguale in ogni lingua, come i semi delle carte da gioco.
+Nel codice è la stessa cosa: `RANK_ID` elenca quattordici posizioni (`A`, da `2` a `10`, `fante`,
+`cavaliere`, `regina`, `re`) e ogni carta minore riceve `rank` da 1 a 14 nel suo seme. Le figure
+sono disegnate come i pezzi degli scacchi, perché un segno si legge uguale in ogni lingua, come
+i semi delle carte da gioco.
 
 ## Perché la stessa persona ottiene sempre la stessa lettura
 
@@ -102,43 +103,39 @@ apre oggi. I link nuovi portano `v=2` (mazzo completo) e, se serve, `s=<stesa>`;
 
 <p align="center">
   <img src="./assets/readme/shot-matrix-manuscript.jpg" width="100%"
-       alt="La stessa lettura nel tema Manoscritto Alchemico: fondo pergamena, inchiostro seppia, matrice numerologica a due colonne">
+       alt="La stessa lettura nel tema Manoscritto Alchemico: fondo pergamena, inchiostro seppia, i numeri della matrice in schede affiancate">
 </p>
 
-*Occult / Dark* e *Manoscritto Alchemico*, commutabili a runtime e persistenti. Ogni tema
-definisce anche l'inchiostro dei glifi: oro su nero, seppia scura sulla pergamena.
+*Occult / Dark* e *Manoscritto Alchemico* si alternano con un pulsante e la scelta resta
+memorizzata. Le carte sono di carta in entrambi: inchiostro seppia su fondo chiaro, come un
+mazzo stampato. Attorno cambia il tavolo, quasi nero con un accento oro oppure pergamena.
 
-I ventidue Maggiori hanno un'illustrazione ciascuno (`arte/`), generata con Gemini nello stile
-di una xilografia e ridotta al solo inchiostro: il file è una maschera trasparente, il colore lo
-mette il tema. Sul tavolo compatto, dove un'incisione non si leggerebbe, resta il glifo.
+**I ventidue Maggiori hanno un'illustrazione ciascuno** (`arte/`), generata con Gemini nello
+stile di una xilografia e ridotta al solo inchiostro: il file è una maschera trasparente, il
+colore lo mette il tema. Sul tavolo compatto, dove un'incisione non si leggerebbe, resta il glifo.
 
-I glifi degli arcani sono disegni a tratto, non emoji: `<symbol>` in un unico
-sprite SVG — ventuno per i Maggiori (gli Amanti e la Giustizia condividono la bilancia) e
-quattro per i semi, uno per seme — che ogni carta richiama con `<use>`, così lo stesso disegno
-serve tutte le copie. Nello stesso sprite stanno le quattro figure di corte, i dodici
-segni zodiacali e i simboli dei chakra. Il tratto è `currentColor`: prende il colore del tema come qualsiasi
-altra linea, senza passare da un filtro. La misura è `1em`, quindi continua a venire dal
-corpo del contenitore, e dove le carte si stringono il segno si ingrossa invece di
+**I glifi sono disegni a tratto, non emoji.** Stanno in un unico sprite SVG e ogni carta li
+richiama con `<use>`, così lo stesso disegno serve tutte le copie: ventuno per i Maggiori (gli
+Amanti e la Giustizia condividono la bilancia), quattro per i semi, quattro per le figure di
+corte, dodici per lo zodiaco, più chakra e pietra portafortuna. I segni cinesi sono invece i
+caratteri dei dodici rami terrestri, quelli con cui li scrive il calendario.
+
+Il tratto è `currentColor`, quindi prende il colore del tema come qualsiasi altra linea, senza
+filtri. La misura è `1em`, e dove le carte si stringono il segno si ingrossa invece di
 assottigliarsi fino a sparire.
-
-Prima erano emoji, e un'emoji il sistema operativo la disegna a colori pieni — un cavallo
-marrone, un diamante azzurro in mezzo a una tavolozza d'oro. Serviva un filtro CSS per
-riportarle tutte allo stesso metallo, e quel filtro le schiacciava su una tavolozza sola.
-Resta in piedi solo dove le emoji sono rimaste: la griglia dell'identità, coi segni zodiacali
-e gli animali cinesi.
 
 ## Il tavolo su un telefono
 
 <p align="center">
   <img src="./assets/readme/shot-celtic-mobile.jpg" width="300"
-       alt="La Croce Celtica a 375px: mini-carte che conservano la figura della croce, con il bastone di quattro carte sotto e il contatore 10 / 10">
+       alt="La Croce Celtica a 375px: mini-carte che conservano la figura della croce, il bastone di quattro carte sotto e il pannello con il significato della carta scelta">
 </p>
 
 Sotto i 1040px la Croce Celtica — e sotto i 560px i Quattro Semi — passa a mini-carte che
 **conservano la figura della stesa**: la croce resta una croce, il bastone resta un gruppo a
 parte. Il significato per esteso si apre in un pannello sotto il tavolo, una carta alla volta,
-con avanti/indietro fra quelle già girate. Su un telefono da 375px la Croce Celtica scende da
-**3288px (quattro schermate) a 953px**, pannello di dettaglio compreso.
+con avanti/indietro fra quelle già girate. Su un telefono da 375px la Croce Celtica occupa
+**circa 970px**, pannello di dettaglio compreso: poco più di una schermata.
 
 ## Cosa non lascia il tuo dispositivo
 
@@ -156,6 +153,7 @@ la cartella su GitHub Pages o su qualsiasi hosting statico.
 | File | Cos'è |
 | --- | --- |
 | `index.html` | l'app completa |
+| `arte/` | le 22 illustrazioni dei Maggiori, WebP trasparenti (~1,1 MB) |
 | `fonts/` | 18 woff2 self-hostati (~212 KB) più le licenze OFL e le attribuzioni |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | supporto PWA |
 | `test/`, `tools/`, `package.json` | suite di test e script di build — **non vengono pubblicati** |
@@ -219,7 +217,7 @@ git push origin main
 Il sito è live su <https://dslv-tech.github.io/arcanum/>.
 
 `tools/build-site.mjs` assembla `_site/` con una **allowlist esplicita**: solo `index.html`, i
-file PWA, le icone e `fonts/` — 29 file. L'allowlist è la scelta giusta rispetto a un elenco di
+file PWA, le icone, `fonts/` e `arte/` — 51 file. L'allowlist è la scelta giusta rispetto a un elenco di
 esclusioni: un file aggiunto in futuro dev'essere nominato per raggiungere il web, non escluso
 per restarne fuori. Per vedere in anticipo cosa verrà pubblicato:
 
@@ -236,21 +234,21 @@ npm run preview
 
 <br>
 
-- **Tipografia responsive misurata.** La matrice numerologica è una griglia **2×2**, non una riga di quattro. La spiegazione di ogni numero è sempre visibile — prima era trasparente finché il mouse non ci passava sopra, quindi su un desktop le quattro schede erano scatole con un terzo di vuoto in fondo e su un tablet quel testo non si rivelava mai. Con il testo visibile, quattro colonne danno **30 caratteri per riga** dentro un contenitore da 1100px: per arrivare a 45 ne servirebbero 1372, quindi la riga da quattro è incompatibile con la misura, non solo stretta. A due colonne la misura è **62-67 caratteri**; sotto i 560px si scende a **una colonna** (45-47 caratteri). Le carte identità restano a due colonne perché contengono due o tre parole ciascuna.
+- **La matrice è una griglia 2×2, non una riga di quattro.** Ogni scheda porta prosa, sempre visibile: in quattro colonne la riga di testo scenderebbe molto sotto i 45 caratteri. La cifra sta a sinistra in una colonna fissa, così i quattro testi partono allineati anche quando il numero è un maestro a due cifre. Sul telefono le schede si impilano in una colonna. L'identità, che contiene due o tre parole per voce, sta su quattro colonne e scende a due sugli schermi più stretti.
 
-- **Scala tipografica fluida.** I corpi display (il nome sulla lettura, il titolo del pannello, i numeri della matrice) sono `clamp()` invece di tre tappe fisse ai breakpoint, quindi non c'è più il salto di 16px fra 900 e 901 pixel. Agli estremi i valori coincidono con quelli di prima: 30px sul telefono, 52px sul desktop.
+- **Titoli fluidi.** Il titolo della prima schermata e il nome sulla lettura sono `clamp()` invece di tappe fisse ai breakpoint: il nome va da 32px sul telefono a 56px sul desktop, senza salti in mezzo.
 
 - **Spezzatura del testo curata.** `text-wrap: balance` su titoli, etichette e pulsanti (nessuna parola isolata sull'ultima riga), `text-wrap: pretty` sui paragrafi, sillabazione automatica come rete di sicurezza nelle colonne strette con `hyphenate-limit-chars: 7 3 3`. Nessuna parola viene mai troncata senza trattino, verificato a 320px e 375px in tutte e tre le lingue.
 
 - **Una sola soglia per il tavolo compatto.** I breakpoint vivono in `COMPACT_MQ` nel JS, che assegna al tavolo la classe `board-compact`; il CSS reagisce alla classe. Così il momento in cui il tavolo si rimpicciolisce e il momento in cui compare il pannello di dettaglio non possono divergere.
 
-- **I glifi sono tutti la stessa incisione.** Un solo filtro (`--ink-glyph`, ridefinito dal tema) riporta le emoji delle tavole dati allo stesso metallo. I segni zodiacali portano il selettore di presentazione testuale `U+FE0E`, senza il quale Apple li disegna come badge pieni. I sette chakra erano sette **pallini colorati** — l'unica cosa che distingueva un chakra dall'altro era la tinta: ora sono gli **yantra** della tradizione (triangolo verso il basso per Muladhara, falce per Svadhisthana, triangolo di fuoco per Manipura, esagramma per Anahata, cerchio per Vishuddha, cerchio col punto per Ajna, stella del loto per Sahasrara), glifi di testo che prendono il colore del tema invece di imporre il proprio.
+- **I chakra non si distinguono per il colore.** Erano sette pallini, e l'unica differenza fra l'uno e l'altro era la tinta. Ora sono gli **yantra** della tradizione (triangolo verso il basso per Muladhara, falce per Svadhisthana, triangolo di fuoco per Manipura, esagramma per Anahata, cerchio per Vishuddha, cerchio col punto per Ajna, stella del loto per Sahasrara), disegni dello stesso sprite che prendono il colore del tema invece di imporre il proprio.
+
+- **Le illustrazioni non rallentano l'apertura.** Il service worker si registra dopo il `load` e solo allora mette in cache le ventidue immagini: la prima lettura parte subito e le successive funzionano anche offline.
 
 - **La polarità del Sì/No è argomentata carta per carta**, non tarata su una percentuale: il Papa consiglia, gli Amanti mettono davanti a una scelta, la Ruota gira — nessuno dei tre dice sì. Fanti e Cavalieri annunciano e non decidono. Letti prima come assensi, facevano rispondere "sì" al 47% e "dipende" al 22%; ora la distribuzione è 39 / 30 / 31, e un test impedisce che qualunque responso scenda sotto il 20% o superi il 45%. La polarità vive in `ARCANA_META`, non nei testi, così il responso non cambia con la lingua.
 
 - **Un link incollato a scheda aperta funziona.** Cambiare solo il frammento è una navigazione nello stesso documento, quindi nulla si ricarica e chi riceve il link resterebbe davanti alla propria vecchia lettura. Un gestore di `hashchange` riapre la lettura condivisa — e distingue un permalink dalle ancore di sezione della barra di navigazione, che sono frammenti anche loro.
-
-- **La pergamena ha una fibra.** Due trame incrociate in testa alla pila di gradienti del tema Manoscritto. Sono gradienti CSS, non un'immagine: nessuna richiesta in più e nessun byte nel pacchetto offline.
 
 - **Il Codice degli Arcani si apre a fisarmonica.** I quattro semi dei Minori, chiusi, mostrano seme, elemento, ambito e numero di carte; si apre solo quello che interessa. È un `<details>` nativo, quindi funziona da tastiera e viene annunciato come espandibile senza una riga di script.
 

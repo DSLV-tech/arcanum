@@ -309,7 +309,12 @@
             gap: 16px;
             border-bottom: 1px solid var(--line);
         }
-        .brand-logo { font-family: var(--serif-deco); font-size: 20px; line-height: 1; color: var(--text); }
+        .brand-logo {
+            display: flex; align-items: center; gap: 12px;
+            font-family: var(--serif-deco); font-size: 20px; line-height: 1; color: var(--text);
+        }
+        /* La A e' un foro nella carta: un solo colore, quindi segue il tema da se'. */
+        .brand-mark { height: 40px; width: auto; flex: none; fill: currentColor; }
         .header-right { display: flex; align-items: center; gap: 12px; }
 
         /* The languages are one segmented control (a single outline, hairline
@@ -1043,9 +1048,18 @@
             .numero-grid { grid-template-columns: 1fr; }
             .daily-card-wrap { flex-direction: column; align-items: flex-start; gap: 24px; }
         }
+        /* Sotto i 375px simbolo e nome non stanno accanto ai comandi: resta il
+           simbolo, e il nome rimane per gli screen reader. */
+        @media (max-width: 374px) {
+            .brand-logo span {
+                position: absolute; width: 1px; height: 1px;
+                clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+            }
+        }
         @media (max-width: 560px) {
             header { padding: 8px 16px; }
-            .brand-logo { font-size: 18px; }
+            .brand-logo { font-size: 18px; gap: 8px; }
+            .brand-mark { height: 36px; }
             .header-right { gap: 8px; }
             .lang-btn { padding: 0 8px; }
             main { padding: 40px 16px 64px; }
@@ -1159,7 +1173,10 @@
 </defs></svg>
 
     <header>
-        <div class="brand-logo">ARCANUM</div>
+        <div class="brand-logo">
+            <svg class="brand-mark" viewBox="0 0 200 288" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 0H184A16 16 0 0 1 200 16V272A16 16 0 0 1 184 288H16A16 16 0 0 1 0 272V16A16 16 0 0 1 16 0ZM100 49L157 215Q161 226 174 228V235H121L109.5 166A21 21 0 1 0 90.5 166L79 235H26V228Q39 226 43 215Z"/></svg>
+            <span>ARCANUM</span>
+        </div>
         <div class="header-right">
             <!-- One toggle rather than two buttons: a binary choice does not need
                  two controls, and on a phone the pair doubled the header height. -->

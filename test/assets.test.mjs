@@ -66,10 +66,10 @@ test('every font-family used in CSS variables is actually declared', () => {
     );
     // families named in the :root / theme custom properties
     const used = new Set(
-        [...html.matchAll(/--(?:mono|syne|serif|serif-deco):\s*([^;]+);/g)]
+        [...html.matchAll(/--(?:mono|syne|serif):\s*([^;]+);/g)]
             .flatMap((m) => [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]))
     );
-    assert.ok(used.size >= 4, `expected several font stacks, got ${[...used]}`);
+    assert.ok(used.size >= 3, `expected several font stacks, got ${[...used]}`);
     for (const fam of used) {
         assert.ok(declaredFamilies.has(fam), `'${fam}' used but never @font-face'd`);
     }
@@ -259,7 +259,6 @@ test('bundled fonts ship with their OFL licence and attribution', () => {
     // licence violation, and it is invisible until someone checks.
     const dir = join(ROOT, 'fonts');
     const licences = readdirSync(dir).filter((f) => /^OFL-.*\.txt$/.test(f));
-    assert.ok(licences.length >= 4, `only ${licences.length} licence files`);
     for (const f of licences) {
         const text = readFileSync(join(dir, f), 'utf8');
         assert.match(text, /SIL OPEN FONT LICENSE Version 1\.1/, `${f} is not an OFL text`);
@@ -271,6 +270,8 @@ test('bundled fonts ship with their OFL licence and attribution', () => {
     const families = new Set(
         [...html.matchAll(/@font-face\s*\{[^}]*font-family:\s*'([^']+)'/g)].map((m) => m[1])
     );
+    assert.ok(licences.length >= families.size,
+        `${licences.length} licence files for ${families.size} families`);
     for (const fam of families) {
         assert.ok(notice.includes(fam), `${fam} is bundled but not credited in fonts/README.txt`);
     }

@@ -67,54 +67,6 @@
           unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
         }
         @font-face {
-          font-family: 'Cinzel Decorative';
-          font-style: normal;
-          font-weight: 400;
-          font-display: swap;
-          src: url(fonts/cinzel-decorative-400-latin-ext.woff2) format('woff2');
-          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-        }
-        @font-face {
-          font-family: 'Cinzel Decorative';
-          font-style: normal;
-          font-weight: 400;
-          font-display: swap;
-          src: url(fonts/cinzel-decorative-400-latin.woff2) format('woff2');
-          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-        }
-        @font-face {
-          font-family: 'Cinzel Decorative';
-          font-style: normal;
-          font-weight: 700;
-          font-display: swap;
-          src: url(fonts/cinzel-decorative-700-latin-ext.woff2) format('woff2');
-          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-        }
-        @font-face {
-          font-family: 'Cinzel Decorative';
-          font-style: normal;
-          font-weight: 700;
-          font-display: swap;
-          src: url(fonts/cinzel-decorative-700-latin.woff2) format('woff2');
-          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-        }
-        @font-face {
-          font-family: 'Cinzel Decorative';
-          font-style: normal;
-          font-weight: 900;
-          font-display: swap;
-          src: url(fonts/cinzel-decorative-900-latin-ext.woff2) format('woff2');
-          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-        }
-        @font-face {
-          font-family: 'Cinzel Decorative';
-          font-style: normal;
-          font-weight: 900;
-          font-display: swap;
-          src: url(fonts/cinzel-decorative-900-latin.woff2) format('woff2');
-          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-        }
-        @font-face {
           font-family: 'DM Mono';
           font-style: italic;
           font-weight: 300;
@@ -232,7 +184,6 @@
             --mono: 'DM Mono', ui-monospace, monospace;
             --syne: 'Syne', sans-serif;
             --serif: 'Cinzel', serif;
-            --serif-deco: 'Cinzel Decorative', serif;
 
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -309,7 +260,12 @@
             gap: 16px;
             border-bottom: 1px solid var(--line);
         }
-        .brand-logo { font-family: var(--serif-deco); font-size: 20px; line-height: 1; color: var(--text); }
+        .brand-logo {
+            display: flex; align-items: center; gap: 12px;
+            font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1; color: var(--text);
+        }
+        /* La A e' un foro nella carta: un solo colore, quindi segue il tema da se'. */
+        .brand-mark { height: 40px; width: auto; flex: none; fill: currentColor; }
         .header-right { display: flex; align-items: center; gap: 12px; }
 
         /* The languages are one segmented control (a single outline, hairline
@@ -375,7 +331,6 @@
             border-radius: 8px; box-shadow: var(--card-shadow);
             font-family: var(--serif); font-size: 14px; line-height: 1;
         }
-        .hero-card .glyph { font-size: 96px; margin: 0; stroke-width: 1.5; }
         .hero-card:nth-child(1) { transform: rotate(-5deg); }
         .hero-card:nth-child(2) { transform: translateY(-8px); margin-left: -12px; z-index: 1; }
         .hero-card:nth-child(3) { transform: rotate(5deg); margin-left: -12px; }
@@ -690,7 +645,6 @@
         .reversed-content .arte, .dcm-frame .arte.rev { transform: rotate(180deg); }
         .dcm-frame .arte { position: absolute; inset: 56px 24px 24px; }
         .hero-card .arte { flex: 1; width: 100%; }
-        .hero-card .glyph { display: none; }
         /* Rimpicciolendo, un tratto sottile si perde: sotto i 40px il segno si
            ingrossa per restare della stessa densità. */
         .theme-btn .glyph, .suit-glyph .glyph { stroke-width: 3; }
@@ -1032,10 +986,13 @@
         @media (max-width: 1040px) {
             #input-section h1 { font-size: clamp(1.5rem, 7.8vw, 3.25rem); }
             #input-section { grid-template-columns: minmax(0, 560px); justify-content: center; gap: 32px; }
-            .hero-cards { margin-top: 32px; }
-            .hero-card { width: 84px; height: 136px; padding: 16px 8px; gap: 16px; font-size: 14px; }
-            .hero-card .glyph { display: block; font-size: 60px; stroke-width: 2; }
-            .hero-card .arte { display: none; }
+            /* Le tre carte si dividono la colonna e restano illustrate: il margine
+               ai lati lascia posto alla rotazione delle due esterne. */
+            .hero-cards { margin: 32px 8px 0; justify-content: center; }
+            .hero-card {
+                width: min(172px, calc((100% + 24px) / 3)); height: auto; aspect-ratio: 172 / 280;
+                padding: 14px 10px 12px; gap: 8px;
+            }
             .hero-card::before { inset: 4px; }
             .identity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -1043,9 +1000,18 @@
             .numero-grid { grid-template-columns: 1fr; }
             .daily-card-wrap { flex-direction: column; align-items: flex-start; gap: 24px; }
         }
+        /* Sotto i 375px simbolo e nome non stanno accanto ai comandi: resta il
+           simbolo, e il nome rimane per gli screen reader. */
+        @media (max-width: 374px) {
+            .brand-logo span {
+                position: absolute; width: 1px; height: 1px;
+                clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+            }
+        }
         @media (max-width: 560px) {
             header { padding: 8px 16px; }
-            .brand-logo { font-size: 18px; }
+            .brand-logo { font-size: 20px; gap: 8px; }
+            .brand-mark { height: 36px; }
             .header-right { gap: 8px; }
             .lang-btn { padding: 0 8px; }
             main { padding: 40px 16px 64px; }
@@ -1159,7 +1125,10 @@
 </defs></svg>
 
     <header>
-        <div class="brand-logo">ARCANUM</div>
+        <div class="brand-logo">
+            <svg class="brand-mark" viewBox="0 0 200 288" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 0H184A16 16 0 0 1 200 16V272A16 16 0 0 1 184 288H16A16 16 0 0 1 0 272V16A16 16 0 0 1 16 0ZM100 49L157 215Q161 226 174 228V235H121L109.5 166A21 21 0 1 0 90.5 166L79 235H26V228Q39 226 43 215Z"/></svg>
+            <span>Arcanum</span>
+        </div>
         <div class="header-right">
             <!-- One toggle rather than two buttons: a binary choice does not need
                  two controls, and on a phone the pair doubled the header height. -->
@@ -1176,12 +1145,12 @@
         <!-- ═══════════════ INPUT ═══════════════ -->
         <div id="input-section">
             <div class="intro">
-                <h1 data-i18n="heroTitle">Numeri e tarocchi dal tuo nome</h1>
+                <h1 data-i18n="heroTitle">Numeri e tarocchi dal tuo nome e dalla tua data di nascita</h1>
                 <p class="desc" data-i18n="desc">Quattro numeri pitagorici, il tuo segno e una stesa dal mazzo completo di 78 arcani.</p>
                 <div class="hero-cards" aria-hidden="true">
-                    <div class="hero-card"><span>XVII</span><div class="arte" style="--arte:url(arte/stella.webp)"></div><svg class="glyph" viewBox="0 0 48 48"><use href="#g-stella"/></svg></div>
-                    <div class="hero-card"><span>XVIII</span><div class="arte" style="--arte:url(arte/luna.webp)"></div><svg class="glyph" viewBox="0 0 48 48"><use href="#g-luna"/></svg></div>
-                    <div class="hero-card"><span>XIX</span><div class="arte" style="--arte:url(arte/sole.webp)"></div><svg class="glyph" viewBox="0 0 48 48"><use href="#g-sole"/></svg></div>
+                    <div class="hero-card"><span>XVII</span><div class="arte" style="--arte:url(arte/stella.webp)"></div></div>
+                    <div class="hero-card"><span>XVIII</span><div class="arte" style="--arte:url(arte/luna.webp)"></div></div>
+                    <div class="hero-card"><span>XIX</span><div class="arte" style="--arte:url(arte/sole.webp)"></div></div>
                 </div>
             </div>
 
@@ -1747,7 +1716,7 @@
             code: 'it', locale: 'it-IT', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
                 headerSub: 'ARCANUM v2.2',
-                heroTitle: 'Numeri e tarocchi dal tuo nome',
+                heroTitle: 'Numeri e tarocchi dal tuo nome e dalla tua data di nascita',
                 desc: 'Quattro numeri pitagorici, il tuo segno e una stesa dal mazzo completo di 78 arcani.',
                 labelName: 'Nome completo',
                 phName: 'Nome e cognome',
@@ -2147,7 +2116,7 @@
             code: 'en', locale: 'en-US', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
                 headerSub: 'ARCANUM v2.2',
-                heroTitle: 'Numbers and tarot from your name',
+                heroTitle: 'Numbers and tarot from your name and date of birth',
                 desc: 'Four Pythagorean numbers, your sign and a spread from the full deck of 78 arcana.',
                 labelName: 'Full name',
                 phName: 'First and last name',
@@ -2547,7 +2516,7 @@
             code: 'es', locale: 'es-ES', docTitle: 'ARCANUM // DSLV.TECH',
             ui: {
                 headerSub: 'ARCANUM v2.2',
-                heroTitle: 'Números y tarot según tu nombre',
+                heroTitle: 'Números y tarot según tu nombre y tu fecha de nacimiento',
                 desc: 'Cuatro números pitagóricos, tu signo y una tirada con la baraja completa de 78 arcanos.',
                 labelName: 'Nombre completo',
                 phName: 'Nombre y apellidos',

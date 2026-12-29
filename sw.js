@@ -3,7 +3,7 @@
      fall back to cache when offline.
    - Other assets (icons, manifest, fonts): cache-first for speed/offline.
    Bump CACHE when you ship changes to force old caches to clear. */
-const CACHE = 'arcanum-v12';
+const CACHE = 'arcanum-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -37,12 +37,6 @@ const ASSETS = [
   // fonts are precached so a cold offline install renders correctly
   './fonts/cinzel-400-800-latin-ext.woff2',
   './fonts/cinzel-400-800-latin.woff2',
-  './fonts/cinzel-decorative-400-latin-ext.woff2',
-  './fonts/cinzel-decorative-400-latin.woff2',
-  './fonts/cinzel-decorative-700-latin-ext.woff2',
-  './fonts/cinzel-decorative-700-latin.woff2',
-  './fonts/cinzel-decorative-900-latin-ext.woff2',
-  './fonts/cinzel-decorative-900-latin.woff2',
   './fonts/dm-mono-300-italic-latin-ext.woff2',
   './fonts/dm-mono-300-italic-latin.woff2',
   './fonts/dm-mono-300-latin-ext.woff2',

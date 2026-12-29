@@ -154,7 +154,7 @@ la cartella su GitHub Pages o su qualsiasi hosting statico.
 | --- | --- |
 | `index.html` | l'app completa |
 | `arte/` | le 22 illustrazioni dei Maggiori, WebP trasparenti (~1,1 MB) |
-| `fonts/` | 18 woff2 self-hostati (~212 KB) più le licenze OFL e le attribuzioni |
+| `fonts/` | 12 woff2 self-hostati (~145 KB) più le licenze OFL e le attribuzioni |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | supporto PWA |
 | `test/`, `tools/`, `package.json` | suite di test e script di build — **non vengono pubblicati** |
 | `.github/workflows/deploy.yml` | test + deploy automatici su GitHub Pages |
@@ -217,7 +217,7 @@ git push origin main
 Il sito è live su <https://dslv-tech.github.io/arcanum/>.
 
 `tools/build-site.mjs` assembla `_site/` con una **allowlist esplicita**: solo `index.html`, i
-file PWA, le icone, `fonts/` e `arte/` — 51 file. L'allowlist è la scelta giusta rispetto a un elenco di
+file PWA, le icone, `fonts/` e `arte/` — 44 file. L'allowlist è la scelta giusta rispetto a un elenco di
 esclusioni: un file aggiunto in futuro dev'essere nominato per raggiungere il web, non escluso
 per restarne fuori. Per vedere in anticipo cosa verrà pubblicato:
 

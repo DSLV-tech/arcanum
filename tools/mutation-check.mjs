@@ -242,13 +242,13 @@ const MUTATIONS = [
     },
     {
         name: 'a UI string dropped from the Spanish dictionary',
-        apply: (s) => s.replace("                tarotReveal: 'Revelar la carta — {pos}',\n", '')
+        apply: (s) => s.replace("                tarotReveal: 'Revelar la carta: {pos}',\n", '')
     },
     {
         name: 'a placeholder lost from an English template',
         apply: (s) => s.replace(
-            'dateInfo: \'Born {d}/{m}/{y} · Life Path {cy} · Personal Year {py}\',',
-            'dateInfo: \'Born {d}/{m}/{y} · Life Path {cy} · Personal Year\','
+            'dateInfo: \'{d}/{m}/{y} · Life Path {cy} · Personal Year {py}\',',
+            'dateInfo: \'{d}/{m}/{y} · Life Path {cy} · Personal Year\','
         )
     },
     {
@@ -263,25 +263,25 @@ const MUTATIONS = [
     },
     {
         name: 'a self-hosted font reference points back at the CDN',
-        apply: (s) => s.replace('src: url(fonts/dm-mono-400-latin.woff2)',
-                                'src: url(https://fonts.gstatic.com/s/dmmono/v14/x.woff2)')
+        apply: (s) => s.replace('src: url(fonts/cinzel-400-800-latin.woff2)',
+                                'src: url(https://fonts.gstatic.com/s/cinzel/v23/x.woff2)')
     },
     {
         name: 'a font is declared but never shipped',
-        apply: (s) => s.replace('url(fonts/syne-600-800-latin.woff2)',
-                                'url(fonts/syne-999-latin.woff2)')
+        apply: (s) => s.replace('url(fonts/cinzel-400-800-latin-ext.woff2)',
+                                'url(fonts/cinzel-999-latin.woff2)')
     },
     {
         name: 'the results view loses its h1',
         apply: (s) => s.replace('<h1 class="masthead-name" id="res-name">',
                                 '<div class="masthead-name" id="res-name">')
-                       .replace('</h1>\n                <div class="masthead-sub"',
-                                '</div>\n                <div class="masthead-sub"')
+                       .replace('</h1>\n                <div class="masthead-foot"',
+                                '</div>\n                <div class="masthead-foot"')
     },
     {
         name: 'a font preload loses crossorigin (font fetched twice)',
-        apply: (s) => s.replace('href="fonts/dm-mono-400-latin.woff2" crossorigin>',
-                                'href="fonts/dm-mono-400-latin.woff2">')
+        apply: (s) => s.replace('href="fonts/cinzel-400-800-latin.woff2" crossorigin>',
+                                'href="fonts/cinzel-400-800-latin.woff2">')
     },
     {
         name: 'a ui key referenced by the code is missing from every dictionary',
@@ -297,7 +297,7 @@ const MUTATIONS = [
     },
     {
         name: 'a font family is bundled without being credited',
-        apply: (s) => s.replace("font-family: 'Syne';", "font-family: 'Syne Uncredited';")
+        apply: (s) => s.replaceAll("font-family: 'Cinzel';", "font-family: 'Cinzel Uncredited';")
     },
     {
         name: 'the entertainment disclaimer is removed from the page',
@@ -321,16 +321,16 @@ const MUTATIONS = [
     },
     {
         name: 'headings lose line balancing',
-        apply: (s) => s.replace('            text-wrap: balance;\n        }', '        }')
+        apply: (s) => s.replaceAll('text-wrap: balance;', '')
     },
     {
         name: 'the numerology cards go back to two columns on phones',
-        apply: (s) => s.replace('.numero-grid { grid-template-columns: 1fr; gap: 12px; }',
+        apply: (s) => s.replace('.numero-grid { grid-template-columns: 1fr; gap: 64px; }',
                                 '.numero-grid { grid-template-columns: 1fr 1fr; gap: 10px; }')
     },
     {
         name: 'hyphenation loses its minimum-fragment limit',
-        apply: (s) => s.replace('            hyphenate-limit-chars: 7 3 3;\n', '')
+        apply: (s) => s.replace('            hyphenate-limit-chars: 10 4 4;\n', '')
     },
 ];
 

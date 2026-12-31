@@ -23,7 +23,8 @@ const FILES = [
     'sw.js',
     'icon-192.png',
     'icon-512.png',
-    'icon-maskable-512.png'
+    'icon-maskable-512.png',
+    'og.jpg'
 ];
 const DIRS = ['fonts', 'arte'];
 

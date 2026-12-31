@@ -131,7 +131,7 @@ export function loadEngine(locationOverrides = {}) {
     const names = [
         'NE', 'ARCANA_META', 'MAJOR_META', 'SUITS', 'SUIT_ELEMENT', 'SPREADS',
         'SPREAD_IDS', 'SPREAD_DEFAULT', 'COMPACT_MQ', 'DECK_SIZE', 'DECK_DEFAULT', 'deckCount',
-        'MAJOR_COUNT', 'yesNoVerdict',
+        'MAJOR_COUNT', 'SUIT_SYM', 'RANK_ID', 'yesNoVerdict',
         'T', 'ZODIAC_ELEMENT', 'ZODIAC_BOUNDARIES',
         'ELEMENT_BY_LIFEPATH', 'CHAKRA_BY_SOUL', 'CNY_FIRST_YEAR', 'CNY_TABLE',
         'REV_CHANCE_SIGIL', 'REV_CHANCE_DAILY',

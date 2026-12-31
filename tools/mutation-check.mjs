@@ -242,7 +242,7 @@ const MUTATIONS = [
     },
     {
         name: 'a UI string dropped from the Spanish dictionary',
-        apply: (s) => s.replace("                tarotReveal: 'Revelar la carta — {pos}',\n", '')
+        apply: (s) => s.replace("                tarotReveal: 'Revelar la carta: {pos}',\n", '')
     },
     {
         name: 'a placeholder lost from an English template',

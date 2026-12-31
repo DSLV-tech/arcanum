@@ -25,9 +25,9 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | **1.4.6 Contrasto avanzato (7:1)** | **AAA** | ✅ | Verificato numericamente ≥7:1 (testo piccolo) e ≥4.5:1 (grande) su entrambi i temi e su tutte le superfici (pagina, card, fronte carta, pannello). |
 | 1.4.8 Presentazione visiva | AAA | 🔍 | Interlinea ≥1.5 ✅, niente giustificato ✅, temi selezionabili dall'utente ✅. **Da verificare**: larghezza blocchi di testo ≤80 caratteri e assenza di scroll orizzontale a testo ingrandito. |
 | **1.4.9 Immagini di testo (nessuna eccezione)** | **AAA** | ✅ | Tutto testo reale. |
-| 1.4.10 Reflow | AA | 🔍 | Layout fluido con breakpoint da 1040 a 374px. **Da verificare** a 320px CSS / zoom 400%. |
+| 1.4.10 Reflow | AA | ✅ | Layout fluido con breakpoint da 1040 a 374px. Provato in Chrome a 320px su homepage, lettura e Croce Celtica: nessuno scorrimento orizzontale della pagina. La fila dei Maggiori scorre di lato per scelta. |
 | 1.4.11 Contrasto non testuale | AA | ✅ | Bordi input/pulsanti e stati focus con contrasto adeguato. |
-| 1.4.12 Spaziatura del testo | AA | 🔍 | Nessuna altezza fissa che tronchi il testo nei blocchi discorsivi. **Da verificare** applicando il bookmarklet "text spacing". |
+| 1.4.12 Spaziatura del testo | AA | ✅ | Provato in Chrome a 320px con interlinea 1.5, lettere 0.12em, parole 0.16em e paragrafi 2em, su homepage e su tutte le stese con Codice e glossario aperti: nessuno scorrimento orizzontale. Si taglia solo la grande scritta decorativa in fondo, nascosta agli screen reader. |
 | 1.4.13 Contenuto su hover/focus | AA | ✅ | Le spiegazioni dei numeri sono visibili anche senza hover (mobile) e con `:focus-within`. |
 
 ---
@@ -37,7 +37,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | Criterio | Livello | Stato | Note ARCANUM |
 |---|---|---|---|
 | 2.1.1 Tastiera | A | ✅ | Tutti i controlli sono `<button>`/`<input>` nativi; le carte dei tarocchi hanno `role=button`, `tabindex=0` e gestione `Enter`/`Spazio`. |
-| **2.1.3 Tastiera (nessuna eccezione)** | **AAA** | 🔍 | **Da verificare** con navigazione sola tastiera dell'intero flusso (form → risultati → flip carte → sequenza → share). |
+| **2.1.3 Tastiera (nessuna eccezione)** | **AAA** | ✅ | Provato in Chrome: con Tab si raggiungono tutti i controlli di homepage e lettura; modulo e carte provati anche con Invio, gli altri sono pulsanti e link nativi. Girata una carta il focus resta lì e il Tab successivo passa a quella dopo. |
 | 2.2.1 Tempi regolabili | A | ✅ | Nessun limite di tempo sull'interazione utente. |
 | **2.2.3 Nessun limite di tempo** | **AAA** | ✅ | L'attesa prima della lettura dura circa 2,5s e mostra il conto del nome; non è un limite imposto all'utente. Con movimento ridotto si accorcia; aprendo un link condiviso o una lettura ricordata non c'è. |
 | 2.3.1 Tre lampeggiamenti (soglia) | A | ✅ | Nessuna animazione in ciclo, nessun flash. |
@@ -47,8 +47,8 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | **2.4.8 Posizione** | **AAA** | ➖ | Single-page, nessuna gerarchia di navigazione. |
 | **2.4.9 Scopo del link (solo link)** | **AAA** | ✅ | Nessun link ambiguo; i pulsanti hanno etichette esplicite. |
 | **2.4.10 Intestazioni di sezione** | **AAA** | ✅ | Ogni sezione dei risultati ha un heading di livello 2. |
-| 2.4.11 Focus non oscurato (min) | AA (2.2) | 🔍 | **Da verificare** che header/toast non coprano l'elemento con focus. |
-| **2.4.12 Focus non oscurato (avanzato)** | **AAA** (2.2) | 🔍 | Come sopra, criterio più stringente. |
+| 2.4.11 Focus non oscurato (min) | AA (2.2) | ✅ | Provato con Tab su tutta la lettura a 1280 e 390px: la barra fissa non copre mai il controllo a fuoco. |
+| **2.4.12 Focus non oscurato (avanzato)** | **AAA** (2.2) | ✅ | Come sopra: la barra fissa non copre nemmeno in parte il controllo a fuoco. |
 | **2.4.13 Aspetto del focus** | **AAA** (2.2) | ✅🔍 | Outline **3px** nel colore d'accento del tema + offset 3px. Resta da **confermare la misura** con color picker. |
 | 2.5.3 Etichetta nel nome | A | ✅ | Nome accessibile dei pulsanti coerente col testo visibile. |
 | 2.5.8 Dimensione target (minimo) | AA (2.2) | ✅ | Superato dal 2.5.5. |

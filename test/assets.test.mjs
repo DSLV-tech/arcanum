@@ -35,7 +35,7 @@ test('no reference to a font CDN survives', () => {
 });
 
 test('every declared @font-face file exists', () => {
-    assert.ok(declaredFonts.length >= 12, `only ${declaredFonts.length} faces declared`);
+    assert.ok(declaredFonts.length >= 2, `only ${declaredFonts.length} faces declared`);
     for (const f of declaredFonts) {
         const p = join(ROOT, 'fonts', f);
         assert.ok(existsSync(p), `missing font file: fonts/${f}`);
@@ -66,11 +66,14 @@ test('every font-family used in CSS variables is actually declared', () => {
     );
     // families named in the :root / theme custom properties
     const used = new Set(
-        [...html.matchAll(/--(?:mono|syne|serif):\s*([^;]+);/g)]
+        [...html.matchAll(/--(?:read|serif):\s*([^;]+);/g)]
             .flatMap((m) => [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]))
     );
-    assert.ok(used.size >= 3, `expected several font stacks, got ${[...used]}`);
+    // the reading stack names faces already on the device: nothing to download
+    const onDevice = new Set(['Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Noto Serif']);
+    assert.ok(used.has('Cinzel'), `the display face is missing, got ${[...used]}`);
     for (const fam of used) {
+        if (onDevice.has(fam)) continue;
         assert.ok(declaredFamilies.has(fam), `'${fam}' used but never @font-face'd`);
     }
 });
@@ -111,13 +114,26 @@ test('every file the service worker precaches actually exists', () => {
 
 test('every Major has an illustration of its own, available offline', () => {
     // VI e XI dividono il glifo della bilancia: senza `art` dividerebbero anche il disegno
-    const names = loadEngine().MAJOR_META.map((m) => m.art || m.sym);
+    const names = loadEngine().MAJOR_META.map((m) => m.sym);
     assert.equal(new Set(names).size, 22, 'two Majors share an illustration');
     for (const n of names) {
         assert.ok(sw.includes(`'./arte/${n}.webp'`), `sw.js does not precache arte/${n}.webp`);
     }
-    assert.equal(readdirSync(join(ROOT, 'arte')).filter((f) => f.endsWith('.webp')).length, 22,
-        'orphan illustrations are shipped');
+});
+
+test('every court card and every suit sign is engraved, available offline', () => {
+    const { ARCANA_META, SUIT_SYM, RANK_ID } = loadEngine();
+    const suits = Object.values(SUIT_SYM);
+    const names = suits.flatMap((s) => [`seme-${s}`, `seme-${s}-carta`,
+        ...RANK_ID.slice(10).map((r) => `${r}-${s}`)]);
+    assert.equal(names.length, 24);
+    for (const n of names) {
+        assert.ok(sw.includes(`'./arte/${n}.webp'`), `sw.js does not precache arte/${n}.webp`);
+    }
+    const majors = ARCANA_META.slice(0, 22).map((m) => m.sym);
+    const wanted = new Set([...majors, ...names].map((n) => `${n}.webp`));
+    const orphans = readdirSync(join(ROOT, 'arte')).filter((f) => !wanted.has(f));
+    assert.deepEqual(orphans, [], `orphan illustrations are shipped: ${orphans.join(', ')}`);
 });
 
 test('the cache name is bumped away from earlier releases', () => {
@@ -152,11 +168,15 @@ test('social preview metadata is coherent', () => {
     };
     const img = meta('og:image');
     assert.ok(img, 'no og:image');
-    assert.ok(existsSync(join(ROOT, img)), `og:image missing on disk: ${img}`);
+    // crawlers do not resolve relative addresses: the image needs the full one
+    const SITE = 'https://dslv-tech.github.io/arcanum/';
+    assert.ok(img.startsWith(SITE), `og:image is not absolute: ${img}`);
+    assert.ok(existsSync(join(ROOT, img.slice(SITE.length))), `og:image missing on disk: ${img}`);
+    assert.equal(meta('twitter:image'), img);
     const card = meta('twitter:card');
     // summary_large_image needs a wide asset; a square icon must use summary
     if (card === 'summary_large_image') {
-        assert.notMatch(img, /icon-\d+\.png/,
+        assert.doesNotMatch(img, /icon-\d+\.png/,
             'summary_large_image declared but og:image is a square icon');
     }
     assert.ok(meta('og:title') && meta('og:description'));
@@ -201,7 +221,7 @@ test('the publish allowlist refuses to ship the repo-only files', () => {
         assert.ok(guards.some((re) => re.test(p)), `nothing would block ${p}`);
     }
     for (const p of ['index.html', 'sw.js', 'manifest.webmanifest',
-        'icon-192.png', 'icon-maskable-512.png', 'fonts/dm-mono-400-latin.woff2']) {
+        'icon-192.png', 'icon-maskable-512.png', 'fonts/cinzel-400-800-latin.woff2']) {
         assert.ok(!guards.some((re) => re.test(p)), `${p} is wrongly blocked`);
     }
 });

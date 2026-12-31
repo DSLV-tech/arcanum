@@ -3,7 +3,7 @@
      fall back to cache when offline.
    - Other assets (icons, manifest, fonts): cache-first for speed/offline.
    Bump CACHE when you ship changes to force old caches to clear. */
-const CACHE = 'arcanum-v13';
+const CACHE = 'arcanum-v14';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  // i ventidue Maggiori; la registrazione parte dopo il load, quindi non rallentano l'apertura
+  // i Maggiori; la registrazione parte dopo il load, quindi non rallentano l'apertura
   './arte/matto.webp',
   './arte/mago.webp',
   './arte/papessa.webp',
@@ -34,19 +34,34 @@ const ASSETS = [
   './arte/sole.webp',
   './arte/giudizio.webp',
   './arte/mondo.webp',
+  // i Minori: i quattro segni (a colori e su carta) e le sedici figure
+  './arte/cavaliere-bastoni.webp',
+  './arte/cavaliere-coppe.webp',
+  './arte/cavaliere-denari.webp',
+  './arte/cavaliere-spade.webp',
+  './arte/fante-bastoni.webp',
+  './arte/fante-coppe.webp',
+  './arte/fante-denari.webp',
+  './arte/fante-spade.webp',
+  './arte/re-bastoni.webp',
+  './arte/re-coppe.webp',
+  './arte/re-denari.webp',
+  './arte/re-spade.webp',
+  './arte/regina-bastoni.webp',
+  './arte/regina-coppe.webp',
+  './arte/regina-denari.webp',
+  './arte/regina-spade.webp',
+  './arte/seme-bastoni-carta.webp',
+  './arte/seme-bastoni.webp',
+  './arte/seme-coppe-carta.webp',
+  './arte/seme-coppe.webp',
+  './arte/seme-denari-carta.webp',
+  './arte/seme-denari.webp',
+  './arte/seme-spade-carta.webp',
+  './arte/seme-spade.webp',
   // fonts are precached so a cold offline install renders correctly
   './fonts/cinzel-400-800-latin-ext.woff2',
   './fonts/cinzel-400-800-latin.woff2',
-  './fonts/dm-mono-300-italic-latin-ext.woff2',
-  './fonts/dm-mono-300-italic-latin.woff2',
-  './fonts/dm-mono-300-latin-ext.woff2',
-  './fonts/dm-mono-300-latin.woff2',
-  './fonts/dm-mono-400-latin-ext.woff2',
-  './fonts/dm-mono-400-latin.woff2',
-  './fonts/dm-mono-500-latin-ext.woff2',
-  './fonts/dm-mono-500-latin.woff2',
-  './fonts/syne-600-800-latin-ext.woff2',
-  './fonts/syne-600-800-latin.woff2'
 ];
 
 self.addEventListener('install', (e) => {

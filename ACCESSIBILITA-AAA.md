@@ -16,7 +16,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | Criterio | Livello | Stato | Note ARCANUM |
 |---|---|---|---|
 | 1.1.1 Contenuti non testuali | A | ✅ | Carte e glifi decorativi con `aria-hidden`; pulsante del tema con `aria-label`; i simboli sono sempre accompagnati da testo. |
-| 1.3.1 Info e relazioni | A | ✅ | `label` collegate agli input, sezioni come heading (`role=heading aria-level=2`), liste semantiche (`<ol>`). |
+| 1.3.1 Info e relazioni | A | ✅ | `label` collegate agli input, sezioni con `<h2>`/`<h3>` reali, liste semantiche (`<ol>`). |
 | 1.3.2 Sequenza significativa | A | ✅ | Ordine DOM = ordine di lettura logico. |
 | 1.3.5 Identificare lo scopo dell'input | AA | ✅ | `autocomplete="name"`, `type="date"`. |
 | 1.4.1 Uso del colore | A | ✅ | Stati (dritta/rovesciata, errori) hanno testo/etichetta, non solo colore. |
@@ -25,7 +25,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | **1.4.6 Contrasto avanzato (7:1)** | **AAA** | ✅ | Verificato numericamente ≥7:1 (testo piccolo) e ≥4.5:1 (grande) su entrambi i temi e su tutte le superfici (pagina, card, fronte carta, pannello). |
 | 1.4.8 Presentazione visiva | AAA | 🔍 | Interlinea ≥1.5 ✅, niente giustificato ✅, temi selezionabili dall'utente ✅. **Da verificare**: larghezza blocchi di testo ≤80 caratteri e assenza di scroll orizzontale a testo ingrandito. |
 | **1.4.9 Immagini di testo (nessuna eccezione)** | **AAA** | ✅ | Tutto testo reale. |
-| 1.4.10 Reflow | AA | 🔍 | Layout fluido con breakpoint 900/560/380px. **Da verificare** a 320px CSS / zoom 400%. |
+| 1.4.10 Reflow | AA | 🔍 | Layout fluido con breakpoint da 1040 a 374px. **Da verificare** a 320px CSS / zoom 400%. |
 | 1.4.11 Contrasto non testuale | AA | ✅ | Bordi input/pulsanti e stati focus con contrasto adeguato. |
 | 1.4.12 Spaziatura del testo | AA | 🔍 | Nessuna altezza fissa che tronchi il testo nei blocchi discorsivi. **Da verificare** applicando il bookmarklet "text spacing". |
 | 1.4.13 Contenuto su hover/focus | AA | ✅ | Le spiegazioni dei numeri sono visibili anche senza hover (mobile) e con `:focus-within`. |
@@ -39,17 +39,17 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 | 2.1.1 Tastiera | A | ✅ | Tutti i controlli sono `<button>`/`<input>` nativi; le carte dei tarocchi hanno `role=button`, `tabindex=0` e gestione `Enter`/`Spazio`. |
 | **2.1.3 Tastiera (nessuna eccezione)** | **AAA** | 🔍 | **Da verificare** con navigazione sola tastiera dell'intero flusso (form → risultati → flip carte → sequenza → share). |
 | 2.2.1 Tempi regolabili | A | ✅ | Nessun limite di tempo sull'interazione utente. |
-| **2.2.3 Nessun limite di tempo** | **AAA** | ✅ | Il loader è puramente decorativo (~2,5s), non un timeout imposto all'utente. |
-| 2.3.1 Tre lampeggiamenti (soglia) | A | ✅ | Nessuna animazione in ciclo, tranne l'indicatore di caricamento: nessun flash. |
+| **2.2.3 Nessun limite di tempo** | **AAA** | ✅ | L'attesa prima della lettura dura circa 2,5s e mostra il conto del nome; non è un limite imposto all'utente. Con movimento ridotto si accorcia; aprendo un link condiviso o una lettura ricordata non c'è. |
+| 2.3.1 Tre lampeggiamenti (soglia) | A | ✅ | Nessuna animazione in ciclo, nessun flash. |
 | **2.3.2 Tre lampeggiamenti (nessuna eccezione)** | **AAA** | ✅ | Nessuna animazione supera 3 flash/secondo; `prefers-reduced-motion` annulla comunque le animazioni. |
 | 2.4.3 Ordine del focus | A | ✅ | Ordine naturale del DOM. |
-| 2.4.7 Focus visibile | AA | ✅ | `:focus-visible` con outline oro 2px + offset. |
+| 2.4.7 Focus visibile | AA | ✅ | `:focus-visible` con outline 3px nel colore d'accento + offset 3px. |
 | **2.4.8 Posizione** | **AAA** | ➖ | Single-page, nessuna gerarchia di navigazione. |
 | **2.4.9 Scopo del link (solo link)** | **AAA** | ✅ | Nessun link ambiguo; i pulsanti hanno etichette esplicite. |
 | **2.4.10 Intestazioni di sezione** | **AAA** | ✅ | Ogni sezione dei risultati ha un heading di livello 2. |
 | 2.4.11 Focus non oscurato (min) | AA (2.2) | 🔍 | **Da verificare** che header/toast non coprano l'elemento con focus. |
 | **2.4.12 Focus non oscurato (avanzato)** | **AAA** (2.2) | 🔍 | Come sopra, criterio più stringente. |
-| **2.4.13 Aspetto del focus** | **AAA** (2.2) | ✅🔍 | Outline **3px** oro + offset 3px + alone di contrasto (scuro/chiaro per tema). Resta da **confermare la misura** con color picker. |
+| **2.4.13 Aspetto del focus** | **AAA** (2.2) | ✅🔍 | Outline **3px** nel colore d'accento del tema + offset 3px. Resta da **confermare la misura** con color picker. |
 | 2.5.3 Etichetta nel nome | A | ✅ | Nome accessibile dei pulsanti coerente col testo visibile. |
 | 2.5.8 Dimensione target (minimo) | AA (2.2) | ✅ | Superato dal 2.5.5. |
 | **2.5.5 Dimensione target (avanzato, 44px)** | **AAA** | ✅ | Pulsanti lingua/tema ≥44×44px; pulsanti azione ampiamente sopra. |
@@ -60,9 +60,9 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 
 | Criterio | Livello | Stato | Note ARCANUM |
 |---|---|---|---|
-| 3.1.1 Lingua della pagina | A | ✅ | `<html lang>` impostato e aggiornato dinamicamente (it/en). |
+| 3.1.1 Lingua della pagina | A | ✅ | `<html lang>` impostato e aggiornato dinamicamente (it/en/es). |
 | 3.1.2 Lingua di parti | AA | 🔍 | I nomi degli arcani in una lingua diversa dall'interfaccia potrebbero richiedere `lang` locale. **Valutare** (impatto basso). |
-| **3.1.3 Parole inusuali** | **AAA** | ✅ | **Glossario Esoterico** integrato: spiega in linguaggio semplice Sentiero di Vita, Espressione, Arcani, Chakra, Sinergia, ecc. (IT/EN). |
+| **3.1.3 Parole inusuali** | **AAA** | ✅ | **Glossario Esoterico** integrato: spiega in linguaggio semplice Sentiero di Vita, Espressione, Arcani, Chakra, Sinergia, ecc. (IT/EN/ES). |
 | **3.1.4 Abbreviazioni** | **AAA** | ➖ | Nessuna abbreviazione critica; "Master" e sigle spiegate nel glossario. |
 | **3.1.5 Livello di lettura** | **AAA** | ✅🔍 | Il glossario fornisce una definizione in linguaggio piano per ogni termine tecnico. I testi divinatori restano evocativi per scelta editoriale. |
 | 3.2.1 Al focus | A | ✅ | Nessun cambiamento di contesto al focus. |
@@ -96,7 +96,7 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
 
 2. **Screen reader** (1.3.1, 2.4.10, 4.1.2, 4.1.3)
    - Windows: **NVDA** + Firefox. macOS: **VoiceOver** + Safari.
-   - Naviga per intestazioni (`H`): devono comparire le 6 sezioni di livello 2.
+   - Naviga per intestazioni (`H`): devono comparire le sezioni di livello 2 della lettura.
    - Verifica che gli switch annuncino stato premuto/non premuto e che loader e toast vengano annunciati.
 
 3. **Zoom & reflow** (1.4.8, 1.4.10)
@@ -112,14 +112,14 @@ I criteri AAA includono per definizione i requisiti A e AA sottostanti: qui sono
    Attiva "Riduci movimento" nel sistema: animazioni disattivate, funzionalità intatte.
 
 7. **Forced colors / Alto contrasto**
-   Attiva la modalità colori forzati (Windows High Contrast): verifica che testo e bordi restino percepibili (eventuale aggiunta futura di supporto `forced-colors`).
+   Attiva la modalità colori forzati (Windows High Contrast): verifica che testo e bordi restino percepibili (il blocco `forced-colors` c'è già).
 
 ---
 
 ## Già aggiunti in questa iterazione
 
-- ✅ **Glossario esoterico** (3.1.3 / 3.1.5): definizioni in linguaggio semplice per i termini della lettura, IT/EN.
-- ✅ **Aspetto del focus rinforzato** (2.4.13): outline 3px + alone di contrasto per tema.
+- ✅ **Glossario esoterico** (3.1.3 / 3.1.5): definizioni in linguaggio semplice per i termini della lettura, IT/EN/ES.
+- ✅ **Aspetto del focus rinforzato** (2.4.13): outline 3px nel colore d'accento di ogni tema.
 - ✅ **Supporto `forced-colors`** con override dedicati.
 
 ## Miglioramenti opzionali residui

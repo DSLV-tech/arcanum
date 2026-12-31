@@ -33,6 +33,11 @@ test('expression, soul urge and personality for MARIO ROSSI', () => {
     assert.equal(E.NE.calcStr('Mario Rossi', 'c'), 6);
 });
 
+test('letters NFD cannot decompose still count', () => {
+    for (const [name, plain] of [['Ørsted', 'Orsted'], ['Łukasz', 'Lukasz'], ['Weiß', 'Weiss'], ['Æsa', 'Aesa'], ['Þóra', 'Thora']])
+        for (const type of ['all', 'v', 'c']) assert.equal(E.NE.calcStr(name, type), E.NE.calcStr(plain, type), `${name} ${type}`);
+});
+
 test('accents and punctuation are folded, not dropped', () => {
     assert.equal(E.NE.calcStr('Sofía', 'all'), E.NE.calcStr('Sofia', 'all'));
     assert.equal(E.NE.calcStr("O'Brien", 'all'), E.NE.calcStr('OBrien', 'all'));

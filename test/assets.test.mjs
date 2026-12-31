@@ -516,3 +516,9 @@ test('the Yes/No spread is the only one that takes a question', () => {
     assert.doesNotMatch(script, /spread === 'yesno'|id === 'yesno'/,
         'a hard-coded name would drift from the flag');
 });
+
+/* Safari does not always honour backface-visibility: without an explicit rule a
+   face-down card showed its face, mirrored, before anyone had turned it. */
+test('a face-down card hides its face without relying on backface-visibility', () => {
+    assert.match(html, /\.tarot-card:not\(\.flipped\) \.card-front \{ visibility: hidden; \}/);
+});

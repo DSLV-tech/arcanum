@@ -350,6 +350,11 @@
         .input-group input[type="date"] { -webkit-appearance: none; appearance: none; font-variant-numeric: lining-nums tabular-nums; }
         .input-group input[type="date"]::-webkit-date-and-time-value { text-align: left; }
         .input-group input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+        /* Safari schiarisce da sé una data ancora vuota, qualunque colore abbia il
+           campo: nel tema chiaro diventava beige su crema. Qui la si riporta a 7:1. */
+        [data-theme="manuscript"] .input-group input::-webkit-datetime-edit-day-field:not(:focus),
+        [data-theme="manuscript"] .input-group input::-webkit-datetime-edit-month-field:not(:focus),
+        [data-theme="manuscript"] .input-group input::-webkit-datetime-edit-year-field:not(:focus) { filter: brightness(0.4); }
         .input-group input:hover, .question-row input:hover { border-color: var(--accent); }
         .input-group input:focus, .question-row input:focus { background: var(--raised); }
         .input-group input::placeholder, .question-row input::placeholder { color: var(--text-3); opacity: 1; }
@@ -521,7 +526,7 @@
            Il nome si volta in cifre, le cifre si sommano, resta il numero: il
            tempo dell'attesa mostra il conto vero invece di una rotella. */
         .loader-wrap {
-            position: fixed; inset: 0; z-index: 60; background: var(--bg); color: var(--text);
+            position: fixed; inset: 0; z-index: 100; /* sopra le carte scelte del ventaglio, che stanno a 60 */ background: var(--bg); color: var(--text);
             display: none; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
             padding: var(--m); transition: clip-path 0.7s var(--ease-io); clip-path: inset(0);
         }
@@ -530,9 +535,13 @@
         .rito > * { grid-area: 1 / 1; }
         .rito-nome { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15em 0; font-size: clamp(1.75rem, min(6vw, 9vh), 5.5rem); perspective: 800px; }
         .rito-l { display: inline-grid; transform-style: preserve-3d; transition: transform 0.55s var(--ease); min-width: 0.78em; justify-items: center; }
-        .rito-l > * { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-        .rito-l i { font-style: normal; color: var(--accent); transform: rotateX(180deg); }
+        /* Lettera e cifra si danno il cambio quando la tessera è di taglio. Non
+           basta backface-visibility: Safari e Firefox le lasciavano sovrapposte. */
+        .rito-l > * { grid-area: 1 / 1; transition: opacity 0s 0.08s; }
+        .rito-l i { font-style: normal; color: var(--accent); transform: rotateX(180deg); opacity: 0; }
         .rito-l.on { transform: rotateX(180deg); }
+        .rito-l.on > span { opacity: 0; }
+        .rito-l.on > i { opacity: 1; }
         .rito-l.sp { min-width: 0.4em; }
         .rito-num { font-size: min(48vh, 60vw); color: var(--accent); opacity: 0; transform: scale(0.4); }
         .rito.somma .rito-nome { opacity: 0; transform: scale(0.35); transition: transform 0.5s var(--ease-io), opacity 0.35s 0.12s; }
@@ -692,12 +701,16 @@
         .card-back { background: var(--back); color: var(--back-line); padding: 10px; }
         .card-back-inner {
             height: 100%; display: grid; place-content: center;
-            border: 1px solid currentColor; border-radius: 5px;
-            background:
-                repeating-linear-gradient(45deg, transparent 0 11px, color-mix(in srgb, currentColor 34%, transparent) 11px 12px),
-                repeating-linear-gradient(-45deg, transparent 0 11px, color-mix(in srgb, currentColor 34%, transparent) 11px 12px);
+            position: relative; border: 1px solid currentColor; border-radius: 5px;
+        }
+        /* un motivo SVG e non due sfumature ripetute: Firefox le impastava in una tinta piena */
+        .card-back-inner::before {
+            content: ''; position: absolute; inset: 0; background: currentColor; opacity: 0.34;
+            --losanga: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M-1-1 18 18M18-1-1 18' stroke='%23000'/%3E%3C/svg%3E");
+            -webkit-mask: var(--losanga); mask: var(--losanga);
         }
         .cb-sigil {
+            position: relative;
             display: grid; place-content: center; width: 116px; height: 116px;
             background: var(--back);
             border: 1px solid currentColor; border-radius: 50%;
@@ -710,6 +723,9 @@
             display: flex; flex-direction: column; align-items: center;
             padding: 22px 20px 18px; text-align: center;
         }
+        /* Safari su desktop non sempre rispetta backface-visibility: senza questa
+           riga una carta coperta mostrava la sua faccia, allo specchio. */
+        .tarot-card:not(.flipped) .card-front { visibility: hidden; }
         .c-roman { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 26px; }
         /* Le figure non hanno un numero: portano il segno della corte. */
         .c-roman .glyph { font-size: 32px; stroke-width: 2.4; }
@@ -1059,7 +1075,7 @@
         /* ======= SITE FOOTER =======
            Il nome torna a tutta larghezza: è la firma in fondo al foglio. */
         .site-footer { padding: var(--gap) var(--m) 32px; font-size: 16px; line-height: 1.5; color: var(--text-3); }
-        .footer-mark { display: block; width: 100%; font-family: var(--serif); font-weight: 500; font-size: calc((100vw - 2 * var(--m)) / 5.72); line-height: 0.86; letter-spacing: -0.02em; color: var(--text); text-transform: uppercase; white-space: nowrap; margin-left: -0.03em; }
+        .footer-mark { display: block; width: 100%; overflow-x: clip; font-family: var(--serif); font-weight: 500; font-size: calc((100vw - 2 * var(--m)) / 5.72); line-height: 0.86; letter-spacing: -0.02em; color: var(--text); text-transform: uppercase; white-space: nowrap; margin-left: -0.03em; }
         .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 48px; margin-top: clamp(24px, 3vw, 48px); }
         .footer-disclaimer { max-width: 44rem; }
 
@@ -1135,8 +1151,9 @@
             .cycles-grid { grid-template-columns: 1fr; gap: 48px; }
             .cyc-num { font-size: 9rem; }
             .suit-count { display: none; }
-            .suit-summary { min-height: 80px; }
-            .suit-summary::after { margin-left: auto; }
+            /* il segno + sta fuori dal flusso: se il testo è largo va a capo il resto */
+            .suit-summary { min-height: 80px; flex-wrap: wrap; position: relative; padding-right: 52px; }
+            .suit-summary::after { position: absolute; right: 16px; top: 50%; translate: 0 -50%; }
             .seme { flex-basis: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 96px; align-items: center; }
             .seme-fig { grid-column: 2; grid-row: 1 / span 2; }
             .seme-fig img { height: 130px; }
@@ -1502,8 +1519,8 @@ le tue carte</h1>
                     <h2 class="section-title" data-i18n="secSequence">Il codice degli Arcani</h2>
                 </div>
                 <p class="section-sub" data-i18n="sequenceIntro" data-rise style="--d:1">I ventidue Maggiori, letti in ordine da I a XXI, compongono un'unica frase iniziatica sul cammino dell'anima; i cinquantasei Minori raccontano invece i giorni, un seme alla volta.</p>
-                <h3 class="sr-only" data-i18n="seqMajorTitle">Arcani Maggiori</h3>
-                <ol class="rail" id="major-rail" tabindex="0" data-rise></ol>
+                <h3 class="sr-only" id="major-title" data-i18n="seqMajorTitle">Arcani Maggiori</h3>
+                <ol class="rail" id="major-rail" tabindex="0" aria-labelledby="major-title" data-rise></ol>
                 <button class="seq-toggle" id="seq-toggle" aria-expanded="false" aria-controls="sequence-note sequence-list" data-i18n="seqShow">Mostra i 56 Minori</button>
                 <p class="seq-initiatic" id="sequence-note" data-i18n="initiatic" hidden></p>
                 <ol class="sequence-list" id="sequence-list" hidden></ol>
@@ -1772,9 +1789,15 @@ le tue carte</h1>
             if (this.masters.has(n) || n < 10) return n;
             return this.reduce(String(n).split('').reduce((a,c)=>a+parseInt(c,10),0));
         },
+        /* NFD separa gli accenti ma non scioglie queste lettere: senza la tabella
+           una Ø o una ß sparivano dal conto senza dirlo. */
+        latin: { ø:'o', æ:'ae', œ:'oe', ß:'ss', ł:'l', đ:'d', ð:'d', þ:'th', ħ:'h', ı:'i' },
+        fold(str) {
+            return str.toLowerCase().replace(/[øæœßłđðþħı]/g, (c) => this.latin[c]).normalize('NFD').replace(/[^a-z]/g, '');
+        },
         calcStr(str, type) {
             let sum = 0;
-            for (const c of str.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')) {
+            for (const c of this.fold(str)) {
                 const isV = this.vowels.has(c);
                 if (type === 'v' && !isV) continue;
                 if (type === 'c' && isV) continue;
@@ -3443,8 +3466,8 @@ le tue carte</h1>
     /* Il nome in testa ai risultati è la matrice stessa: ogni lettera con il
        suo numero, le vocali (Anima) distinte dalle consonanti. Chi usa uno
        screen reader sente soltanto il nome, intero. */
-    function letterValue(ch) { return NE.table[ch.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')] || 0; }
-    function isVowel(ch) { return NE.vowels.has(ch.toLowerCase().normalize('NFD')[0]); }
+    function letterValue(ch) { return [...NE.fold(ch)].reduce((sum, c) => sum + NE.table[c], 0); }
+    function isVowel(ch) { return NE.vowels.has(NE.fold(ch)[0]); }
     function paintMatrix(name) {
         const h = document.getElementById('res-name');
         const words = name.split(/\s+/).filter(Boolean);
@@ -3454,6 +3477,10 @@ le tue carte</h1>
                 `<span class="matrice-l${isVowel(ch) ? ' v' : ''}" style="--i:${Math.min(i++, 30)}">${escapeHtml(ch)}<i>${letterValue(ch) || '&nbsp;'}</i></span>`
             ).join('') + '</span>').join('') + '</span>';
         fitMatrix();
+        if (matrixSize) {
+            matrixSize.disconnect();
+            document.querySelectorAll('.matrice-w').forEach((w) => matrixSize.observe(w));
+        }
     }
     function fitMatrix() {
         const h = document.getElementById('res-name');
@@ -3461,7 +3488,9 @@ le tue carte</h1>
         h.style.setProperty('--righe', h.querySelectorAll('.matrice-w').length);
         if (wide) h.style.setProperty('--ratio', (wide / parseFloat(getComputedStyle(h).fontSize) * 1.02).toFixed(3));
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMatrix);   // con il carattere vero la misura cambia
+    /* Il nome si rimisura da sé quando cambia larghezza: arriva il carattere
+       vero, o chi legge allarga la spaziatura del testo. */
+    const matrixSize = window.ResizeObserver && new ResizeObserver(() => requestAnimationFrame(fitMatrix));   // al fotogramma dopo: misurarsi e cambiarsi nello stesso è un errore
 
     function buildNav(d) {
         const nav = document.getElementById('results-nav');
@@ -3924,11 +3953,13 @@ le tue carte</h1>
         const drawnLabel = `${positions[i]}: ${t.n} ${c.rev ? d.ui.tReversed : d.ui.tUpright}. ${d.tarotPlain[c.idx]}`;
         /* Face-down the card is an actionable button; once turned it is only
            content, so the button semantics and tab stop are dropped and the
-           label becomes what was actually drawn. */
+           label becomes what was actually drawn. tabindex goes to -1 rather than
+           away: removing it from the focused card would drop the focus on <body>
+           and send a keyboard user back to the top of the page. */
         const labelCard = (isRevealed) => {
             if (isRevealed) {
-                card.removeAttribute('role');
-                card.removeAttribute('tabindex');
+                card.setAttribute('role', 'group');
+                card.setAttribute('tabindex', '-1');
                 card.setAttribute('aria-label', drawnLabel);
             } else {
                 card.setAttribute('role', 'button');
@@ -4155,7 +4186,7 @@ le tue carte</h1>
         input.setAttribute('aria-invalid', show ? 'true' : 'false');
     }
     function validName(v) {
-        return v.trim().normalize('NFD').replace(/[^a-zA-Z]/g, '').length >= 2;
+        return NE.fold(v).length >= 2;
     }
     function validDate(v) {
         if (!v) return false;
